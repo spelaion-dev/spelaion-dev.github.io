@@ -12,6 +12,8 @@ release, and the JSON schemas of SpelaionDB's configuration files.
 - `schema/db/*.schema.json` are copies of SpelaionDB's `schema/` folder, published at
   `https://spelaion.dev/schema/db/`, the URL its configuration files name. Copy them again, from
   the released version, when they change there.
+- `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the one page. Update
+  its `<lastmod>` when `index.html` changes, and add a `<url>` for any new page.
 
 ## Brand
 
