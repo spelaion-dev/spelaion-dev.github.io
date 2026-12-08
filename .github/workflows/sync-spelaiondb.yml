@@ -1,0 +1,55 @@
+# Copies the configuration schemas and the plan screenshot of each SpelaionDB release into the
+# site (.github/scripts/sync_spelaiondb.py): `schema/db/<version>/` for every release, and
+# `schema/db/` plus `screenshots/` from the newest. Each schema gets `$id`, its URL here.
+#
+# SpelaionDB is another repository, so its releases cannot start this workflow by themselves: it
+# looks every day, and it can be run by hand (Actions > Sync SpelaionDB > Run workflow), with a
+# version to copy again. SpelaionDB's release workflow can also start it right away by sending a
+# `spelaiondb-released` repository_dispatch, with a token that may write to this repository.
+#
+# Changes are committed straight to main, which GitHub Pages publishes.
+name: Sync SpelaionDB
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Version to copy again even if its folder exists, e.g. 0.20.0 (empty: only new releases)"
+        required: false
+        default: ""
+  repository_dispatch:
+    types: [spelaiondb-released]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-spelaiondb
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Copy new releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: python3 .github/scripts/sync_spelaiondb.py ${FORCE:+--force "$FORCE"}
+      - name: Check the schemas parse
+        run: for f in schema/db/*.json schema/db/*/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - name: Commit and push
+        run: |
+          git add schema/db screenshots
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          newest=$(ls schema/db | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish the configuration schemas of SpelaionDB $newest" \
+            -m "Copied by the Sync SpelaionDB workflow from spelaion-dev/spelaiondb's releases."
+          git push origin HEAD:main
