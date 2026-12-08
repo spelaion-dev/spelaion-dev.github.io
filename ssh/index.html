@@ -161,9 +161,6 @@
     }
 
     /* This page only. */
-    .pill { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .1rem .55rem; border-radius: 999px; margin-bottom: .6rem; }
-    .pill.now { background: var(--lamp); color: var(--on-lamp); }
-    .pill.next { border: 1px solid var(--line-strong); color: var(--muted); }
     a.product { text-decoration: none; }
     a.product:hover { border-color: var(--line-strong); }
   </style>
@@ -181,7 +178,7 @@
       <nav aria-label="Main">
         <a class="wide" href="#features">Features</a>
         <a class="wide" href="#roadmap">What's next</a>
-        <a href="#try">Try it</a>
+        <a href="#install">Install</a>
         <a href="https://github.com/spelaion-dev/spelaionssh">GitHub</a>
       </nav>
     </div>
@@ -198,13 +195,13 @@
           For Windows, macOS and Linux.
         </p>
         <div class="actions">
-          <a class="button" href="#try">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg>
-            Try version 0.1
+          <a class="button" id="download" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span id="download-label">Download SpelaionSSH</span>
           </a>
-          <a class="button secondary" href="https://github.com/spelaion-dev/spelaionssh/releases">Watch for releases</a>
+          <a class="button secondary" href="https://github.com/spelaion-dev/spelaionssh">View on GitHub</a>
         </div>
-        <div class="meta">Free and open source, under the Apache License 2.0. No installers yet: <a href="#try">build it from source</a>.</div>
+        <div class="meta" id="meta">Version 0.2, an early release for trying it out. Free and open source (Apache-2.0). <a href="#install">All downloads</a>.</div>
       </div>
       <div class="art">
         <picture>
@@ -219,98 +216,87 @@
       <p class="intro">For teams that keep tens or hundreds of servers behind bastions and proxies, open many sessions at once and need them to stay out of the way.</p>
       <div class="grid">
         <div class="card">
-          <span class="pill now">In 0.1</span>
           <h3>Made for teams</h3>
-          <p>Servers, folders and bastions are TOML files the team reviews in git. Folders set defaults their servers inherit; what differs per person, a user name or a password, is named there and kept by each person.</p>
+          <p>A team's servers, folders and bastions live in a git repository. A team folder is used only once you trust it, and every change a pull brings is shown to you before it is used. What differs per person, a user name or a password, is asked once and stays with you.</p>
         </div>
         <div class="card">
-          <span class="pill now">In 0.1</span>
           <h3>Through any bastion</h3>
-          <p>Chains of SSH hops, SOCKS and HTTP proxies, a hop's own command and port knocking. When something fails, it names the hop that failed and why.</p>
+          <p>Chains of SSH hops, SOCKS and HTTP proxies, a hop's own command and port knocking. A network profile is tested hop by hop, and when something fails the connection log says which hop and why.</p>
         </div>
         <div class="card">
-          <span class="pill now">In 0.1</span>
           <h3>Every way to log in</h3>
-          <p>Keys in OpenSSH and PuTTY formats, passwords, one-time codes, certificates and agents, OpenSSH's and Pageant. Passwords go to the system's keychain, never to a file.</p>
+          <p>Keys in OpenSSH and PuTTY formats, passwords, one-time codes, OpenSSH certificates and agents, OpenSSH's and Pageant. A keys page makes, converts and installs keys. Passwords go to the system's keychain, never to a file.</p>
         </div>
         <div class="card">
-          <span class="pill now">In 0.1</span>
           <h3>Safe by default</h3>
-          <p>Host keys are checked against your <code>known_hosts</code>. A changed or revoked key blocks, and cannot be accepted with one click. A server on old algorithms says so in an amber banner.</p>
+          <p>Host keys are checked against your <code>known_hosts</code> and the team's. A changed or revoked key blocks, and cannot be accepted with one click. A server on old algorithms says so, in its review and in an amber banner.</p>
         </div>
         <div class="card">
-          <span class="pill now">In 0.1</span>
-          <h3>A real terminal</h3>
-          <p>True colour, mouse, Unicode and the server's own character encoding. Sessions open in tabs, reconnect on request and never send again anything you typed. SSH and Telnet, over the same routes.</p>
+          <h3>A workspace, not a window</h3>
+          <p>Tabs, panes and many windows: move a tab to another window without reconnecting. A real terminal with search in the scrollback, a command palette, the environment on every tab, and a server's files browsed beside its terminal.</p>
         </div>
         <div class="card">
-          <span class="pill now">In 0.1</span>
-          <h3>Self-contained and light</h3>
-          <p>SSH and Telnet are inside the app, with nothing to install beside it, on the system's own webview. In English and Spanish, light and dark.</p>
+          <h3>Safe AI agents</h3>
+          <p>A built-in MCP server. Agents reach only the servers each person turns on, never see a secret, and every call is recorded before its result is returned.</p>
         </div>
       </div>
     </section>
 
     <section class="wrap section" id="roadmap">
       <h2>What's next</h2>
-      <p class="intro">Version 0.1 is the first session. These come in the next releases.</p>
+      <p class="intro">Version 0.2 is an early release. These come in the next ones.</p>
       <div class="grid">
         <div class="card">
-          <span class="pill next">Next</span>
-          <h3>Team folders</h3>
-          <p>Use the team's repository directly. A change that arrives with a pull is shown to you before it is used.</p>
+          <h3>Files, all the way</h3>
+          <p>A transfers panel with a queue, downloads from the file explorer, and a server's file edited in your own editor.</p>
         </div>
         <div class="card">
-          <span class="pill next">Next</span>
-          <h3>Panes, windows and multi-input</h3>
-          <p>Split tabs into panes, move them between windows without reconnecting, and type one line into many sessions at once.</p>
+          <h3>Forwards and input groups</h3>
+          <p>Local, remote and SOCKS port forwards started from the window, and one line typed into many sessions at once.</p>
         </div>
         <div class="card">
-          <span class="pill next">Next</span>
-          <h3>Files and forwards</h3>
-          <p>A built-in file explorer over SFTP or SCP, with a transfer queue, and local, remote and SOCKS port forwards.</p>
-        </div>
-        <div class="card">
-          <span class="pill next">Next</span>
           <h3>Containers and pods</h3>
           <p>Shells and logs of the Docker containers and Kubernetes pods behind your servers, as sessions like any other.</p>
         </div>
-        <div class="card">
-          <span class="pill next">Next</span>
-          <h3>Safe AI agents</h3>
-          <p>An MCP server. A connection is invisible to agents until you turn it on, secrets never reach them, and every call is recorded.</p>
-        </div>
-        <div class="card">
-          <span class="pill next">Next</span>
-          <h3>Bring your servers</h3>
-          <p>Import from OpenSSH's <code>config</code>, PuTTY sessions and WinSSHTerm.</p>
-        </div>
       </div>
     </section>
 
-    <section class="wrap section" id="try">
-      <div class="split">
-        <div>
-          <h2>Try it</h2>
-          <p class="intro">There are no installers yet. Version 0.1 is for trying it out: build it from source with Rust 1.85 or later, Node.js 22.18 or later and Tauri's prerequisites for your system.</p>
-          <ul class="checks">
-            <li>Tried at a screen on Windows. Built and tested on Linux and macOS too.</li>
-            <li>Your servers stay in plain files, so nothing is lost when installers arrive.</li>
-            <li>Shares environment types and network profiles with SpelaionDB.</li>
+    <section class="wrap section" id="install">
+      <h2>Install</h2>
+      <p class="intro">The installers of the latest release. The app tells you when there is a new version, checks its signature, and installs it only when you ask.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Windows</h3>
+          <ul class="links">
+            <li><a data-asset="_x64-setup\.exe$" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">Installer (.exe)</a></li>
           </ul>
+          <p>For Windows 10 and 11. It needs no admin rights. It is not signed yet: if SmartScreen asks, choose “More info” and then “Run anyway”.</p>
         </div>
-        <div>
-          <div class="terminal" role="group" aria-label="Building SpelaionSSH from source">
-            <pre><span class="lamp">$</span> git clone https://github.com/spelaion-dev/spelaionssh
-<span class="lamp">$</span> cd spelaionssh/apps/desktop
-<span class="lamp">$</span> npm ci
-<span class="lamp">$</span> npm run tauri dev</pre>
-          </div>
-          <p class="after-terminal">The full steps, with each system's prerequisites, are in the <a href="https://github.com/spelaion-dev/spelaionssh#build-and-test">README</a>. To hear when installers are out, watch the repository's releases on GitHub or write to <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a>.</p>
+        <div class="card">
+          <h3>macOS</h3>
+          <ul class="links">
+            <li><a data-asset="_universal\.dmg$" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">Apple Silicon and Intel (.dmg)</a></li>
+          </ul>
+          <p>For macOS 12 or later. The app is not notarized yet: the first time, allow it in System Settings, Privacy &amp; Security, with “Open Anyway”.</p>
+        </div>
+        <div class="card">
+          <h3>Linux</h3>
+          <ul class="links">
+            <li><a data-asset="\.AppImage$" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">AppImage</a></li>
+            <li><a data-asset="\.deb$" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">.deb</a></li>
+            <li><a data-asset="\.rpm$" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">.rpm</a></li>
+          </ul>
+          <p>For x86-64. All three update themselves; the .deb and .rpm ask for the administrator's password to do it.</p>
         </div>
       </div>
+      <p class="note">
+        Coming from OpenSSH? SpelaionSSH imports the servers of your <code>config</code>. Starting
+        a team's repository of connections? There is a
+        <a href="https://github.com/spelaion-dev/spelaionssh/blob/main/docs/team-repository.md">guide and a template</a>.
+        To build it yourself, see the <a href="https://github.com/spelaion-dev/spelaionssh#build-and-test">README</a>;
+        every version is on the <a href="https://github.com/spelaion-dev/spelaionssh/releases">releases page</a>.
+      </p>
     </section>
-
     <section class="wrap section" id="family">
       <h2>The Spelaion family</h2>
       <p class="intro">Spelaion comes from σπήλαιον, Greek for “cave”. Every product carries the σ the name starts with and, inside it, the amber of a caver's lamp.</p>
@@ -335,7 +321,7 @@
             <h3>SpelaionSSH</h3>
             <p>Manage your SSH connections, tunnels and keys.</p>
           </div>
-          <span class="badge soon">Early release</span>
+          <span class="badge now">Early release</span>
         </div>
       </div>
     </section>
@@ -347,5 +333,61 @@
       <span><a href="https://github.com/spelaion-dev">GitHub</a> · <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a></span>
     </div>
   </footer>
+
+  <script>
+    // The download links point at the latest release's installers, and the main button at the
+    // one for this visitor's system. Without JavaScript, or if GitHub cannot be reached, they
+    // all open the latest release's page instead.
+    (async () => {
+      const button = document.getElementById("download");
+      const label = document.getElementById("download-label");
+      const meta = document.getElementById("meta");
+
+      const ua = navigator.userAgent;
+      let os = "other";
+      if (/Windows/i.test(ua)) os = "windows";
+      else if (/Mac OS X|Macintosh/i.test(ua) && !/iPhone|iPad/i.test(ua)) os = "mac";
+      else if (/Linux/i.test(ua) && !/Android/i.test(ua)) os = "linux";
+
+      let release;
+      try {
+        const response = await fetch("https://api.github.com/repos/spelaion-dev/spelaionssh/releases/latest", {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!response.ok) return;
+        release = await response.json();
+      } catch (_) {
+        return;
+      }
+
+      const assets = release.assets || [];
+      const find = (pattern) => assets.find((a) => new RegExp(pattern).test(a.name));
+
+      // Each link of the Install section names its file with a pattern.
+      for (const a of document.querySelectorAll("a[data-asset]")) {
+        const asset = find(a.dataset.asset);
+        if (asset) a.href = asset.browser_download_url;
+      }
+
+      const picks = {
+        windows: ["_x64-setup\\.exe$", "Download for Windows"],
+        mac: ["_universal\\.dmg$", "Download for macOS"],
+        linux: ["\\.AppImage$", "Download for Linux (AppImage)"],
+      };
+      const pick = picks[os];
+      const asset = pick && find(pick[0]);
+      if (asset) {
+        button.href = asset.browser_download_url;
+        label.textContent = pick[1];
+      }
+
+      const version = (release.tag_name || "").replace(/^v/, "");
+      if (version && release.html_url) {
+        const notes = Object.assign(document.createElement("a"), { href: release.html_url, textContent: "release notes" });
+        const all = Object.assign(document.createElement("a"), { href: "#install", textContent: "all downloads" });
+        meta.replaceChildren(`Version ${version} · `, notes, " · ", all, " · an early release, free and open source (Apache-2.0).");
+      }
+    })();
+  </script>
 </body>
 </html>
