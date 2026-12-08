@@ -16,6 +16,8 @@ release, and the JSON schemas of SpelaionDB's configuration files.
   day, and the screenshots below, when there is a new release; run it by hand from the Actions
   tab to copy at once, or to copy a version again. To run it on your computer:
   `python3 .github/scripts/sync_spelaiondb.py`.
+- `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the one page. Update
+  its `<lastmod>` when `index.html` changes, and add a `<url>` for any new page.
 
 ## Brand
 
