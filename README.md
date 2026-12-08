@@ -7,7 +7,8 @@ and the JSON schemas of SpelaionDB's configuration files.
 
 - Plain HTML and CSS, no build step, served by GitHub Pages at `spelaion.dev` (`CNAME`). To see
   it on your computer: `python3 -m http.server` in this folder.
-- The download links ask GitHub's API for the latest release: the main button offers the
+- The download links ask GitHub's API for the latest release (of SpelaionDB on the home page, of
+  SpelaionSSH on `/ssh/`): the main button offers the
   installer for the visitor's system and the Install section links every installer. Without
   JavaScript they open the latest release's page.
 - `schema/db/*.schema.json` are copies of SpelaionDB's `schema/` folder in its newest release,
