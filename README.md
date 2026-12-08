@@ -1,8 +1,9 @@
 # spelaion.dev
 
-The website of [Spelaion](https://spelaion.dev): one page about
+The website of [Spelaion](https://spelaion.dev): a page about
 [SpelaionDB](https://github.com/spelaion-dev/spelaiondb), with download links for its latest
-release, and the JSON schemas of SpelaionDB's configuration files.
+release, a page about [SpelaionSSH](https://github.com/spelaion-dev/spelaionssh) at `/ssh/`,
+and the JSON schemas of SpelaionDB's configuration files.
 
 - Plain HTML and CSS, no build step, served by GitHub Pages at `spelaion.dev` (`CNAME`). To see
   it on your computer: `python3 -m http.server` in this folder.
@@ -31,7 +32,8 @@ Change a logo there first, then copy it here.
   `rsvg-convert -w 64 -h 64 icon.svg -o favicon.png`. `apple-touch-icon.png` (180px) is the same
   mark on a limestone square with no margin, because iOS cuts the corners itself.
 - `og.png` is the card shown when the site is shared: `rsvg-convert og.svg -o og.png`.
-- The colors are the first lines of the `<style>` of `index.html` and `404.html`.
+- The colors are the first lines of the `<style>` of `index.html`, `ssh/index.html` and
+  `404.html`. `ssh/index.html` carries a copy of the home page's styles: change both.
 - `screenshots/` are copies of SpelaionDB's `docs/screenshots/sdb-46/after-plan-tree-*-1400.png`,
   from its newest release (copied by the same workflow).
 

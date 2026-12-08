@@ -134,6 +134,8 @@
     .product { display: flex; align-items: center; gap: 1rem; }
     .product img { width: 4.5rem; height: 4.5rem; flex: none; }
     .product div { flex: 1; min-width: 0; }
+    a.product { text-decoration: none; }
+    a.product:hover { border-color: var(--line-strong); }
     .badge { font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; white-space: nowrap; }
     .badge.now { background: var(--lamp); color: var(--on-lamp); }
     .badge.soon { border: 1px solid var(--line-strong); color: var(--muted); }
@@ -175,6 +177,7 @@
         <a class="wide" href="#features">Features</a>
         <a class="wide" href="#agents">AI agents</a>
         <a href="#install">Install</a>
+        <a href="/ssh/">SpelaionSSH</a>
         <a href="https://github.com/spelaion-dev/spelaiondb">GitHub</a>
       </nav>
     </div>
@@ -328,17 +331,17 @@
           </div>
           <span class="badge now">Available</span>
         </div>
-        <div class="card product">
+        <a class="card product" href="/ssh/">
           <picture>
             <source srcset="logos/spelaionssh-dark.svg" media="(prefers-color-scheme: dark)">
             <img src="logos/spelaionssh-light.svg" alt="" width="72" height="72" loading="lazy">
           </picture>
           <div>
             <h3>SpelaionSSH</h3>
-            <p>Manage your SSH connections, tunnels and keys.</p>
+            <p>Manage your SSH connections, tunnels and keys, as a team.</p>
           </div>
-          <span class="badge soon">Coming soon</span>
-        </div>
+          <span class="badge soon">Early release</span>
+        </a>
       </div>
     </section>
   </main>
