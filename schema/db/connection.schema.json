@@ -1,38 +1,360 @@
 {
-  "$defs": {
-    "Engine": {
-      "enum": [
-        "postgres",
-        "sqlite",
-        "mysql",
-        "mariadb",
-        "duckdb",
-        "sqlserver"
-      ],
-      "type": "string"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spelaion.dev/schema/db/connection.schema.json",
+  "title": "ConnectionFile",
+  "description": "A connection: `.spelaion/connections/<folders>/<id>.toml`.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "description": "Format version of this file.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
     },
-    "IsolationLevel": {
-      "description": "A transaction isolation level (ADR-037), as SQL names it.",
-      "oneOf": [
+    "name": {
+      "description": "Display name. If missing, the identifier (the file path) is used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "description": "What the database is for, in the user's words: shown as the connection's tooltip and\nto agents in `list_connections`. It may span lines; at most 2000 characters.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "description": "Short labels to find and group connections (`billing`, `eu`, `reporting`…): at most\n20, of up to 32 characters each, without commas, and unique ignoring case.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engine": {
+      "$ref": "#/$defs/Engine"
+    },
+    "engine_kind": {
+      "description": "A named protocol-compatible server chosen in the picker. For display only.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "external_engine": {
+      "description": "With `engine = \"external\"` only, and always there: the engine, by the name its plugin's\nmanifest gives it (`foodb`), served by a plugin the user added themselves that is not\npart of SpelaionDB (ADR-041, ADR-055). It names an engine, never a plugin: no file,\naddress or hash, so nothing here can install one or point to one. A connection whose\nengine no added plugin serves says so and does not open.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "env": {
+      "description": "Connection type (ADR-029): `dev`, `test`, `prod` (or `production`) or the id of a type\nin `connection-types.toml`; its badge and safeguards apply. Any other text is a plain\nlabel with no behaviour.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "host": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "port": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint16",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "database": {
+      "description": "Database; for SQLite and DuckDB, the file path (relative to the repository root).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "file_folder": {
+      "description": "DuckDB only: `database` is a folder of CSV, TSV and Parquet files, opened as an\nin-memory database with one view per file, always read-only (SDB-316). Nothing outside\nthe folder can be read and nothing is written to it; agents never see it.",
+      "type": "boolean"
+    },
+    "user": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "password": {
+      "description": "Reference to the secret, never the value: `{ secret = \"keychain\" }`.",
+      "anyOf": [
         {
-          "enum": [
-            "read-uncommitted",
-            "read-committed",
-            "repeatable-read",
-            "serializable"
-          ],
-          "type": "string"
+          "$ref": "#/$defs/SecretSpec"
         },
         {
-          "const": "snapshot",
-          "description": "SQL Server only, where the database allows snapshot isolation.",
-          "type": "string"
+          "type": "null"
         }
       ]
     },
-    "KubernetesConfig": {
+    "tunnel": {
+      "description": "Name of a tunnel (a network profile) in `.spelaion/tunnels/`. With a Kubernetes profile\n(ADR-050), `[kubernetes]` may set what the profile leaves out, such as the resource.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "local_port": {
+      "description": "A fixed port on 127.0.0.1 for this connection's end of its SSH tunnel, so other tools\ncan use it too. A free port when absent (from the personal `[tunnels]` range, if set).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint16",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "kubernetes": {
+      "description": "Reach the database with `kubectl port-forward` to a resource of a cluster (ADR-015):\n`port` is then the resource's port and `host` is only the name TLS checks. With a\nKubernetes network profile in `tunnel` (ADR-050), only what the profile leaves out.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/KubernetesConfig"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sqlite3": {
+      "description": "SQLite with a tunnel: the file is on the tunnel's last hop, opened by its `sqlite3`\n(ADR-018); this names that program when it is not `sqlite3` on the PATH.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "read_only": {
+      "description": "Read-only (ADR-053): only reads, session settings and transaction control run, and the\nengine's own read-only mode is set where it has one (the file opened read-only on SQLite\nand DuckDB, read-only transactions on PostgreSQL, MySQL and MariaDB).",
+      "type": "boolean"
+    },
+    "keepalive": {
+      "description": "Seconds of idleness after which the app sends the server a keep-alive (ADR-028), so a\nfirewall or the server's own idle timeout does not end an idle session. None while a\ntransaction is open. Off when absent or 0; database servers only.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0
+    },
+    "connect_timeout": {
+      "description": "Seconds the database may take to answer when connecting: the TCP connection, TLS and\nthe login (ADR-032). 15 when absent; database servers only. A tunnel's hops have their\nown `connect_timeout` in the tunnel file.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0
+    },
+    "statement_timeout": {
+      "description": "Seconds a statement run from the editor may take before it is cancelled and fails as\ntimed out (ADR-035); none when absent or 0. A run can set its own. Unlike\n`connect_timeout`, it counts once connected, for every engine.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0
+    },
+    "tls": {
+      "$ref": "#/$defs/TlsConfig"
+    },
+    "pooler": {
+      "description": "PostgreSQL only: a connection pooler such as PgBouncer stands between the app and the\nserver (SDB-396). `transaction` (its transaction mode): each transaction may run on\nanother server connection, so no prepared statement and no session state is relied on;\nwhat is session state cannot be kept and is refused (`[session]`, `read_only`) or says\nso (the editor's schema). `session`: as a direct connection. Direct when absent.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PoolerMode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cleartext_password": {
+      "description": "MySQL and MariaDB only: allow the `mysql_clear_password` authentication plugin, which\nbastions such as Warpgate ask for (SDB-396). The password then travels as it is: the\ncore refuses to connect unless TLS is verified (`verify-ca` or `verify-full`) or the\nconnection goes through an SSH tunnel.",
+      "type": "boolean"
+    },
+    "databases": {
+      "description": "MySQL, MariaDB and SQL Server: the databases the explorer and the database picker show\n(SDB-396), by name; all when absent. PostgreSQL: the other databases of its server the\nconnection opens (ADR-074), its own `database` always included; only its own when\nabsent. At most 500 names, of up to 128 characters each.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "all_databases": {
+      "description": "PostgreSQL only: the connection opens every database its server lists (ADR-074),\ninstead of naming them in `databases`; never both, and never behind a `pooler`.",
+      "type": "boolean"
+    },
+    "session": {
+      "description": "How every new session starts (ADR-037): setup statements, the default schema and the\nisolation level, applied each time a session opens (reconnecting included).",
+      "$ref": "#/$defs/SessionConfig"
+    },
+    "mcp": {
+      "$ref": "#/$defs/McpConfig"
+    },
+    "masking": {
+      "description": "Columns whose values the app shows as `••••••` (ADR-051): in the grid, copies,\nexports, statistics and agents' answers.",
+      "$ref": "#/$defs/MaskingConfig"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "engine"
+  ],
+  "$defs": {
+    "Engine": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "postgres",
+            "sqlite",
+            "mysql",
+            "mariadb",
+            "duckdb",
+            "sqlserver",
+            "clickhouse",
+            "trino",
+            "presto",
+            "flightsql",
+            "dremio",
+            "gizmosql",
+            "hive",
+            "spark",
+            "kyuubi",
+            "impala",
+            "elasticsearch",
+            "opensearch",
+            "solr",
+            "meilisearch"
+          ]
+        },
+        {
+          "description": "MongoDB, and the servers that speak its protocol (FerretDB). Its language is not SQL:\nthe core reads it and sends requests (ADR-056).",
+          "type": "string",
+          "const": "mongodb"
+        },
+        {
+          "description": "Redis, and the servers that speak its protocol (Valkey). Its language is not SQL: the\ncore reads each command line and sends its arguments (ADR-056).",
+          "type": "string",
+          "const": "redis"
+        },
+        {
+          "description": "Oracle Database, served only by its plugin, on Oracle's thin driver (ADR-059).",
+          "type": "string",
+          "const": "oracle"
+        },
+        {
+          "description": "libSQL (`sqld`, Turso): SQLite's SQL behind Hrana over HTTP, served only by its plugin\n(ADR-058).",
+          "type": "string",
+          "const": "libsql"
+        },
+        {
+          "description": "Apache Cassandra, and the servers that speak its protocol (ScyllaDB). Its language,\nCQL, is shaped like SQL but is not SQL: sent as text, read by the core's own lists\n(ADR-056).",
+          "type": "string",
+          "const": "cassandra"
+        },
+        {
+          "description": "TDengine, through taosAdapter's REST API. Its SQL is shaped like SQL but its own (super\ntables, tags): sent as text, read by the core's own lists (ADR-056).",
+          "type": "string",
+          "const": "tdengine"
+        },
+        {
+          "description": "Neo4j, a graph database served only by its plugin over its HTTP Query API. Its language,\nCypher, is not SQL: the core reads each statement and sends it as a request (ADR-056).",
+          "type": "string",
+          "const": "neo4j"
+        },
+        {
+          "description": "Databend, served only by its plugin over its HTTP query API. It enforces no read-only\nmode (SDB-350): no read-only connection and no agents.",
+          "type": "string",
+          "const": "databend"
+        },
+        {
+          "description": "Google Cloud Spanner (GoogleSQL), served only by its plugin over its REST API. The\naccess token is the password. No read-only mode and no agents yet.",
+          "type": "string",
+          "const": "spanner"
+        },
+        {
+          "description": "H2's database files, opened through SpelaionDB's JDBC bridge, a plugin that runs the\nuser's Java (ADR-059). No read-only mode and no agents.",
+          "type": "string",
+          "const": "h2"
+        },
+        {
+          "description": "HSQLDB's database files, through the same JDBC bridge as H2 (ADR-059).",
+          "type": "string",
+          "const": "hsqldb"
+        },
+        {
+          "description": "An engine served by a plugin the user added themselves, which is not part of\nSpelaionDB (ADR-041, point 5; ADR-055, point 5): the connection's `external_engine`\nnames which. It has no read-only mode and agents never see it.",
+          "type": "string",
+          "const": "external"
+        },
+        {
+          "description": "Firebird 3 to 5, served by its plugin over Firebird's wire protocol (SDB-319). Its read\nbarrier is a read-only transaction, read back from `MON$TRANSACTIONS`. A running\nstatement cannot be cancelled yet.",
+          "type": "string",
+          "const": "firebird"
+        },
+        {
+          "description": "Google Cloud Firestore, served only by its plugin over its REST API (SDB-336). Its\nlanguage is the query builder of Firestore's libraries, read by the core (ADR-056); its\ncredentials are a service account key the core signs with, or an access token (ADR-095).\nA connection with a host is the emulator, without credentials. No read-only mode and no\nagents.",
+          "type": "string",
+          "const": "firestore"
+        },
+        {
+          "description": "OrientDB 3.2, a multi-model (document and graph) database served only by its plugin over\nthe server's HTTP API, one database per connection. Its SQL is shaped like SQL but its\nown: sent as text, one statement per request, read by the core's own lists (ADR-056).\nNo read-only mode and no agents.",
+          "type": "string",
+          "const": "orientdb"
+        },
+        {
+          "description": "Apache CouchDB 3, a document database served only by its plugin over its HTTP API. Its\nlanguage is the core's HTTP requests (a method, a plain path, a JSON body), the same the\nsearch engines use; the explorer shows its databases as schemas. No read-only mode and\nno agents.",
+          "type": "string",
+          "const": "couchdb"
+        },
+        {
+          "description": "SurrealDB 4, a multi-model database served only by its plugin over the server's HTTP API.\nA connection's database is a namespace and a database, `namespace/database`, which the\ntab's picker changes. SurrealQL is shaped like SQL but its own: sent as text, one\nstatement (or one whole transaction) per request, read by the core's own lists\n(ADR-056). No read-only mode and no agents.",
+          "type": "string",
+          "const": "surrealdb"
+        },
+        {
+          "description": "Couchbase Server 7.6 and later, served only by its plugin over the cluster's Query\nService. Its SQL++ (N1QL) is shaped like SQL but its own: sent as text, one statement\nper request, read by the core's own lists (ADR-056). `database`, when set, is the one\nbucket the explorer shows. No read-only mode and no agents.",
+          "type": "string",
+          "const": "couchbase"
+        },
+        {
+          "description": "Harper 5 (formerly HarperDB), served only by its plugin over its operations API. Its SQL\nsubset is shaped like SQL but read by AlaSQL, not standard SQL: sent as text, one\nstatement per request, read by the core's own lists (ADR-056, ADR-096). `database`, when\nset, is the one database the explorer shows. No read-only mode and no agents.",
+          "type": "string",
+          "const": "harper"
+        }
+      ]
+    },
+    "SecretSpec": {
+      "description": "Reference to a secret. Accepted forms:\n`keychain`, `keychain:<name>`, `env:<VARIABLE>`, `op://<vault>/<item>/<field>`,\n`cmd:<command>` and `prompt` (asked when connecting).",
+      "type": "object",
+      "properties": {
+        "secret": {
+          "type": "string"
+        }
+      },
       "additionalProperties": false,
+      "required": [
+        "secret"
+      ]
+    },
+    "KubernetesConfig": {
       "description": "The cluster resource a connection reaches through `kubectl port-forward` (ADR-015).",
+      "type": "object",
       "properties": {
         "context": {
           "description": "Context of the kubeconfig; its current context when absent.",
@@ -40,6 +362,17 @@
             "string",
             "null"
           ]
+        },
+        "namespace": {
+          "description": "The context's namespace when absent.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resource": {
+          "description": "`svc/<name>`, `pod/<name>` or `deployment/<name>`. Left out only when the connection's\nKubernetes network profile names it (ADR-050).",
+          "type": "string"
         },
         "kubeconfig": {
           "description": "A kubeconfig file instead of the default one (`KUBECONFIG` or `~/.kube/config`).",
@@ -54,102 +387,17 @@
             "string",
             "null"
           ]
-        },
-        "namespace": {
-          "description": "The context's namespace when absent.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "resource": {
-          "description": "`svc/<name>`, `pod/<name>` or `deployment/<name>`.",
-          "type": "string"
         }
       },
-      "required": [
-        "resource"
-      ],
-      "type": "object"
-    },
-    "McpConfig": {
-      "additionalProperties": false,
-      "description": "What an agent can do with this connection (ADR-008).",
-      "properties": {
-        "exposed": {
-          "default": false,
-          "description": "Visible to agents. Off by default.",
-          "type": "boolean"
-        },
-        "max_rows": {
-          "description": "Maximum rows per response.",
-          "format": "uint32",
-          "minimum": 0,
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "writes": {
-          "$ref": "#/$defs/WritePolicy",
-          "default": "deny",
-          "description": "What agents may do (ADR-019): `deny` (read only, the default) or `allow` (writes\nthrough `execute_write`). `confirm` is not supported yet."
-        }
-      },
-      "type": "object"
-    },
-    "SecretSpec": {
-      "additionalProperties": false,
-      "description": "Reference to a secret. Accepted forms:\n`keychain`, `keychain:<name>`, `env:<VARIABLE>`, `op://<vault>/<item>/<field>`,\n`cmd:<command>` and `prompt` (asked when connecting).",
-      "properties": {
-        "secret": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "secret"
-      ],
-      "type": "object"
-    },
-    "SessionConfig": {
-      "additionalProperties": false,
-      "description": "How every new session of a connection starts (ADR-037). Applied in this order when a\nsession opens: the isolation level, the default schema, then the setup statements.",
-      "properties": {
-        "ignore_setup_errors": {
-          "description": "A setup statement the database rejects is skipped instead of failing the session. A\nstatement refused because it writes on a read-only connection still refuses it.",
-          "type": "boolean"
-        },
-        "isolation": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/IsolationLevel"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "The isolation level of the session's transactions; the server's default when absent.\nPostgreSQL, MySQL, MariaDB and SQL Server (`snapshot` only there)."
-        },
-        "schema": {
-          "description": "Where unqualified names are found when a session opens: `search_path` on PostgreSQL\n(this schema, then `public`), the database on MySQL and MariaDB, `SET schema` on DuckDB.\nSQL Server and SQLite have no per-session schema.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "setup": {
-          "description": "SQL run on every new session, split into statements like the editor does (`SET\nsearch_path TO app, public;`, `SET TIME ZONE 'UTC';`…). Sent as written: `${…}`\nvariables are not expanded here. On a read-only connection, on Production and in\nagents' sessions it may only read or change session settings; a statement that writes\nrefuses the session. At most 20000 characters.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "type": "object"
+      "additionalProperties": false
     },
     "TlsConfig": {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
+        "mode": {
+          "$ref": "#/$defs/TlsModeConfig",
+          "default": "prefer"
+        },
         "ca": {
           "description": "Certificate (PEM) of the authority, relative to the repository root or with `~/`.",
           "type": [
@@ -170,195 +418,145 @@
             "string",
             "null"
           ]
-        },
-        "mode": {
-          "$ref": "#/$defs/TlsModeConfig",
-          "default": "prefer"
         }
       },
-      "type": "object"
+      "additionalProperties": false
     },
     "TlsModeConfig": {
       "description": "Same names as libpq's `sslmode`.",
+      "type": "string",
       "enum": [
         "disable",
         "prefer",
         "require",
         "verify-ca",
         "verify-full"
-      ],
-      "type": "string"
+      ]
+    },
+    "PoolerMode": {
+      "description": "How a PostgreSQL pooler hands out server connections (SDB-396).",
+      "oneOf": [
+        {
+          "description": "A server connection for the whole session: as a direct connection.",
+          "type": "string",
+          "const": "session"
+        },
+        {
+          "description": "A server connection for each transaction (PgBouncer's transaction mode).",
+          "type": "string",
+          "const": "transaction"
+        }
+      ]
+    },
+    "SessionConfig": {
+      "description": "How every new session of a connection starts (ADR-037). Applied in this order when a\nsession opens: the isolation level, the default schema, then the setup statements.",
+      "type": "object",
+      "properties": {
+        "setup": {
+          "description": "SQL run on every new session, split into statements like the editor does (`SET\nsearch_path TO app, public;`, `SET TIME ZONE 'UTC';`…). Sent as written: `${…}`\nvariables are not expanded here. On a read-only connection, on Production and in\nagents' sessions it may only read or change session settings; a statement that writes\nrefuses the session. At most 20000 characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ignore_setup_errors": {
+          "description": "A setup statement the database rejects is skipped instead of failing the session. A\nstatement refused because it writes on a read-only connection still refuses it.",
+          "type": "boolean"
+        },
+        "schema": {
+          "description": "Where unqualified names are found when a session opens: `search_path` on PostgreSQL\n(this schema, then `public`), the database on MySQL and MariaDB, `SET schema` on DuckDB.\nSQL Server and SQLite have no per-session schema.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isolation": {
+          "description": "The isolation level of the session's transactions; the server's default when absent.\nPostgreSQL, MySQL, MariaDB and SQL Server (`snapshot` only there).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IsolationLevel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "IsolationLevel": {
+      "description": "A transaction isolation level (ADR-037), as SQL names it.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "read-uncommitted",
+            "read-committed",
+            "repeatable-read",
+            "serializable"
+          ]
+        },
+        {
+          "description": "SQL Server only, where the database allows snapshot isolation.",
+          "type": "string",
+          "const": "snapshot"
+        }
+      ]
+    },
+    "McpConfig": {
+      "description": "What an agent can do with this connection (ADR-008).",
+      "type": "object",
+      "properties": {
+        "exposed": {
+          "description": "Visible to agents. Off by default.",
+          "type": "boolean",
+          "default": false
+        },
+        "max_rows": {
+          "description": "Maximum rows per response.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "writes": {
+          "description": "What agents may do (ADR-019): `deny` (read only, the default) or `allow` (writes\nthrough `execute_write`). `confirm` is not supported yet.",
+          "$ref": "#/$defs/WritePolicy",
+          "default": "deny"
+        }
+      },
+      "additionalProperties": false
     },
     "WritePolicy": {
+      "type": "string",
       "enum": [
         "deny",
         "confirm",
         "allow"
-      ],
-      "type": "string"
-    }
-  },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
-  "description": "A connection: `.spelaion/connections/<folders>/<id>.toml`.",
-  "properties": {
-    "connect_timeout": {
-      "description": "Seconds the database may take to answer when connecting: the TCP connection, TLS and\nthe login (ADR-032). 15 when absent; database servers only. A tunnel's hops have their\nown `connect_timeout` in the tunnel file.",
-      "format": "uint32",
-      "minimum": 0,
-      "type": [
-        "integer",
-        "null"
       ]
     },
-    "database": {
-      "description": "Database; for SQLite and DuckDB, the file path (relative to the repository root).",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "description": {
-      "description": "What the database is for, in the user's words: shown as the connection's tooltip and\nto agents in `list_connections`. It may span lines; at most 2000 characters.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "engine": {
-      "$ref": "#/$defs/Engine"
-    },
-    "env": {
-      "description": "Connection type (ADR-029): `dev`, `test`, `prod` (or `production`) or the id of a type\nin `connection-types.toml`; its badge and safeguards apply. Any other text is a plain\nlabel with no behaviour.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "host": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "keepalive": {
-      "description": "Seconds of idleness after which the app sends the server a keep-alive (ADR-028), so a\nfirewall or the server's own idle timeout does not end an idle session. None while a\ntransaction is open. Off when absent or 0; database servers only.",
-      "format": "uint32",
-      "minimum": 0,
-      "type": [
-        "integer",
-        "null"
-      ]
-    },
-    "kubernetes": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/KubernetesConfig"
+    "MaskingConfig": {
+      "description": "A connection's column masking (ADR-051). Patterns match result column names, ignoring\ncase: `*` is any characters, `?` one character, and a pattern without them is a name.\nMasking keeps values off the screen, the clipboard, files and agents' answers in normal\nwork; it is not access control (an alias such as `SELECT email AS e` gets past it).",
+      "type": "object",
+      "properties": {
+        "always": {
+          "description": "Columns to mask (`*password*`, `email`, `card_number`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
-        {
-          "type": "null"
+        "never": {
+          "description": "Columns to leave visible although a pattern of `always`, or one of the user's own\npatterns, matches them (`email_verified`). Never a connection type's `mask_columns`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
-      ],
-      "description": "Reach the database with `kubectl port-forward` to a resource of a cluster (ADR-015):\n`port` is then the resource's port and `host` is only the name TLS checks."
-    },
-    "local_port": {
-      "description": "A fixed port on 127.0.0.1 for this connection's end of its SSH tunnel, so other tools\ncan use it too. A free port when absent (from the personal `[tunnels]` range, if set).",
-      "format": "uint16",
-      "maximum": 65535,
-      "minimum": 0,
-      "type": [
-        "integer",
-        "null"
-      ]
-    },
-    "mcp": {
-      "$ref": "#/$defs/McpConfig"
-    },
-    "name": {
-      "description": "Display name. If missing, the identifier (the file path) is used.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "password": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/SecretSpec"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Reference to the secret, never the value: `{ secret = \"keychain\" }`."
-    },
-    "port": {
-      "format": "uint16",
-      "maximum": 65535,
-      "minimum": 0,
-      "type": [
-        "integer",
-        "null"
-      ]
-    },
-    "read_only": {
-      "description": "Open read-only (native in SQLite).",
-      "type": "boolean"
-    },
-    "schema_version": {
-      "description": "Format version of this file.",
-      "format": "uint32",
-      "minimum": 0,
-      "type": "integer"
-    },
-    "session": {
-      "$ref": "#/$defs/SessionConfig",
-      "description": "How every new session starts (ADR-037): setup statements, the default schema and the\nisolation level, applied each time a session opens (reconnecting included)."
-    },
-    "sqlite3": {
-      "description": "SQLite with a tunnel: the file is on the tunnel's last hop, opened by its `sqlite3`\n(ADR-018); this names that program when it is not `sqlite3` on the PATH.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "statement_timeout": {
-      "description": "Seconds a statement run from the editor may take before it is cancelled and fails as\ntimed out (ADR-035); none when absent or 0. A run can set its own. Unlike\n`connect_timeout`, it counts once connected, for every engine.",
-      "format": "uint32",
-      "minimum": 0,
-      "type": [
-        "integer",
-        "null"
-      ]
-    },
-    "tags": {
-      "description": "Short labels to find and group connections (`billing`, `eu`, `reporting`…): at most\n20, of up to 32 characters each, without commas, and unique ignoring case.",
-      "items": {
-        "type": "string"
       },
-      "type": "array"
-    },
-    "tls": {
-      "$ref": "#/$defs/TlsConfig"
-    },
-    "tunnel": {
-      "description": "Name of a tunnel in `.spelaion/tunnels/`.",
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "user": {
-      "type": [
-        "string",
-        "null"
-      ]
+      "additionalProperties": false
     }
-  },
-  "required": [
-    "schema_version",
-    "engine"
-  ],
-  "title": "ConnectionFile",
-  "type": "object"
+  }
 }

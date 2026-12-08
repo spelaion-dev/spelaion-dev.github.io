@@ -9,9 +9,13 @@ release, and the JSON schemas of SpelaionDB's configuration files.
 - The download links ask GitHub's API for the latest release: the main button offers the
   installer for the visitor's system and the Install section links every installer. Without
   JavaScript they open the latest release's page.
-- `schema/db/*.schema.json` are copies of SpelaionDB's `schema/` folder, published at
-  `https://spelaion.dev/schema/db/`, the URL its configuration files name. Copy them again, from
-  the released version, when they change there.
+- `schema/db/*.schema.json` are copies of SpelaionDB's `schema/` folder in its newest release,
+  published at `https://spelaion.dev/schema/db/`, the URL its configuration files name.
+  `schema/db/<version>/` keeps the schemas of every release. Each copy has `$id` set to its own
+  URL. The workflow `Sync SpelaionDB` (`.github/workflows/sync-spelaiondb.yml`) copies them every
+  day, and the screenshots below, when there is a new release; run it by hand from the Actions
+  tab to copy at once, or to copy a version again. To run it on your computer:
+  `python3 .github/scripts/sync_spelaiondb.py`.
 - `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the one page. Update
   its `<lastmod>` when `index.html` changes, and add a `<url>` for any new page.
 
@@ -28,6 +32,7 @@ Change a logo there first, then copy it here.
   mark on a limestone square with no margin, because iOS cuts the corners itself.
 - `og.png` is the card shown when the site is shared: `rsvg-convert og.svg -o og.png`.
 - The colors are the first lines of the `<style>` of `index.html` and `404.html`.
-- `screenshots/` are copies of SpelaionDB's `docs/screenshots/sdb-46/after-plan-tree-*-1400.png`.
+- `screenshots/` are copies of SpelaionDB's `docs/screenshots/sdb-46/after-plan-tree-*-1400.png`,
+  from its newest release (copied by the same workflow).
 
 License: Apache-2.0, like SpelaionDB.
