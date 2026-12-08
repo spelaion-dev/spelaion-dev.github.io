@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpelaionSSH: SSH connections for teams | Spelaion</title>
+  <meta name="description" content="SpelaionSSH: an open-source desktop manager of SSH and Telnet connections for teams, with servers shared through git, routes through any number of bastions, and an MCP server for AI agents. For Windows, macOS and Linux.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1ece1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17233f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://spelaion.dev/ssh/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spelaion">
+  <meta property="og:title" content="SpelaionSSH">
+  <meta property="og:description" content="An open-source desktop manager of SSH connections for teams: servers shared through git, routes through any number of bastions, tabs, panes and many windows.">
+  <meta property="og:image" content="https://spelaion.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://spelaion.dev/ssh/">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* The brand's colors (github.com/spelaion-dev/brand): ink, limestone and the amber of a
+       caver's lamp. The light page is the light tile, the dark page the dark tile. Flat
+       shapes only: no gradients and no shadows. */
+    :root {
+      --bg: #f1ece1;          /* limestone */
+      --surface: #f8f5ee;
+      --line: #ddd6c8;        /* tile edge */
+      --line-strong: #bdb5a4;
+      --text: #17233f;        /* ink */
+      --muted: #555d70;
+      --lamp: #f29d1d;        /* lamp amber */
+      --on-lamp: #17233f;
+      --code-bg: #17233f;
+      --code-text: #f1ece1;
+      --code-lamp: #ffb938;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17233f;        /* ink */
+        --surface: #1e2c4d;
+        --line: #2f3e63;
+        --line-strong: #4a5a82;
+        --text: #f1ece1;      /* limestone */
+        --muted: #b5b0a6;
+        --lamp: #ffb938;      /* lamp amber, bright */
+        --code-bg: #101a31;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible, .button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 4px; }
+    img { max-width: 100%; height: auto; display: block; }
+    code { font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+    .wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+    section[id] { scroll-margin-top: 1.5rem; }
+
+    header { padding: 1.1rem 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .55rem; font-weight: 600; font-size: 1.1rem; letter-spacing: .01em; text-decoration: none; }
+    .brand picture { flex: none; }
+    .brand img { width: 2.25rem; height: 2.25rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem 1.4rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: var(--text); }
+
+    main { flex: 1; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 3rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--lamp); }
+    h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); font-weight: 600; line-height: 1.06; margin: 1rem 0; letter-spacing: -.025em; text-wrap: balance; }
+    h1 .lamp { text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: .1em; text-underline-offset: .14em; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 35rem; margin: 0 0 1.75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .button {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: var(--lamp); color: var(--on-lamp); border: 1px solid var(--lamp);
+      font-weight: 600; text-decoration: none; padding: .8rem 1.25rem; border-radius: .6rem;
+      transition: transform .12s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button.secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
+    .button.secondary:hover { border-color: var(--text); }
+    .button svg { width: 1.1rem; height: 1.1rem; flex: none; }
+    .meta { margin-top: .9rem; font-size: .9rem; color: var(--muted); min-height: 1.4em; }
+    .art { display: flex; justify-content: center; }
+    .art img { width: min(19rem, 70vw); }
+
+    .shot { padding-bottom: 4rem; }
+    .shot picture { display: block; border: 1px solid var(--line-strong); border-radius: .75rem; overflow: hidden; background: var(--surface); }
+    .shot p { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; text-align: center; }
+
+    .section { border-top: 1px solid var(--line); padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    h2 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -.015em; }
+    .intro { margin: 0 0 2rem; color: var(--muted); max-width: 40rem; }
+    h3 { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .card p + p { margin-top: .6rem; }
+    .card a { color: var(--text); }
+    .engines { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 2rem 0 0; }
+    .engines li { border: 1px solid var(--line-strong); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; }
+
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .checks { list-style: none; padding: 0; margin: 0; }
+    .checks li { position: relative; padding-left: 1.4rem; margin-bottom: .6rem; color: var(--muted); }
+    .checks li::before { content: ""; position: absolute; left: 0; top: .5em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--lamp); }
+    .terminal { background: var(--code-bg); color: var(--code-text); border: 1px solid var(--line); border-radius: .75rem; padding: 1.1rem 1.25rem; font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; font-size: .9rem; overflow-x: auto; }
+    .terminal pre { margin: 0; font: inherit; }
+    .terminal .dim { color: #b5b0a6; }
+    .terminal .lamp { color: var(--code-lamp); }
+    .after-terminal { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
+
+    .links { list-style: none; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+    .links a { font-weight: 600; }
+    .note { margin: 1.5rem 0 0; color: var(--muted); font-size: .95rem; max-width: 46rem; }
+
+    .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .product { display: flex; align-items: center; gap: 1rem; }
+    .product img { width: 4.5rem; height: 4.5rem; flex: none; }
+    .product div { flex: 1; min-width: 0; }
+    .badge { font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; white-space: nowrap; }
+    .badge.now { background: var(--lamp); color: var(--on-lamp); }
+    .badge.soon { border: 1px solid var(--line-strong); color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .85rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+
+    @media (max-width: 56rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; padding-bottom: 2.5rem; gap: 1.5rem; }
+      .art { order: -1; justify-content: flex-start; }
+      .art img { width: 7rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    }
+    @media (max-width: 38rem) {
+      .grid, .products { grid-template-columns: minmax(0, 1fr); }
+      .product { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+      .product .badge { grid-column: 2; justify-self: start; }
+      nav .wide { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+
+    /* This page only. */
+    .pill { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .1rem .55rem; border-radius: 999px; margin-bottom: .6rem; }
+    .pill.now { background: var(--lamp); color: var(--on-lamp); }
+    .pill.next { border: 1px solid var(--line-strong); color: var(--muted); }
+    a.product { text-decoration: none; }
+    a.product:hover { border-color: var(--line-strong); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/">
+        <picture>
+          <source srcset="/logos/spelaion-dark.svg" media="(prefers-color-scheme: dark)">
+          <img src="/logos/spelaion-light.svg" alt="" width="36" height="36">
+        </picture>
+        Spelaion
+      </a>
+      <nav aria-label="Main">
+        <a class="wide" href="#features">Features</a>
+        <a class="wide" href="#roadmap">What's next</a>
+        <a href="#try">Try it</a>
+        <a href="https://github.com/spelaion-dev/spelaionssh">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow">Open source · Early release</span>
+        <h1>Every server, <span class="lamp">behind every bastion</span>.</h1>
+        <p class="lead">
+          SpelaionSSH is a desktop manager of SSH and Telnet connections, made for teams: the
+          servers live in files you share through git, and passwords stay with each person.
+          For Windows, macOS and Linux.
+        </p>
+        <div class="actions">
+          <a class="button" href="#try">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg>
+            Try version 0.1
+          </a>
+          <a class="button secondary" href="https://github.com/spelaion-dev/spelaionssh/releases">Watch for releases</a>
+        </div>
+        <div class="meta">Free and open source, under the Apache License 2.0. No installers yet: <a href="#try">build it from source</a>.</div>
+      </div>
+      <div class="art">
+        <picture>
+          <source srcset="/logos/spelaionssh-dark.svg" media="(prefers-color-scheme: dark)">
+          <img src="/logos/spelaionssh-light.svg" alt="The SpelaionSSH logo: the σ of Spelaion, its bar cut into the teeth of a key, lit by a caver's lamp" width="304" height="304">
+        </picture>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <h2>What it does</h2>
+      <p class="intro">For teams that keep tens or hundreds of servers behind bastions and proxies, open many sessions at once and need them to stay out of the way.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="pill now">In 0.1</span>
+          <h3>Made for teams</h3>
+          <p>Servers, folders and bastions are TOML files the team reviews in git. Folders set defaults their servers inherit; what differs per person, a user name or a password, is named there and kept by each person.</p>
+        </div>
+        <div class="card">
+          <span class="pill now">In 0.1</span>
+          <h3>Through any bastion</h3>
+          <p>Chains of SSH hops, SOCKS and HTTP proxies, a hop's own command and port knocking. When something fails, it names the hop that failed and why.</p>
+        </div>
+        <div class="card">
+          <span class="pill now">In 0.1</span>
+          <h3>Every way to log in</h3>
+          <p>Keys in OpenSSH and PuTTY formats, passwords, one-time codes, certificates and agents, OpenSSH's and Pageant. Passwords go to the system's keychain, never to a file.</p>
+        </div>
+        <div class="card">
+          <span class="pill now">In 0.1</span>
+          <h3>Safe by default</h3>
+          <p>Host keys are checked against your <code>known_hosts</code>. A changed or revoked key blocks, and cannot be accepted with one click. A server on old algorithms says so in an amber banner.</p>
+        </div>
+        <div class="card">
+          <span class="pill now">In 0.1</span>
+          <h3>A real terminal</h3>
+          <p>True colour, mouse, Unicode and the server's own character encoding. Sessions open in tabs, reconnect on request and never send again anything you typed. SSH and Telnet, over the same routes.</p>
+        </div>
+        <div class="card">
+          <span class="pill now">In 0.1</span>
+          <h3>Self-contained and light</h3>
+          <p>SSH and Telnet are inside the app, with nothing to install beside it, on the system's own webview. In English and Spanish, light and dark.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="roadmap">
+      <h2>What's next</h2>
+      <p class="intro">Version 0.1 is the first session. These come in the next releases.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="pill next">Next</span>
+          <h3>Team folders</h3>
+          <p>Use the team's repository directly. A change that arrives with a pull is shown to you before it is used.</p>
+        </div>
+        <div class="card">
+          <span class="pill next">Next</span>
+          <h3>Panes, windows and multi-input</h3>
+          <p>Split tabs into panes, move them between windows without reconnecting, and type one line into many sessions at once.</p>
+        </div>
+        <div class="card">
+          <span class="pill next">Next</span>
+          <h3>Files and forwards</h3>
+          <p>A built-in file explorer over SFTP or SCP, with a transfer queue, and local, remote and SOCKS port forwards.</p>
+        </div>
+        <div class="card">
+          <span class="pill next">Next</span>
+          <h3>Containers and pods</h3>
+          <p>Shells and logs of the Docker containers and Kubernetes pods behind your servers, as sessions like any other.</p>
+        </div>
+        <div class="card">
+          <span class="pill next">Next</span>
+          <h3>Safe AI agents</h3>
+          <p>An MCP server. A connection is invisible to agents until you turn it on, secrets never reach them, and every call is recorded.</p>
+        </div>
+        <div class="card">
+          <span class="pill next">Next</span>
+          <h3>Bring your servers</h3>
+          <p>Import from OpenSSH's <code>config</code>, PuTTY sessions and WinSSHTerm.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="try">
+      <div class="split">
+        <div>
+          <h2>Try it</h2>
+          <p class="intro">There are no installers yet. Version 0.1 is for trying it out: build it from source with Rust 1.85 or later, Node.js 22.18 or later and Tauri's prerequisites for your system.</p>
+          <ul class="checks">
+            <li>Tried at a screen on Windows. Built and tested on Linux and macOS too.</li>
+            <li>Your servers stay in plain files, so nothing is lost when installers arrive.</li>
+            <li>Shares environment types and network profiles with SpelaionDB.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="terminal" role="group" aria-label="Building SpelaionSSH from source">
+            <pre><span class="lamp">$</span> git clone https://github.com/spelaion-dev/spelaionssh
+<span class="lamp">$</span> cd spelaionssh/apps/desktop
+<span class="lamp">$</span> npm ci
+<span class="lamp">$</span> npm run tauri dev</pre>
+          </div>
+          <p class="after-terminal">The full steps, with each system's prerequisites, are in the <a href="https://github.com/spelaion-dev/spelaionssh#build-and-test">README</a>. To hear when installers are out, watch the repository's releases on GitHub or write to <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="family">
+      <h2>The Spelaion family</h2>
+      <p class="intro">Spelaion comes from σπήλαιον, Greek for “cave”. Every product carries the σ the name starts with and, inside it, the amber of a caver's lamp.</p>
+      <div class="products">
+        <a class="card product" href="/">
+          <picture>
+            <source srcset="/logos/spelaiondb-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="/logos/spelaiondb-light.svg" alt="" width="72" height="72" loading="lazy">
+          </picture>
+          <div>
+            <h3>SpelaionDB</h3>
+            <p>Desktop database client with SSH tunnels and an MCP server.</p>
+          </div>
+          <span class="badge now">Available</span>
+        </a>
+        <div class="card product">
+          <picture>
+            <source srcset="/logos/spelaionssh-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="/logos/spelaionssh-light.svg" alt="" width="72" height="72" loading="lazy">
+          </picture>
+          <div>
+            <h3>SpelaionSSH</h3>
+            <p>Manage your SSH connections, tunnels and keys.</p>
+          </div>
+          <span class="badge soon">Early release</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Free and open source, under the Apache License 2.0.</span>
+      <span><a href="https://github.com/spelaion-dev">GitHub</a> · <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a></span>
+    </div>
+  </footer>
+</body>
+</html>
