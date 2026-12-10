@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spelaion.dev/schema/db/0.21.0/user.schema.json",
+  "title": "UserFile",
+  "description": "Personal configuration: `<user config>/spelaiondb/user.toml`. Never goes to git.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0,
+      "default": 1
+    },
+    "vars": {
+      "description": "Values for `${user.<name>}` in the repository's connections.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    },
+    "tunnels": {
+      "$ref": "#/$defs/TunnelPreferences"
+    },
+    "masking": {
+      "description": "Columns masked on every connection on this computer (ADR-051).",
+      "$ref": "#/$defs/UserMasking"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "TunnelPreferences": {
+      "description": "Personal settings of every SSH tunnel on this computer.",
+      "type": "object",
+      "properties": {
+        "port_min": {
+          "description": "Local ports for tunnels are taken from `port_min` to `port_max` (both included), for\na firewall that only allows some; any free port when absent. Both or neither.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "port_max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "additionalProperties": false
+    },
+    "UserMasking": {
+      "description": "The user's own masking patterns, for every connection (ADR-051).",
+      "type": "object",
+      "properties": {
+        "always": {
+          "description": "Columns to mask, as a connection's `[masking] always` patterns. A personal\nconnection's `never` may leave one of them visible; a repository connection's cannot.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
