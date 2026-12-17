@@ -1,16 +1,26 @@
 # spelaion.dev
 
-The website of [Spelaion](https://spelaion.dev): a page about
-[SpelaionDB](https://github.com/spelaion-dev/spelaiondb), with download links for its latest
-release, a page about [SpelaionSSH](https://github.com/spelaion-dev/spelaionssh) at `/ssh/`,
-and the JSON schemas of SpelaionDB's configuration files.
+The website of [Spelaion](https://spelaion.dev): a home page that shows its apps,
+[SpelaionDB](https://github.com/spelaion-dev/spelaiondb) at `/db/` and
+[SpelaionSSH](https://github.com/spelaion-dev/spelaionssh) at `/ssh/`, each with download links
+for its latest release, and the JSON schemas of SpelaionDB's configuration files.
 
 - Plain HTML and CSS, no build step, served by GitHub Pages at `spelaion.dev` (`CNAME`). To see
   it on your computer: `python3 -m http.server` in this folder.
-- The download links ask GitHub's API for the latest release (of SpelaionDB on the home page, of
-  SpelaionSSH on `/ssh/`): the main button offers the
-  installer for the visitor's system and the Install section links every installer. Without
-  JavaScript they open the latest release's page.
+- Every page uses `assets/site.css`, the site's one stylesheet, `assets/theme.js` and
+  `assets/download.js`. The
+  look follows the apps' own UI guidelines (`docs/ui-guidelines.md` in each app's repository):
+  the system font, two weights, small corners, neutral surfaces and the lamp's amber as the one
+  accent. Each page opens in the "cave", an ink band that stays dark in both themes.
+- `assets/download.js` asks GitHub's API for each app's latest release: a download button
+  (`data-download="db"` or `"ssh"`) offers the installer for the visitor's system, an Install
+  link (`data-app` and `data-asset`, a pattern of the file's name) points at its file, and a
+  `data-release` line shows the version. Without JavaScript they open the latest release's page.
+  The patterns of each app's files are at the top of the script.
+- `assets/theme.js`, loaded in each page's `<head>`, keeps the theme the visitor picks in the
+  header (System, Light or Dark) in `localStorage`. The colors in `assets/site.css` are
+  `light-dark()` pairs that follow `color-scheme`, which `data-theme` on `<html>` sets; the
+  script also points each `<picture>`'s theme-dependent `<source>` at the chosen theme.
 - `schema/db/*.schema.json` are copies of SpelaionDB's `schema/` folder in its newest release,
   published at `https://spelaion.dev/schema/db/`, the URL its configuration files name.
   `schema/db/<version>/` keeps the schemas of every release. Each copy has `$id` set to its own
@@ -18,8 +28,8 @@ and the JSON schemas of SpelaionDB's configuration files.
   day, and the screenshots below, when there is a new release; run it by hand from the Actions
   tab to copy at once, or to copy a version again. To run it on your computer:
   `python3 .github/scripts/sync_spelaiondb.py`.
-- `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the one page. Update
-  its `<lastmod>` when `index.html` changes, and add a `<url>` for any new page.
+- `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the pages. Update
+  a page's `<lastmod>` when it changes, and add a `<url>` for any new page.
 
 ## Brand
 
@@ -33,9 +43,10 @@ Change a logo there first, then copy it here.
   `rsvg-convert -w 64 -h 64 icon.svg -o favicon.png`. `apple-touch-icon.png` (180px) is the same
   mark on a limestone square with no margin, because iOS cuts the corners itself.
 - `og.png` is the card shown when the site is shared: `rsvg-convert og.svg -o og.png`.
-- The colors are the first lines of the `<style>` of `index.html`, `ssh/index.html` and
-  `404.html`. `ssh/index.html` carries a copy of the home page's styles: change both.
+- The colors are the first lines of `assets/site.css`.
 - `screenshots/` are copies of SpelaionDB's `docs/screenshots/sdb-46/after-plan-tree-*-1400.png`,
-  from its newest release (copied by the same workflow).
+  from its newest release (copied by the same workflow), shown on the home page and `/db/`.
+- `ssh/screenshot-{light,dark}.png` are copies of SpelaionSSH's
+  `docs/website/ssh/screenshot-*.png`, copied by hand.
 
 License: Apache-2.0, like SpelaionDB.
