@@ -47,6 +47,10 @@ Change a logo there first, then copy it here.
 - `screenshots/` are copies of SpelaionDB's `docs/screenshots/sdb-46/after-plan-tree-*-1400.png`,
   from its newest release (copied by the same workflow), shown on the home page and `/db/`.
 - `ssh/screenshot-{light,dark}.png` are copies of SpelaionSSH's
-  `docs/website/ssh/screenshot-*.png`, copied by hand.
+  `docs/website/ssh/screenshot-*.png`, from its newest release, copied every day by the workflow
+  `Sync SpelaionSSH` (`.github/workflows/sync-spelaionssh.yml`) when they change; run it by hand
+  from the Actions tab to copy at once. To run it on your computer:
+  `python3 .github/scripts/sync_spelaionssh.py`. SpelaionSSH keeps only those pictures: the text
+  of `/ssh/` lives here.
 
 License: Apache-2.0, like SpelaionDB.

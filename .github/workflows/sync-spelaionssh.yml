@@ -1,0 +1,50 @@
+# Copies the screenshots of SpelaionSSH's newest release into the site
+# (.github/scripts/sync_spelaionssh.py): its `docs/website/ssh/screenshot-{light,dark}.png`
+# replace `ssh/screenshot-{light,dark}.png`. The page's text lives here, not in SpelaionSSH.
+#
+# SpelaionSSH is another repository, so its releases cannot start this workflow by themselves: it
+# looks every day, and it can be run by hand (Actions > Sync SpelaionSSH > Run workflow).
+# SpelaionSSH's release workflow can also start it right away by sending a `spelaionssh-released`
+# repository_dispatch, with a token that may write to this repository.
+#
+# Changes are committed straight to main, which GitHub Pages publishes. It shares its
+# concurrency group with Sync SpelaionDB, so the two never push to main at the same time.
+name: Sync SpelaionSSH
+
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [spelaionssh-released]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-site
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Copy the newest release's screenshots
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/sync_spelaionssh.py
+      - name: Commit and push
+        env:
+          VERSION: ${{ steps.sync.outputs.version }}
+        run: |
+          git add ssh/screenshot-light.png ssh/screenshot-dark.png
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Show the window of SpelaionSSH $VERSION" \
+            -m "Copied by the Sync SpelaionSSH workflow from spelaion-dev/spelaionssh's releases."
+          git push origin HEAD:main

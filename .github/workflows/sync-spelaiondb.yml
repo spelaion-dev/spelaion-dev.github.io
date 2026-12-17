@@ -7,7 +7,8 @@
 # version to copy again. SpelaionDB's release workflow can also start it right away by sending a
 # `spelaiondb-released` repository_dispatch, with a token that may write to this repository.
 #
-# Changes are committed straight to main, which GitHub Pages publishes.
+# Changes are committed straight to main, which GitHub Pages publishes. It shares its
+# concurrency group with Sync SpelaionSSH, so the two never push to main at the same time.
 name: Sync SpelaionDB
 
 on:
@@ -26,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-spelaiondb
+  group: sync-site
   cancel-in-progress: false
 
 jobs:
