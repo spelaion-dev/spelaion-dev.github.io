@@ -42,7 +42,9 @@ Change a logo there first, then copy it here.
 - `favicon.png` (64px) and `icon-256.png` are `icon.svg` rendered with
   `rsvg-convert -w 64 -h 64 icon.svg -o favicon.png`. `apple-touch-icon.png` (180px) is the same
   mark on a limestone square with no margin, because iOS cuts the corners itself.
-- `og.png` is the card shown when the site is shared: `rsvg-convert og.svg -o og.png`.
+- `og.png` is the card shown when the home page is shared, and `og-db.png` and `og-ssh.png` those
+  of `/db/` and `/ssh/`. Each is its `.svg` rendered at 1200×630: `rsvg-convert og.svg -o og.png`,
+  or with a browser, as in `msedge --headless --window-size=1200,630 --screenshot=og.png og.svg`.
 - The colors are the first lines of `assets/site.css`.
 - `screenshots/` are copies of SpelaionDB's `docs/screenshots/sdb-46/after-plan-tree-*-1400.png`,
   from its newest release (copied by the same workflow), shown on the home page and `/db/`.

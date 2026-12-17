@@ -1,16 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- The card shown when https://spelaion.dev/ is shared: Spelaion's mark, its name and its two
+       apps. og-db.svg and og-ssh.svg are the apps' pages' cards. -->
   <rect width="1200" height="630" fill="#17233f"/>
   <g transform="translate(60 97) scale(0.426)">
+    <circle cx="424" cy="512" r="200" fill="none" stroke="#f1ece1" stroke-width="104"/>
+    <path d="M424 312 H792" fill="none" stroke="#f1ece1" stroke-width="104" stroke-linecap="round"/>
+    <circle cx="424" cy="512" r="68" fill="#ffb938"/>
+  </g>
+  <text x="470" y="278" font-family="Adwaita Sans, Segoe UI Variable Display, Segoe UI, sans-serif" font-weight="600" font-size="104" fill="#f1ece1" letter-spacing="-2">Spelaion</text>
+  <text font-family="Adwaita Sans, Segoe UI Variable Display, Segoe UI, sans-serif" font-size="36" fill="#b5b0a6">
+    <tspan x="474" y="348">Open-source desktop apps</tspan>
+    <tspan x="474" y="396">for databases and servers.</tspan>
+  </text>
+  <g transform="translate(460.2 429.8) scale(0.075)">
     <path d="M184 372 A288 160 0 0 0 760 372 V512 A288 160 0 0 1 184 512 Z" fill="#f1ece1"/>
     <path d="M184 556 A288 160 0 0 0 760 556 V696 A288 160 0 0 1 184 696 Z" fill="#f1ece1"/>
     <ellipse cx="472" cy="328" rx="240" ry="112" fill="#ffb938" stroke="#f1ece1" stroke-width="96"/>
     <path d="M472 216 H792" fill="none" stroke="#f1ece1" stroke-width="96" stroke-linecap="round"/>
   </g>
-  <text x="470" y="290" font-family="Adwaita Sans, sans-serif" font-weight="600" font-size="96" fill="#f1ece1" letter-spacing="-2">SpelaionDB</text>
-  <text font-family="Adwaita Sans, sans-serif" font-size="36" fill="#b5b0a6">
-    <tspan x="474" y="362">An open-source database client</tspan>
-    <tspan x="474" y="410">with SSH tunnels and an MCP server</tspan>
-    <tspan x="474" y="458">for AI agents.</tspan>
-  </text>
-  <text x="474" y="540" font-family="Adwaita Sans, sans-serif" font-weight="600" font-size="30" fill="#ffb938">spelaion.dev</text>
+  <text x="530" y="478" font-family="Adwaita Sans, Segoe UI Variable Display, Segoe UI, sans-serif" font-weight="600" font-size="30" fill="#f1ece1">SpelaionDB</text>
+  <g transform="translate(754 440) scale(0.065)">
+    <circle cx="376" cy="512" r="168" fill="none" stroke="#f1ece1" stroke-width="96"/>
+    <path d="M376 344 H824 V448 M688 344 V496" fill="none" stroke="#f1ece1" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="376" cy="512" r="60" fill="#ffb938"/>
+  </g>
+  <text x="822" y="478" font-family="Adwaita Sans, Segoe UI Variable Display, Segoe UI, sans-serif" font-weight="600" font-size="30" fill="#f1ece1">SpelaionSSH</text>
+  <text x="474" y="556" font-family="Adwaita Sans, Segoe UI Variable Display, Segoe UI, sans-serif" font-weight="600" font-size="30" fill="#ffb938">spelaion.dev</text>
 </svg>
