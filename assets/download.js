@@ -3,7 +3,8 @@
 //   `[data-label]` says which;
 // - a link `a[data-app="<app>"][data-asset="<pattern>"]` gets the file its pattern names;
 // - a line `[data-release="<app>"]` gets the version, the release notes and, when it has
-//   `data-all`, a link to every download.
+//   `data-all`, a link to every download;
+// - a `[data-version="<app>"]` in a sentence gets the version's first two numbers.
 // Without JavaScript, or if GitHub cannot be reached, they all keep the latest release's page.
 (() => {
   const APPS = {
@@ -84,6 +85,9 @@
 
       const version = (release.tag_name || "").replace(/^v/, "");
       if (!version || !release.html_url) return;
+      for (const el of document.querySelectorAll(`[data-version="${key}"]`)) {
+        el.textContent = version.split(".").slice(0, 2).join(".");
+      }
       for (const line of document.querySelectorAll(`[data-release="${key}"]`)) {
         const parts = [document.createElement("span")];
         parts[0].textContent = `Version ${version}`;

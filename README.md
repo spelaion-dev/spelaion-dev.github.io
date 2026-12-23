@@ -18,7 +18,8 @@ for its latest release, and the JSON schemas of SpelaionDB's configuration files
 - `assets/download.js` asks GitHub's API for each app's latest release: a download button
   (`data-download="db"` or `"ssh"`) offers the installer for the visitor's system, an Install
   link (`data-app` and `data-asset`, a pattern of the file's name) points at its file, and a
-  `data-release` line shows the version. Without JavaScript they open the latest release's page.
+  `data-release` line shows the version, and a `data-version` keeps the one in a sentence of
+  `/ssh/` up to date. Without JavaScript they open the latest release's page.
   The patterns of each app's files are at the top of the script.
 - `assets/theme.js`, loaded in each page's `<head>`, keeps the theme the visitor picks in the
   header (System, Light or Dark) in `localStorage`. The colors in `assets/site.css` are
