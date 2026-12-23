@@ -12,10 +12,14 @@ for its latest release, and the JSON schemas of SpelaionDB's configuration files
   look follows the apps' own UI guidelines (`docs/ui-guidelines.md` in each app's repository):
   the system font, two weights, small corners, neutral surfaces and the lamp's amber as the one
   accent. Each page opens in the "cave", an ink band that stays dark in both themes.
+- The route drawn on the home page is there twice in `index.html`: across for wide screens
+  (`route-wide`) and straight down for phones (`route-deep`), where the wide one would be too
+  small to read. Change both together.
 - `assets/download.js` asks GitHub's API for each app's latest release: a download button
   (`data-download="db"` or `"ssh"`) offers the installer for the visitor's system, an Install
   link (`data-app` and `data-asset`, a pattern of the file's name) points at its file, and a
-  `data-release` line shows the version. Without JavaScript they open the latest release's page.
+  `data-release` line shows the version, and a `data-version` keeps the one in a sentence of
+  `/ssh/` up to date. Without JavaScript they open the latest release's page.
   The patterns of each app's files are at the top of the script.
 - `assets/theme.js`, loaded in each page's `<head>`, keeps the theme the visitor picks in the
   header (System, Light or Dark) in `localStorage`. The colors in `assets/site.css` are

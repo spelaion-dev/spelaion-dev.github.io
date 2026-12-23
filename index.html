@@ -26,71 +26,106 @@
   <script src="/assets/theme.js"></script>
 </head>
 <body>
-  <div class="cave">
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">
-          <img src="/logos/spelaion-dark.svg" alt="" width="32" height="32">
-          <span class="brand-name">Spelaion</span>
-        </a>
-        <div class="header-end">
-          <nav class="site-nav" aria-label="Main">
-            <a href="/db/">SpelaionDB</a>
-            <a href="/ssh/">SpelaionSSH</a>
-            <a class="wide" href="https://github.com/spelaion-dev">GitHub</a>
-          </nav>
-          <div class="theme-switch" role="group" aria-label="Theme" hidden>
-            <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></button>
-            <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-            <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-          </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header cave">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/logos/spelaion-dark.svg" alt="" width="32" height="32">
+        <span class="brand-name">Spelaion</span>
+      </a>
+      <div class="header-end">
+        <nav class="site-nav" aria-label="Main">
+          <a href="/db/"><span class="prefix">Spelaion</span>DB</a>
+          <a href="/ssh/"><span class="prefix">Spelaion</span>SSH</a>
+          <a class="wide" href="https://github.com/spelaion-dev">GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Theme" hidden>
+          <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></button>
+          <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="wrap hero">
-      <div>
-        <h1>Reach every database and server, however deep it sits.</h1>
-        <p class="lead">
-          Spelaion makes open-source desktop apps for the people who look after them:
-          <strong>SpelaionDB</strong>, a database client, and <strong>SpelaionSSH</strong>, an
-          SSH manager. Both go through your bastions, share a team's connections through git and
-          let AI agents in only as far as you allow.
-        </p>
-      </div>
-      <svg class="route" viewBox="0 50 560 220" role="img" aria-labelledby="route-title">
-        <title id="route-title">A route from this computer, through a bastion and a second hop, to a PostgreSQL database opened in SpelaionDB and a server opened in SpelaionSSH</title>
-        <path class="base" d="M24 160 H300"/>
-        <path class="base" d="M300 160 C352 160 348 94 400 94"/>
-        <path class="base" d="M300 160 C352 160 348 226 400 226"/>
-        <path class="lit s1" pathLength="1" d="M24 160 H170"/>
-        <path class="lit s2" pathLength="1" d="M170 160 H300"/>
-        <path class="lit s3" pathLength="1" d="M300 160 C352 160 348 94 400 94"/>
-        <path class="lit s3" pathLength="1" d="M300 160 C352 160 348 226 400 226"/>
+  <main id="main">
+    <div class="cave">
+      <section class="wrap hero">
+        <div>
+          <h1>Reach every database and server, however deep it sits.</h1>
+          <p class="lead">
+            Spelaion makes open-source desktop apps for the people who look after them:
+            <strong>SpelaionDB</strong>, a database client, and <strong>SpelaionSSH</strong>, an
+            SSH manager. Both go through your bastions, share a team’s connections through git and
+            let AI agents in only as far as you allow.
+          </p>
+          <div class="actions">
+            <a class="button quiet" href="#db">See SpelaionDB</a>
+            <a class="button quiet" href="#ssh">See SpelaionSSH</a>
+          </div>
+        </div>
+        <svg class="route route-wide" viewBox="0 50 560 220" role="img" aria-labelledby="route-title">
+          <title id="route-title">A route from this computer, through a bastion and a second hop, to a PostgreSQL database opened in SpelaionDB and a server opened in SpelaionSSH</title>
+          <path class="base" d="M24 160 H300"/>
+          <path class="base" d="M300 160 C352 160 348 94 400 94"/>
+          <path class="base" d="M300 160 C352 160 348 226 400 226"/>
+          <path class="lit s1" pathLength="1" d="M24 160 H170"/>
+          <path class="lit s2" pathLength="1" d="M170 160 H300"/>
+          <path class="lit s3" pathLength="1" d="M300 160 C352 160 348 94 400 94"/>
+          <path class="lit s3" pathLength="1" d="M300 160 C352 160 348 226 400 226"/>
 
-        <circle class="home" cx="24" cy="160" r="9"/>
-        <circle class="hop" cx="170" cy="160" r="8"/>
-        <circle class="hop-lit n1" cx="170" cy="160" r="5"/>
-        <circle class="hop" cx="300" cy="160" r="8"/>
-        <circle class="hop-lit n2" cx="300" cy="160" r="5"/>
+          <circle class="home" cx="24" cy="160" r="9"/>
+          <circle class="hop" cx="170" cy="160" r="8"/>
+          <circle class="hop-lit n1" cx="170" cy="160" r="5"/>
+          <circle class="hop" cx="300" cy="160" r="8"/>
+          <circle class="hop-lit n2" cx="300" cy="160" r="5"/>
 
-        <rect class="end" x="400" y="66" width="150" height="56" rx="6"/>
-        <rect class="end-lit n3" x="400" y="66" width="150" height="56" rx="6"/>
-        <rect class="end" x="400" y="198" width="150" height="56" rx="6"/>
-        <rect class="end-lit n3" x="400" y="198" width="150" height="56" rx="6"/>
+          <rect class="end" x="400" y="66" width="150" height="56" rx="6"/>
+          <rect class="end-lit n3" x="400" y="66" width="150" height="56" rx="6"/>
+          <rect class="end" x="400" y="198" width="150" height="56" rx="6"/>
+          <rect class="end-lit n3" x="400" y="198" width="150" height="56" rx="6"/>
 
-        <text x="6" y="196">this computer</text>
-        <text x="170" y="196" text-anchor="middle">bastion.ops</text>
-        <text x="300" y="196" text-anchor="middle">10.0.8.2</text>
-        <text class="end-name" x="414" y="90">postgres:5432</text>
-        <text class="end-app" x="414" y="109">in SpelaionDB</text>
-        <text class="end-name" x="414" y="222">web-01:22</text>
-        <text class="end-app" x="414" y="241">in SpelaionSSH</text>
-      </svg>
-    </section>
-  </div>
+          <text x="6" y="196">this computer</text>
+          <text x="170" y="136" text-anchor="middle">bastion.ops</text>
+          <text x="322" y="196" text-anchor="end">10.0.8.2</text>
+          <text class="end-name" x="414" y="90">postgres:5432</text>
+          <text class="end-app" x="414" y="109">in SpelaionDB</text>
+          <text class="end-name" x="414" y="222">web-01:22</text>
+          <text class="end-app" x="414" y="241">in SpelaionSSH</text>
+        </svg>
+        <!-- The same route for narrow screens, straight down, so its names keep a size that can be read. -->
+        <svg class="route route-deep" viewBox="0 0 320 288" role="img" aria-labelledby="route-deep-title">
+          <title id="route-deep-title">A route from this computer, through a bastion and a second hop, to a PostgreSQL database opened in SpelaionDB and a server opened in SpelaionSSH</title>
+          <path class="base" d="M14 14 V126"/>
+          <path class="base" d="M14 126 V172 Q14 188 30 188 H52"/>
+          <path class="base" d="M14 126 V240 Q14 256 30 256 H52"/>
+          <path class="lit s1" pathLength="1" d="M14 14 V70"/>
+          <path class="lit s2" pathLength="1" d="M14 70 V126"/>
+          <path class="lit s3" pathLength="1" d="M14 126 V172 Q14 188 30 188 H52"/>
+          <path class="lit s3" pathLength="1" d="M14 126 V240 Q14 256 30 256 H52"/>
 
-  <main>
+          <circle class="home" cx="14" cy="14" r="9"/>
+          <circle class="hop" cx="14" cy="70" r="8"/>
+          <circle class="hop-lit n1" cx="14" cy="70" r="5"/>
+          <circle class="hop" cx="14" cy="126" r="8"/>
+          <circle class="hop-lit n2" cx="14" cy="126" r="5"/>
+
+          <rect class="end" x="52" y="160" width="190" height="56" rx="6"/>
+          <rect class="end-lit n3" x="52" y="160" width="190" height="56" rx="6"/>
+          <rect class="end" x="52" y="228" width="190" height="56" rx="6"/>
+          <rect class="end-lit n3" x="52" y="228" width="190" height="56" rx="6"/>
+
+          <text x="40" y="19">this computer</text>
+          <text x="40" y="75">bastion.ops</text>
+          <text x="40" y="131">10.0.8.2</text>
+          <text class="end-name" x="66" y="184">postgres:5432</text>
+          <text class="end-app" x="66" y="203">in SpelaionDB</text>
+          <text class="end-name" x="66" y="252">web-01:22</text>
+          <text class="end-app" x="66" y="271">in SpelaionSSH</text>
+        </svg>
+      </section>
+    </div>
+
     <section class="section" id="db" aria-labelledby="db-name">
       <div class="wrap app">
         <div class="app-text">
@@ -113,7 +148,7 @@
           </ul>
           <div class="actions">
             <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               <span data-label>Download SpelaionDB</span>
             </a>
             <a class="button quiet" href="/db/">About SpelaionDB</a>
@@ -146,12 +181,12 @@
           <ul class="points">
             <li><strong>Routes through any bastion</strong>Chains of SSH hops after a SOCKS or HTTP proxy. A failure names the hop that failed.</li>
             <li><strong>A workspace, not a window</strong>Tabs, panes and many windows, and one line typed into many servers at once.</li>
-            <li><strong>Files and containers</strong>A server's files beside its terminal, Docker containers and Kubernetes pods with their shells and logs.</li>
+            <li><strong>Files and containers</strong>A server’s files beside its terminal, Docker containers and Kubernetes pods with their shells and logs.</li>
             <li><strong>Strict about host keys</strong>A key that changed blocks, with no button that accepts it. Post-quantum key exchange.</li>
           </ul>
           <div class="actions">
             <a class="button" data-download="ssh" href="https://github.com/spelaion-dev/spelaionssh/releases/latest">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               <span data-label>Download SpelaionSSH</span>
             </a>
             <a class="button quiet" href="/ssh/">About SpelaionSSH</a>
@@ -176,13 +211,13 @@
         <div class="features">
           <div class="feature">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4-6 3-11 6.8"/></svg>
-            <h3>A team's connections, in git</h3>
+            <h3>A team’s connections, in git</h3>
             <p>Plain files a team shares in a repository. A change a pull brings is shown to you before it is used.</p>
           </div>
           <div class="feature">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/><path d="m14.5 8.5 2 2"/></svg>
             <h3>Passwords stay with you</h3>
-            <p>No connection file holds a password. Secrets go to your system's keychain, and what differs per person is asked once.</p>
+            <p>No connection file holds a password. Secrets go to your system’s keychain, and what differs per person is asked once.</p>
           </div>
           <div class="feature">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>

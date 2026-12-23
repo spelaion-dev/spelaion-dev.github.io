@@ -34,6 +34,16 @@
     }
   };
 
+  // Colors with a transition would each fade at their own pace: the theme changes at once.
+  const atOnce = (change) => {
+    const still = document.createElement("style");
+    still.textContent = "*, *::before, *::after { transition: none !important; }";
+    document.head.append(still);
+    change();
+    void root.offsetHeight; // The new colors are settled while nothing can fade.
+    requestAnimationFrame(() => requestAnimationFrame(() => still.remove()));
+  };
+
   const apply = (theme) => {
     if (theme === "system") delete root.dataset.theme;
     else root.dataset.theme = theme;
@@ -58,7 +68,7 @@
       } catch (_) {
         // Private browsing: the choice lasts for this page only.
       }
-      apply(theme);
+      atOnce(() => apply(theme));
     });
   });
 })();
