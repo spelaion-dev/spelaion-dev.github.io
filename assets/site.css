@@ -228,6 +228,22 @@ li { text-wrap: pretty; }
 .sibling strong { display: block; font-size: 1.1rem; }
 .sibling span { color: var(--muted); }
 
+/* What's new: a release per row, its date and app beside what it brought. */
+.page-title { padding-top: 3rem; padding-bottom: 3.5rem; }
+.page-title h1 { font-size: clamp(2.1rem, 5.2vw, 3.5rem); line-height: 1.04; letter-spacing: -.03em; }
+.page-title .lead { margin-top: 1rem; font-size: 1.15rem; color: var(--cave-muted); }
+.entry { display: grid; grid-template-columns: 13rem minmax(0, 44rem); gap: 0 3rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.entry:first-child { padding-top: 0; border-top: 0; }
+.entry-when { display: flex; align-items: center; align-self: start; gap: .85rem; color: var(--muted); font-size: .95rem; }
+.entry-when img { width: 2.5rem; height: 2.5rem; }
+.entry-what h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
+.entry-what h2 a { text-decoration: none; }
+.entry-what p, .entry-what ul { margin: .85rem 0 0; color: var(--muted); }
+.entry-what ul { padding-inline-start: 1.2rem; }
+.entry-what li { padding: .15rem 0; }
+.entry-what strong { color: var(--text); font-weight: 600; }
+.entry-what .entry-more a { display: inline-block; padding: .25rem 0; color: var(--lamp-ink); font-weight: 600; }
+
 .site-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
@@ -250,6 +266,7 @@ li { text-wrap: pretty; }
   .cave .button.quiet:hover { background: transparent; border-color: var(--cave-text); }
   .platform ul a:hover { border-color: var(--text); }
   .sibling:hover { border-color: var(--line-strong); }
+  .entry-what h2 a:hover { text-decoration: underline 2px var(--lamp-ink); }
   .site-footer a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--lamp-ink); }
 }
 
@@ -264,6 +281,7 @@ li { text-wrap: pretty; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .product-hero .mark { width: 6rem; height: 6rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 2rem 0; }
 }
 @media (max-width: 40rem) {
   body { font-size: 1rem; }

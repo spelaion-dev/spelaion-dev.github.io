@@ -1,0 +1,3 @@
+db/docs/** linguist-generated -text
+ssh/docs/** linguist-generated -text
+changelog/** linguist-generated
