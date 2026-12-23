@@ -5,7 +5,7 @@ The website of [Spelaion](https://spelaion.dev): a home page that shows its apps
 [SpelaionSSH](https://github.com/spelaion-dev/spelaionssh) at `/ssh/`, each with download links
 for its latest release, and the JSON schemas of SpelaionDB's configuration files.
 
-- Plain HTML and CSS, no build step, served by GitHub Pages at `spelaion.dev` (`CNAME`). To see
+- Plain HTML and CSS, with no build step except for the docs (below), served by GitHub Pages at `spelaion.dev` (`CNAME`). To see
   it on your computer: `python3 -m http.server` in this folder.
 - Every page uses `assets/site.css`, the site's one stylesheet, `assets/theme.js` and
   `assets/download.js`. The
@@ -32,8 +32,13 @@ for its latest release, and the JSON schemas of SpelaionDB's configuration files
   day, and the screenshots below, when there is a new release; run it by hand from the Actions
   tab to copy at once, or to copy a version again. To run it on your computer:
   `python3 .github/scripts/sync_spelaiondb.py`.
-- `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the pages. Update
-  a page's `<lastmod>` when it changes, and add a `<url>` for any new page.
+- `/db/docs/`, `/ssh/docs/` and `/changelog/` are the documentation of each app and the releases
+  of both, generated from the Markdown in the apps' repositories by the workflow `Publish docs`
+  (`.github/workflows/docs.yml`), every day when there is something new. They are never edited
+  here: see [`.github/docs-site/README.md`](.github/docs-site/README.md).
+- `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the pages, and to
+  the docs' own sitemaps, which are generated. Update a page's `<lastmod>` when it changes, and
+  add a `<url>` for any new page.
 
 ## Brand
 

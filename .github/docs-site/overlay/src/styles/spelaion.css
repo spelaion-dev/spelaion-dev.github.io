@@ -1,0 +1,62 @@
+/* spelaion.dev's look for Starlight: the colors, font and corners of assets/site.css. */
+:root,
+.page > header {
+  --sl-color-white: #f1ece1;
+  --sl-color-gray-1: #e6e1d6;
+  --sl-color-gray-2: #d3d2cd;
+  --sl-color-gray-3: #aab0bc;
+  --sl-color-gray-4: #6f7b99;
+  --sl-color-gray-5: #3a4a72;
+  --sl-color-gray-6: #17233f;
+  --sl-color-black: #111a2e;
+  --sl-color-accent-low: #3b2b10;
+  --sl-color-accent: #b87410;
+  --sl-color-accent-high: #ffb938;
+  --sl-color-text-invert: #17233f;
+  --sl-color-hairline-light: #253354;
+  --sl-color-hairline: #253354;
+}
+:root {
+  --sl-font: system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --sl-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --sl-line-height: 1.65;
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+}
+:root[data-theme='light'] {
+  --sl-color-white: #17233f;
+  --sl-color-gray-1: #1e2c4d;
+  --sl-color-gray-2: #2d3850;
+  --sl-color-gray-3: #545c6e;
+  --sl-color-gray-4: #7d8496;
+  --sl-color-gray-5: #c8c3b7;
+  --sl-color-gray-6: #ebe8df;
+  --sl-color-gray-7: #efede6;
+  --sl-color-black: #f5f4f0;
+  --sl-color-accent-low: #fbe7c6;
+  --sl-color-accent: #9a5a06;
+  --sl-color-accent-high: #6d3f04;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-hairline-light: #e3e0d8;
+  --sl-color-hairline: #e3e0d8;
+}
+
+/* The header is the "cave": ink in both themes. */
+.page > header {
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: var(--sl-color-accent-high);
+  --sl-color-bg-nav: #17233f;
+  --sl-color-hairline-shade: #17233f;
+  color: var(--sl-color-white);
+}
+:root[data-theme='dark'] .page > header { --sl-color-bg-nav: #0b1222; }
+
+h1, h2, h3, h4 { letter-spacing: -.015em; text-wrap: balance; }
+
+/* SpelaionSSH's guide has each picture in both themes, side by side in its Markdown. */
+:root[data-theme='dark'] img[src*='guide__images'][src*='-light.'],
+:root[data-theme='light'] img[src*='guide__images'][src*='-dark.'] { display: none; }
+.sl-markdown-content img[src*='guide__images'] {
+  margin-top: 0;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 10px;
+}

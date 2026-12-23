@@ -1,0 +1,108 @@
+# Builds the documentation of both apps and the "What's new" page from the Markdown of their
+# newest releases (.github/docs-site/build.mjs): `db/docs/`, `ssh/docs/` and `changelog/`.
+#
+# The apps are other repositories, so their releases cannot start this workflow by themselves: it
+# looks every day, and it can be run by hand (Actions > Publish docs > Run workflow). It builds
+# only when there is something new: a release, a change of spelaiondb-doc (the Starlight site it
+# uses) or one of .github/docs-site/.
+#
+# npm packages run only in `build`, which can write nothing here; `publish` commits the pages
+# straight to main, which GitHub Pages publishes. It shares its concurrency group with the Sync
+# workflows, so they never push to main at the same time.
+name: Publish docs
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [spelaiondb-released, spelaionssh-released]
+  push:
+    branches: [main]
+    paths: [".github/docs-site/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Get the apps and the docs site
+        run: |
+          for repo in spelaiondb spelaionssh; do
+            git clone --quiet --filter=blob:none --no-checkout "https://github.com/spelaion-dev/$repo" "$RUNNER_TEMP/$repo"
+          done
+          git clone --quiet --depth 1 https://github.com/spelaion-dev/spelaiondb-doc "$RUNNER_TEMP/builder"
+      - run: node --test .github/docs-site/lib.test.mjs
+      - name: Look for something new
+        id: check
+        run: |
+          code=0
+          node .github/docs-site/build.mjs --check --db "$RUNNER_TEMP/spelaiondb" --ssh "$RUNNER_TEMP/spelaionssh" --builder "$RUNNER_TEMP/builder" || code=$?
+          case $code in
+            0) echo "changed=false" >> "$GITHUB_OUTPUT";;
+            10) echo "changed=true" >> "$GITHUB_OUTPUT";;
+            *) exit "$code";;
+          esac
+      - name: Build
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          (cd "$RUNNER_TEMP/builder" && npm ci)
+          node .github/docs-site/build.mjs --db "$RUNNER_TEMP/spelaiondb" --ssh "$RUNNER_TEMP/spelaionssh" --builder "$RUNNER_TEMP/builder"
+          tar -czf "$RUNNER_TEMP/pages.tar.gz" db/docs ssh/docs changelog .github/docs-site/built.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.check.outputs.changed == 'true'
+        with:
+          name: pages
+          path: ${{ runner.temp }}/pages.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Get the built pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name pages --dir "$RUNNER_TEMP"
+      - name: Commit and push
+        run: |
+          mkdir "$RUNNER_TEMP/new"
+          tar -xzf "$RUNNER_TEMP/pages.tar.gz" -C "$RUNNER_TEMP/new"
+          # Only the generated folders are taken from the build, whatever the archive holds.
+          for folder in db/docs ssh/docs changelog; do
+            rm -rf "$folder"
+            cp -r "$RUNNER_TEMP/new/$folder" "$folder"
+          done
+          cp "$RUNNER_TEMP/new/.github/docs-site/built.json" .github/docs-site/built.json
+          git add db/docs ssh/docs changelog .github/docs-site/built.json
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          db=$(jq -r .db .github/docs-site/built.json)
+          ssh=$(jq -r .ssh .github/docs-site/built.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish the docs of SpelaionDB $db and SpelaionSSH $ssh" \
+            -m "Built by the Publish docs workflow from the apps' releases."
+          git push origin HEAD:main
