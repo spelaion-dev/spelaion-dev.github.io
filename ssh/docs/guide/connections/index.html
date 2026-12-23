@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Connections | SpelaionSSH docs</title><link rel="canonical" href="https://spelaion.dev/ssh/docs/guide/connections/"/><link rel="sitemap" href="/ssh/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/ssh/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Connections"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/ssh/docs/guide/connections/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionSSH docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-ssh.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
+  (() => {
+    const KEY = 'spelaion-theme';
+    const chosen = (value) => value === 'light' || value === 'dark';
+    try {
+      const theme = localStorage.getItem(KEY);
+      localStorage.setItem('starlight-theme', chosen(theme) ? theme : '');
+    } catch (_) {}
+    document.addEventListener('change', (event) => {
+      if (!event.target.closest('starlight-theme-select')) return;
+      try {
+        if (chosen(event.target.value)) localStorage.setItem(KEY, event.target.value);
+        else localStorage.removeItem(KEY);
+      } catch (_) {}
+    });
+  })();
+</script><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/ssh/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/ssh/docs/_astro/index.Bhxomu6j.css"><script type="module" src="/ssh/docs/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><div class="crumbs" data-astro-cid-hen6hmfb><a href="/" aria-label="Spelaion" data-astro-cid-hen6hmfb><img src="/logos/spelaion-dark.svg" alt="" width="32" height="32" data-astro-cid-hen6hmfb></a><a href="/ssh/" data-astro-cid-hen6hmfb><span class="long" data-astro-cid-hen6hmfb>Spelaion</span>SSH</a><span class="slash" aria-hidden="true" data-astro-cid-hen6hmfb>/</span><a href="/ssh/docs/" data-astro-cid-hen6hmfb>Docs</a></div></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/ssh/docs/_astro/Search.astro_astro_type_script_index_0_lang.CQbj5WKS.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="/changelog/" data-astro-cid-7wjhrn73>What’s new</a><a href="https://github.com/spelaion-dev/spelaionssh" data-astro-cid-7wjhrn73>GitHub</a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="06w9rf1" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guide</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>User guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/connections/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Connections</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/routes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Routes and authentication</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/workspace/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Terminal and workspace</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/files/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Files</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/containers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Containers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/forwards/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Port forwards</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/tools/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tools</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/teams/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Teams</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/agents/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Agents (MCP)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/reference/configuration/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Configuration files</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/reference/team-repository/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A team&#39;s repository of connections</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Releases</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>All releases</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.11.1/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.11.1</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.11.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.11.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.10.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.10.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.9.1/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.9.1</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.9.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.9.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.2.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.2.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.1.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.1.0</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="/changelog/" data-astro-cid-7wjhrn73>What’s new</a><a href="https://github.com/spelaion-dev/spelaionssh" data-astro-cid-7wjhrn73>GitHub</a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-tree" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The tree</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#finding-a-server" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Finding a server</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#opening-several-servers-at-once" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Opening several servers at once</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#folders-and-what-they-pass-down" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Folders and what they pass down</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#managing-folders" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Managing folders</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-follows-a-server-that-moves" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What follows a server that moves</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-server-editor" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The server editor</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#login-commands" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Login commands</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#environment-types" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Environment types</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#pinned-and-recent-servers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Pinned and recent servers</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#quick-connect" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Quick connect</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#windows-servers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Windows servers</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#importing-from-openssh" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Importing from OpenSSH</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#importing-from-putty-or-winsshterm" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Importing from PuTTY or WinSSHTerm</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#moving-to-another-machine" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Moving to another machine</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/ssh/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-tree" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The tree</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#finding-a-server" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Finding a server</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#opening-several-servers-at-once" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Opening several servers at once</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#folders-and-what-they-pass-down" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Folders and what they pass down</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#managing-folders" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Managing folders</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-follows-a-server-that-moves" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What follows a server that moves</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-server-editor" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The server editor</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#login-commands" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Login commands</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#environment-types" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Environment types</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#pinned-and-recent-servers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Pinned and recent servers</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#quick-connect" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Quick connect</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#windows-servers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Windows servers</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#importing-from-openssh" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Importing from OpenSSH</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#importing-from-putty-or-winsshterm" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Importing from PuTTY or WinSSHTerm</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#moving-to-another-machine" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Moving to another machine</span></a></li></ul></nav></starlight-toc><script type="module" src="/ssh/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Connections</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>The activity bar, on the window’s edge, shows or hides the side panel’s views: <strong>Connections</strong>,
+<strong>Transfers</strong>, <strong>Forwards</strong>, <strong>This machine’s containers</strong> (only where this computer has Docker or
+Podman), <strong>Kubernetes</strong> (only where it has <code dir="auto">kubectl</code>) and, at the bottom, <strong>MCP agents</strong> (a page
+of its own in place of the side panel and the sessions, <a href="/ssh/docs/guide/agents/">Agents</a>) and <strong>Settings</strong>.
+Pressing the active view’s button again hides the side panel; <strong>Ctrl+B</strong> does the same outside a
+terminal. The side panel can sit on the right (<strong>Settings → Appearance → Side panel</strong>).</p>
+<p><img alt="The main window, with the connection tree and a session" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-main-window-light.CpNif-r__1Ca9Xc.webp"> <img alt="The main window, with the connection tree and a session" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-main-window-dark.D3ZSFL5a_2fInCB.webp"></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-tree">The tree</h2><a class="sl-anchor-link" href="#the-tree"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The tree”</span></a></div>
+<p><strong>Connections</strong> lists your servers as a tree of folders: your personal ones first, then each
+open team folder as a group of its own (<a href="/ssh/docs/guide/teams/">Teams</a>). A server shows its environment type
+as a badge with its name, never as a color alone; <strong>Production</strong> is the only solid one. A server
+with a connected session has a green dot on its icon, and the others none; its tooltip and its
+icon’s name say <strong>Connected</strong> or <strong>Not connected</strong>. The line at the bottom of the panel counts
+the open sessions. A server whose file does not load stays in the tree, marked <strong>Does not
+load</strong>, with the reason.</p>
+<ul>
+<li><strong>Open a server</strong> with Enter or a double click. It opens in a new tab (<a href="/ssh/docs/guide/workspace/">Terminal and
+workspace</a>); a server set to open in a tool opens there instead (<a href="/ssh/docs/guide/tools/">Tools</a>).</li>
+<li><strong>A server’s menu</strong> (right click, the menu key, Shift+F10, or its row’s “…”): <strong>Open</strong>, each
+<strong>Open in …</strong> of its tools (<a href="/ssh/docs/guide/tools/">Tools</a>), <strong>Open files</strong> (<a href="/ssh/docs/guide/files/">Files</a>), <strong>Start
+forwards</strong> (<a href="/ssh/docs/guide/forwards/">Port forwards</a>), <strong>Pin</strong> or <strong>Unpin</strong>
+(<a href="#pinned-and-recent-servers">below</a>), <strong>Show CPU, memory and disk</strong> (<a href="/ssh/docs/guide/workspace/#a-servers-cpu-memory-and-disk">Terminal and
+workspace</a>), <strong>Edit…</strong>, <strong>Duplicate</strong>, <strong>Move to…</strong>
+and <strong>Delete…</strong>. A team folder’s server that may not be changed from here (not trusted,
+read-only, out of reach) offers only what opens or pins it or shows its figures, and <strong>View…</strong>
+in a read-only folder.</li>
+<li><strong>Moving</strong>: <strong>Move to…</strong> picks a folder, your personal folder’s or a team folder’s you trust
+and may save in; the server’s file moves there and takes that folder’s defaults. A personal
+server can also be dragged onto a personal folder, or onto the tree’s empty space for the top.
+What named it by its place follows it, by the rules of <a href="#what-follows-a-server-that-moves">a folder that
+moves</a>.</li>
+<li><strong>Deleting</strong> asks first: the server is removed and its file deleted, with its saved password and
+what agents could do on it. It cannot be undone. It is refused, naming them, while a cluster is
+reached through the server.</li>
+<li><strong>Choosing several servers</strong>: Ctrl+click (⌘+click on macOS) adds a server to the ones chosen,
+with the one selected before, or takes it away; Shift+click chooses every server from the last
+one clicked to this one. The menu of any of them <a href="#opening-several-servers-at-once">opens them all at
+once</a>. A plain click chooses one again. Enter, dragging and a
+server’s other actions still act on the row in focus.</li>
+<li><strong>A folder’s menu</strong> (the same ways) expands or collapses it, <a href="#opening-several-servers-at-once">opens its servers at
+once</a>, puts the ones already open in an input group (<strong>Put its
+open sessions in an input group</strong>, see <a href="/ssh/docs/guide/workspace/#typing-in-several-sessions-at-once">Terminal and
+workspace</a>), runs a command on them (<strong>Run a
+command on its servers…</strong>, see <a href="/ssh/docs/guide/workspace/#running-a-command-on-several-servers">Terminal and
+workspace</a>), shows or hides their CPU, memory
+and disk, and holds <strong>New folder…</strong>, <strong>Edit defaults…</strong>, <strong>Rename…</strong>, <strong>Duplicate</strong>, <strong>Move
+to…</strong> and <strong>Delete…</strong>: see <a href="#managing-folders">Managing folders</a>.</li>
+<li><strong>Keys</strong>, with the tree focused: ↑ ↓ Home End select; → opens a folder, then goes into it;
+← closes it, or goes to the folder above; Enter opens; F2 edits a server and renames a
+folder; Delete deletes either, after its confirmation; the menu key or Shift+F10 opens the row’s menu; Escape cancels a drag.
+Shift+↑ ↓ (Home End) choose every server from the anchor to the row; Ctrl+↑ ↓ (⌘ on macOS)
+move without changing what is chosen, and Ctrl+Space adds or takes away the server in focus.</li>
+</ul>
+<p>With <strong>Settings → Appearance → The connection tree follows the active tab</strong> on, the server of
+the session in front is selected in the tree and scrolled into view.</p>
+<p>The header of the side panel has <strong>Network profiles…</strong> (<a href="/ssh/docs/guide/routes/">Routes and
+authentication</a>), <strong>Open team folder…</strong> (<a href="/ssh/docs/guide/teams/">Teams</a>), <strong>New connection…</strong> and
+<strong>Hide side panel</strong>. <strong>New connection…</strong> is a split button: its arrow, <strong>More ways to add a
+connection</strong>, holds <strong>Import from OpenSSH…</strong>, <strong>Import from PuTTY…</strong>, <strong>Import from WinSSHTerm…</strong>,
+<strong>New folder…</strong>, <strong>New cluster…</strong> (<a href="/ssh/docs/guide/containers/#cluster-entries">Containers</a>) and <strong>Quick
+connect</strong>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="finding-a-server">Finding a server</h2><a class="sl-anchor-link" href="#finding-a-server"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Finding a server”</span></a></div>
+<p>Type in <strong>Filter the connections</strong> (<strong>Ctrl+Shift+E</strong> puts the focus there from anywhere, a
+terminal included). Each word must match; a plain word is looked for in the
+name, host, folder, tags and description, and a word with a field’s name before a colon looks
+in that field alone:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Looks in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">tag:web</code></td>
+<td>the tags</td>
+</tr>
+<tr>
+<td><code dir="auto">env:prod</code></td>
+<td>the environment type</td>
+</tr>
+<tr>
+<td><code dir="auto">user:ana</code></td>
+<td>the user</td>
+</tr>
+<tr>
+<td><code dir="auto">host:10.0</code></td>
+<td>the host</td>
+</tr>
+<tr>
+<td><code dir="auto">name:web</code></td>
+<td>the name</td>
+</tr>
+<tr>
+<td><code dir="auto">folder:eu</code></td>
+<td>the folder</td>
+</tr>
+</tbody>
+</table>
+<p>The tree shows the servers that match and how many. Enter opens the selected match, else the
+first; ↓ goes into the tree; Escape clears the filter. The button at the end of the filter, <strong>Open
+the servers shown</strong>, opens every match at once.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="opening-several-servers-at-once">Opening several servers at once</h2><a class="sl-anchor-link" href="#opening-several-servers-at-once"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Opening several servers at once”</span></a></div>
+<p>A folder’s menu (with the folders inside it), the menu of the servers chosen, and <strong>Open the
+servers shown</strong> beside the filter each have three ways to open all of theirs:</p>
+<ul>
+<li><strong>Open all as tabs</strong>, a tab for each;</li>
+<li><strong>Open all as a grid</strong>, a pane for each in one tab;</li>
+<li><strong>Open all as a grid, typing into all</strong>: the same grid with its sessions in one input group, so
+that what you type in one goes to all of them (<a href="/ssh/docs/guide/workspace/#typing-in-several-sessions-at-once">Terminal and
+workspace</a>).</li>
+</ul>
+<p>Each says how many servers it opens. A server that opens in a tool instead of a terminal, or whose
+file does not load, is left out. Above 10 servers the app lists them and asks first (<strong>Settings →
+Tabs and windows → Ask before opening more servers than</strong>). All the tabs or panes appear at once and
+connect a few at a time, so one that fails or waits for a password holds only its own.</p>
+<p>In a grid that types into all, each session joins the group as it connects, and one that does not
+connect stays out. A server that asks first, such as a production one, is asked about once the
+others have opened, one at a time.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="folders-and-what-they-pass-down">Folders and what they pass down</h2><a class="sl-anchor-link" href="#folders-and-what-they-pass-down"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Folders and what they pass down”</span></a></div>
+<p>A folder’s <code dir="auto">_folder.toml</code> sets defaults for every server in it and in the folders below: the
+user, how to log in, the network profile, the environment type, terminal and session options,
+files, forwards, tools. The nearest value wins: the server’s own, then each folder going up. A
+list (such as the tags or the authentication methods) replaces the folder’s whole, and a table
+such as <code dir="auto">[terminal]</code> or <code dir="auto">[session]</code> merges field by field. The name, host and description are
+never inherited. <a href="/ssh/docs/reference/configuration/#what-a-server-inherits"><code dir="auto">../configuration.md</code></a> has the
+complete rules.</p>
+<p><strong>Edit defaults…</strong>, in a folder’s menu, opens them in the server editor’s own fields, without
+those only a server has (its name, host and certificate). <strong>Save defaults</strong> writes the
+folder’s <code dir="auto">_folder.toml</code> and keeps whatever else it says.</p>
+<p>The server editor says, for each value the server does not set itself, which file it comes
+from (<strong>From …</strong>). A tab where the server sets nothing of its own says <strong>Inherited or default
+values</strong> at its top.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="managing-folders">Managing folders</h3><a class="sl-anchor-link" href="#managing-folders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Managing folders”</span></a></div>
+<p>A folder is a directory under <code dir="auto">servers/</code>, with an optional <code dir="auto">_folder.toml</code>. From the tree:</p>
+<ul>
+<li><strong>New folder…</strong> makes one: in <strong>New connection…</strong>’s arrow, at the top of your personal
+connections; in a folder’s menu, inside it; in a team folder’s menu, at its top.</li>
+<li><strong>Rename…</strong> (F2) changes the directory’s name, and so the id of every server in it. A name is
+one directory: it cannot hold <code dir="auto">/</code> or <code dir="auto">\</code>, start or end with a dot, or be one Windows keeps for
+itself, such as <code dir="auto">con</code>.</li>
+<li><strong>Move to…</strong> puts it, with everything in it, inside another folder of yours or of a team
+folder you trust and may save in. Its servers take the defaults of the folders above them
+there. A folder already there with that name is never merged or replaced.</li>
+<li><strong>Duplicate</strong> copies it beside itself, named “… (copy)”.</li>
+<li><strong>Delete…</strong> says first how many servers and folders go with it. It cannot be undone. Files in
+it that the app does not read are left where they are.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-follows-a-server-that-moves">What follows a server that moves</h3><a class="sl-anchor-link" href="#what-follows-a-server-that-moves"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What follows a server that moves”</span></a></div>
+<p>What named a server by its place follows it when it is moved, or its folder is renamed or moved:
+the pinned and recent servers, its saved password, its tabs and the clusters reached through it.
+Some changes are refused, saying why, and then nothing changes:</p>
+<ul>
+<li>deleting a server or a folder, or moving it between your personal folder and a team folder, while
+a cluster is reached through the server, or one in the folder: the message names the clusters;</li>
+<li>moving a server, or renaming or moving its folder, while the server has something open (a
+session, a transfer, a forward or a file being edited);</li>
+<li>renaming, moving or duplicating a folder that holds a link to another place;</li>
+<li>any change in a team folder that is not trusted, is read-only or out of reach, or where
+something in the folder has changes you have not reviewed.</li>
+</ul>
+<p><strong>What agents may do</strong> follows a server only when it stays the same server: if the folders above
+it in its new place change any of its settings, or it goes to or from a team folder, its agent
+access is turned off and the app says so. A copy never has any (<a href="/ssh/docs/guide/agents/">Agents</a>).</p>
+<p>If the system keychain does not move a saved password, the app says so and asks for it again. If
+it does not remove one from the place a server left, the app names that place: delete the entry in
+the keychain, or a server put there later is given that password.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-server-editor">The server editor</h2><a class="sl-anchor-link" href="#the-server-editor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The server editor”</span></a></div>
+<p><strong>New connection…</strong> (or <strong>Edit…</strong> on a server) opens the editor. Its sections are tabs under
+its title, and it opens on <strong>General</strong>: choose a tab to see its fields, or move between the
+tabs with ← → (Home and End go to the first and the last). A section the protocol has no
+fields in has no tab: a Telnet server has no <strong>Authentication</strong>, <strong>Files</strong> or <strong>Forwards</strong>, and
+a local shell has only <strong>General</strong>, <strong>Terminal</strong> and <strong>Tools</strong>. The editor keeps its size
+whatever the tab; a long tab scrolls. When <strong>Add connection</strong> or <strong>Save connection</strong> finds a
+field to change, the editor shows that field’s tab and puts the cursor in it.</p>
+<p><img alt="The server editor" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-editor-light.ByV1Ec9__2s3SP0.webp"> <img alt="The server editor" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-editor-dark.CpX4Ak_z_1Ibaas.webp"></p>
+<ul>
+<li><strong>General:</strong> <strong>Save in</strong> (for a new server: <strong>Personal</strong>, or a team folder you trust and may
+save in), <strong>Name</strong> (empty, the host is used), <strong>Description</strong>, <strong>Tags</strong> (separated by commas),
+<strong>Environment type</strong> (<code dir="auto">dev</code>, <code dir="auto">test</code>, <code dir="auto">prod</code> or a type of your own), <strong>Protocol</strong> (<strong>SSH</strong>,
+<strong>Telnet</strong> or <strong>Local shell</strong>), <strong>Host</strong> and <strong>Port</strong>. Telnet is not encrypted, and the
+editor says so: everything typed in the session, passwords included, crosses the network as
+it is. A Telnet device asks for its user and password in the session; the app stores and types
+none.</li>
+<li><strong>Authentication:</strong> <strong>User</strong>, <strong>Authentication</strong> (<strong>Default (SSH agent)</strong>, <strong>SSH agent</strong>,
+<strong>Private key</strong>, <strong>Password</strong>, <strong>Keyboard-interactive</strong>, or <strong>Several, in order…</strong>),
+<strong>Private key file</strong>, <strong>Certificate file</strong> and <strong>Password reference</strong>. See <a href="/ssh/docs/guide/routes/#logging-in">Routes and
+authentication</a>.</li>
+<li><strong>Route:</strong> <strong>Network profile</strong> (<strong>None</strong>, or <strong>None, whatever the folders say</strong> to ignore a
+folder’s), with <strong>Network profiles…</strong> to make or change one; <strong>Legacy algorithms</strong>; <strong>Connect
+timeout (seconds)</strong>; <strong>Port knocking</strong>. See <a href="/ssh/docs/guide/routes/">Routes and authentication</a>.</li>
+<li><strong>Terminal:</strong> <strong>Terminal type</strong> (<code dir="auto">TERM</code>; empty, the one in Settings), <strong>Character encoding</strong>
+(empty, UTF-8; for Telnet devices and old servers), <strong>Color scheme</strong> and, in your personal
+folder, <strong>Highlighting</strong> (<a href="/ssh/docs/guide/workspace/#highlighting">Terminal and workspace</a>).</li>
+<li><strong>Session:</strong> <strong>Command</strong> (runs instead of the shell), <strong>Start directory</strong> (where the shell
+starts and the file explorer opens: absolute, or under the home directory, as <code dir="auto">~/projects</code>),
+<strong>Login commands</strong> (<a href="#login-commands">below</a>), <strong>Environment variables</strong>, <strong>Agent forwarding</strong>,
+<strong>X11 forwarding</strong>, <strong>Session log</strong>, <strong>Keepalive interval (seconds)</strong> and <strong>Unanswered
+keepalives</strong>. Agent and X11 forwarding are off by default; the editor says what each lets the
+server do.</li>
+<li><strong>Files:</strong> <strong>Protocol for files</strong>, <strong>Port for files</strong> and <strong>Encoding of file names</strong>. See
+<a href="/ssh/docs/guide/files/#how-the-files-are-reached">Files</a>.</li>
+<li><strong>Forwards:</strong> see <a href="/ssh/docs/guide/forwards/">Port forwards</a>.</li>
+<li><strong>Tools:</strong> see <a href="/ssh/docs/guide/tools/">Tools</a>.</li>
+</ul>
+<p><strong>Test connection</strong> saves the changes first, then reaches every part of the route in order and
+shows each one’s result (<a href="/ssh/docs/guide/routes/#testing-a-route">Routes and authentication</a>). <strong>Add
+connection</strong> or <strong>Save connection</strong> saves and closes. What the app writes is the server’s TOML
+file, keeping its comments and whatever else it says; a change is a small diff.</p>
+<p>A server of a team folder opened read-only is shown in the same editor with nothing to change.</p>
+<p><strong>Duplicate</strong> saves a copy named “… (copy)” beside it, with everything the server says.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="login-commands">Login commands</h3><a class="sl-anchor-link" href="#login-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Login commands”</span></a></div>
+<p><strong>Login commands</strong>, in the <strong>Session</strong> tab, are lines the app types for you after each login you
+start, one per line, each followed by Enter: opening the server, or <strong>Reconnect</strong>. They wait until
+the shell has shown its prompt. Nothing else sends them: not a tab that moves to another window, nor
+one restored that you have not connected.</p>
+<p>A folder can give them to every server below it; a server that lists its own does not send the
+folder’s. They are written in the server’s file, so never put a password in one. <code dir="auto">$$</code> writes a <code dir="auto">$</code>
+before a <code dir="auto">{</code>: a shell’s <code dir="auto">${PATH}</code> is written <code dir="auto">$${PATH}</code>, while its <code dir="auto">$HOME</code> is written as it is.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="environment-types">Environment types</h2><a class="sl-anchor-link" href="#environment-types"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Environment types”</span></a></div>
+<p><code dir="auto">dev</code>, <code dir="auto">test</code> and <code dir="auto">prod</code> exist from the start, named <strong>Development</strong>, <strong>Test</strong> and
+<strong>Production</strong>. A <code dir="auto">connection-types.toml</code>, in your personal folder or a team folder, changes
+their looks or adds the team’s own, shared with SpelaionDB
+(<a href="/ssh/docs/reference/configuration/#connection-typestoml"><code dir="auto">../configuration.md</code></a>). A type that asks before
+running or changing things, as <code dir="auto">prod</code> does, is <strong>guarded</strong>. On a guarded server:</p>
+<ul>
+<li>the question before a paste of several lines says so;</li>
+<li>joining an input group, and a line sent to it from the command bar or a snippet, ask first,
+naming it;</li>
+<li>a command run on several servers asks about it apart from the others;</li>
+<li>files dropped on its terminal, and deletions when synchronising folders, ask first;</li>
+<li>starting, stopping or restarting one of its containers, and installing a key on it, ask a second
+time;</li>
+<li>turning agents on for it asks twice, and so does turning off what holds them back there
+(<a href="/ssh/docs/guide/agents/#every-agent-read-only">Agents</a>).</li>
+</ul>
+<p>A session always shows its type’s name above its terminal and in its tab. Its tone can also
+border the pane and tint the terminal (<strong>Settings → Terminal</strong>). A server whose type no file
+defines does not open, and the tree says which name is unknown.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="pinned-and-recent-servers">Pinned and recent servers</h2><a class="sl-anchor-link" href="#pinned-and-recent-servers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Pinned and recent servers”</span></a></div>
+<p>Above the tree, the side panel lists your <strong>Pinned</strong> servers and the <strong>Recent</strong> ones you opened,
+under <strong>Pinned and recent servers</strong>; they hide while the filter has words. <strong>Pin</strong> and <strong>Unpin</strong>,
+in a server’s menu, keep one there. Enter or a double click opens one, and its menu is the
+server’s own. A team folder’s server with changes to review shows the review first.</p>
+<p>The same servers come first in the palette before anything is typed, and in the <strong>Servers</strong>
+menu at the left of the window’s title bar, which also has the whole tree. <strong>Servers menu</strong>, in
+the palette, opens it from the keyboard.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="quick-connect">Quick connect</h2><a class="sl-anchor-link" href="#quick-connect"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Quick connect”</span></a></div>
+<p><strong>Quick connect</strong>, from <strong>New connection…</strong>’s arrow or the palette, shows a field at the top
+of the side panel that opens a session without saving anything: type <code dir="auto">user@host:port</code>,
+<code dir="auto">ssh://…</code> or <code dir="auto">telnet://…</code> and press Enter. Escape clears it, and on an empty field puts it
+away; it also goes once its session opens. For an SSH
+target, <strong>Legacy algorithms, for this session only</strong> turns them on for that one session; it
+goes back off once the session opens (<a href="/ssh/docs/guide/routes/#legacy-algorithms">Routes and authentication</a>).</p>
+<p>The session’s tab says that it is a quick connection and is not saved, with <strong>Save
+connection…</strong>, which opens the editor filled with what was typed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="windows-servers">Windows servers</h2><a class="sl-anchor-link" href="#windows-servers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Windows servers”</span></a></div>
+<p>A Windows server is reached by SSH: turn on its <strong>OpenSSH Server</strong> first. Where that cannot be
+done, it can open in a tool of yours, such as Remote Desktop or your own PowerShell running
+<code dir="auto">Enter-PSSession</code>, through its route like any other (<a href="/ssh/docs/guide/tools/">Tools</a>). The steps and an
+example are in <a href="/ssh/docs/reference/configuration/#windows-servers">Configuration</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="importing-from-openssh">Importing from OpenSSH</h2><a class="sl-anchor-link" href="#importing-from-openssh"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Importing from OpenSSH”</span></a></div>
+<p><strong>Import from OpenSSH…</strong> reads an OpenSSH client configuration: your <code dir="auto">~/.ssh/config</code> when the
+field is left empty. <strong>Read</strong> shows the servers and network profiles it gives, and a report of
+everything <strong>Not imported</strong>, line by line. Nothing is written until <strong>Import N servers</strong>: the
+servers go to your personal folder’s <code dir="auto">servers/openssh/</code>, and each <code dir="auto">ProxyJump</code> becomes a network
+profile in <code dir="auto">tunnels/openssh/</code>. A file already there is kept, never replaced.</p>
+<p>A host reached through a <code dir="auto">ProxyCommand</code> is not imported: an imported file never chooses a
+program to run. No password is imported. With no <code dir="auto">User</code>, a server logs in as <code dir="auto">${user.name}</code>,
+asked once. The command line does the same: <code dir="auto">spelaionssh import openssh [--write] [&lt;config&gt;]</code>.
+<a href="/ssh/docs/reference/configuration/#importing-from-openssh"><code dir="auto">../configuration.md</code></a> lists each keyword read.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="importing-from-putty-or-winsshterm">Importing from PuTTY or WinSSHTerm</h2><a class="sl-anchor-link" href="#importing-from-putty-or-winsshterm"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Importing from PuTTY or WinSSHTerm”</span></a></div>
+<p><strong>Import from PuTTY…</strong> reads PuTTY’s saved sessions. On Windows PuTTY keeps them in the
+registry, which the app does not read: open the registry editor, select
+<code dir="auto">HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions</code>, choose File, Export, and name that
+<code dir="auto">.reg</code> file. On Linux and macOS, an empty field reads <code dir="auto">~/.putty/sessions</code>. <strong>Import from
+WinSSHTerm…</strong> reads WinSSHTerm’s <code dir="auto">connections.xml</code>, the one in <code dir="auto">Documents\WinSSHTerm\config</code>
+when the field is left empty, with its folders.</p>
+<p>As with OpenSSH, <strong>Read</strong> shows what it found and a report of everything <strong>Not imported</strong>, and
+nothing is written until <strong>Import N servers</strong>: into <code dir="auto">servers/putty/</code> or <code dir="auto">servers/winsshterm/</code>, and
+each proxy or jump server becomes a network profile. A PuTTY session that jumps through another
+one brings that one’s own proxy or jump too, and so on to the first. No stored password is
+imported: a server or proxy that had one asks the first time, and the keychain keeps it if you
+want. A connection reached through a local command or a Telnet proxy, or that jumps through a
+session that cannot be imported or is not SSH, is not imported at all. The command line does the
+same: <code dir="auto">spelaionssh import putty|winsshterm [--write] [&lt;file&gt;]</code>.
+<a href="/ssh/docs/reference/configuration/#importing-from-putty"><code dir="auto">../configuration.md</code></a> says what each one reads.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="moving-to-another-machine">Moving to another machine</h2><a class="sl-anchor-link" href="#moving-to-another-machine"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Moving to another machine”</span></a></div>
+<p><strong>Settings → Connections → Move to another machine</strong> carries your personal servers, their
+folder files, the network profiles they name and their passwords to another computer, in one
+file encrypted with a passphrase of at least 12 characters.</p>
+<ul>
+<li><strong>Export connections…</strong> asks where to write the file (such as <code dir="auto">D:\connections.spelaion-ssh</code>)
+and the passphrase twice. The passphrase is never kept: without it the file cannot be read.
+Anyone with the file and its passphrase has these passwords, so delete the file once it is
+imported. Where there is no system keychain, the file carries no password, and each is asked
+on the new machine.</li>
+<li><strong>Import connections…</strong> on the other machine: the file and its passphrase, then <strong>Read
+file</strong>. Every item is listed: new, already here (kept unless you choose <strong>Replace it</strong>), or
+not imported and why, with the host each server connects to and a warning when one forwards
+your SSH agent. <strong>Import</strong> writes them.</li>
+</ul>
+<p>Team folders are never in the file: they move with their repository. Nor are host keys, your
+values or your settings: the new machine asks for each server’s key again. A server whose
+password runs a program or comes from the environment (<code dir="auto">cmd:</code>, <code dir="auto">op://</code>, <code dir="auto">env:</code>) is not
+imported, nor is a shell of this computer (a local shell): add them again by hand on the new
+machine.</p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/ssh/docs/guide/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>User guide</span></span></a><a href="/ssh/docs/guide/routes/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Routes and authentication</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
