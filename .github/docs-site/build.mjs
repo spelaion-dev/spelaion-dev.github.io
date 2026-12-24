@@ -21,7 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  dropSection, escapeHtml, finishLinks, lead, linkForeignAdrs, longDate, moveLinks, newestTag, notesFromTag, picturesToMarkdown, readmeOrder, titleFromHeading,
+  dropSection, escapeHtml, finishLinks, lead, linkForeignAdrs, longDate, moveLinks, newestTag, notesFromTag, picturesToMarkdown, readmeOrder, titleFromHeading, unlinkDocs,
 } from './lib.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -127,7 +127,7 @@ for (const app of apps.filter((a) => !process.env.ONLY || a.id === process.env.O
     const page = path.relative(content, file).replaceAll('\\', '/').replace(/(^|\/)index\.md$/, '$1README.md');
     const exists = (p) => fs.statSync(path.join(source, p), { throwIfNoEntry: false })?.isDirectory() ? 'dir' : fs.existsSync(path.join(source, p)) ? 'file' : null;
     const md = finishLinks(fs.readFileSync(file, 'utf8'), (dest) => resolveLink(dest, `docs/${page}`, { base, ref: mark, exists }));
-    fs.writeFileSync(file, md.replace(new RegExp(`https://github\\.com/spelaion-dev/spelaiondb/(blob|tree)/${mark}/`, 'g'), `${app.github}/$1/${app.tag}/`));
+    fs.writeFileSync(file, unlinkDocs(md.replace(new RegExp(`https://github\\.com/spelaion-dev/spelaiondb/(blob|tree)/${mark}/`, 'g'), `${app.github}/$1/${app.tag}/`)));
   }
 
   // A text of sync-content.mjs that only knows SpelaionDB, and the titles it does not find: a

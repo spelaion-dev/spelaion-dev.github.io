@@ -50,7 +50,7 @@
 DDL and the SQL you would otherwise type by hand. It also tightens what AI agents may run.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-explorer-by-type">The explorer, by type</h2><a class="sl-anchor-link" href="#the-explorer-by-type"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The explorer, by type”</span></a></div>
 <ul>
-<li><strong>Folders by type</strong> under each schema (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0024-explorer-folders.md">ADR-024</a>): tables (partitioned ones marked), foreign
+<li><strong>Folders by type</strong> under each schema (ADR-024): tables (partitioned ones marked), foreign
 tables, views, materialized views, functions, procedures, aggregates, sequences, triggers, data
 types, events (MySQL, MariaDB) and synonyms (SQL Server), as each engine has them. Roles,
 users, logins, tablespaces and extensions follow the schemas.</li>
@@ -71,7 +71,7 @@ a name.</li>
 <li><strong>Connection filters</strong>, as in DBeaver: right-click a connection, a folder of objects or a
 table’s columns, “Configure filter…”, and include or exclude patterns (<code dir="auto">*</code>, <code dir="auto">?</code>). A filtered
 folder says so. Filters are yours: they are kept on this computer, not in the connection’s
-file (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0025-explorer-filters.md">ADR-025</a>).</li>
+file (ADR-025).</li>
 <li><strong>Hide / Show only</strong> in the right-click menu, for one object or every one chosen with
 Ctrl+click.</li>
 <li><strong>Only the connected connections:</strong> the plug over the explorer.</li>

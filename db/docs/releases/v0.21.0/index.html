@@ -53,7 +53,7 @@ as text for an assistant, and the workspace has a new compact look. SpelaionDB a
 post-quantum hybrid SSH host keys.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="breaking-for-agents-only-listed-functions">Breaking for agents: only listed functions</h2><a class="sl-anchor-link" href="#breaking-for-agents-only-listed-functions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Breaking for agents: only listed functions”</span></a></div>
 <p>Agents’ queries may call only the engine’s own reviewed functions, plus those the connection
-names in <code dir="auto">[mcp] functions</code> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0072-agents-call-only-listed-functions.md">ADR-072</a>). A query that calls anything else is refused before it is
+names in <code dir="auto">[mcp] functions</code> (ADR-072). A query that calls anything else is refused before it is
 sent, with the function’s name in the reason. Add the names your agents need to the connection’s
 <code dir="auto">[mcp] functions</code>, or in its form under “Functions agents may call”.</p>
 <ul>
@@ -72,7 +72,7 @@ it lets agents call and which ones, and the form says beside an entry why it can
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="write-after-i-approve">Write after I approve</h2><a class="sl-anchor-link" href="#write-after-i-approve"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Write after I approve”</span></a></div>
 <ul>
-<li><strong>A third choice for agents</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0071-agents-writes-approved-in-the-app.md">ADR-071</a>): a connection’s “Agents can” now offers only read,
+<li><strong>A third choice for agents</strong> (ADR-071): a connection’s “Agents can” now offers only read,
 write after I approve, and read and write. A connection type can ask for approval of every
 agent’s write (“Approve each write from AI agents”), and so can you, for every connection, in
 the MCP page’s Security tab.</li>
@@ -110,7 +110,7 @@ own through <code dir="auto">spelaiondb mcp</code>.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="a-compact-workspace">A compact workspace</h2><a class="sl-anchor-link" href="#a-compact-workspace"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A compact workspace”</span></a></div>
 <ul>
-<li><strong>Panels and a softer shape</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0099-the-desktop-workspace-gets-compact-panels-and-a-softer-shape.md">ADR-099</a>, <a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0100-the-other-views-follow-four-archetypes-of-the-compact-workspace.md">ADR-100</a>): the query tab is two panels, the results
+<li><strong>Panels and a softer shape</strong> (ADR-099, ADR-100): the query tab is two panels, the results
 panel is raised with its tabs as a segmented control, and selection is a soft fill.</li>
 <li><strong>The explorer is one tree</strong> with a status dot on each connection’s logo; one-color engine
 marks take a tint of their brand color.</li>
@@ -118,7 +118,7 @@ marks take a tint of their brand color.</li>
 footer bar.</li>
 <li><strong>The welcome screen</strong> lists recently used connections, with New query first.</li>
 <li><strong>Table data</strong> is one raised panel; its row edit bar is below the grid, as a query’s results
-are (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0108-table-data-draws-its-row-edit-bar-below-the-grid.md">ADR-108</a>), and its grid stays still while a page loads.</li>
+are (ADR-108), and its grid stays still while a page loads.</li>
 <li><strong>The value panel</strong> opens from one button on the cell, with its actions as icons.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="results-and-the-editor">Results and the editor</h2><a class="sl-anchor-link" href="#results-and-the-editor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Results and the editor”</span></a></div>
@@ -126,11 +126,11 @@ are (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0
 <li><strong>A script run lists its failed statements:</strong> where each is, its line and its error, marked in
 the editor and listed in Messages. A run that stopped at one offers to run the rest.</li>
 <li><strong>Results with a table alias can be edited:</strong> <code dir="auto">SELECT c.id, c.name FROM customers c WHERE …</code>
-and <code dir="auto">SELECT c.* FROM customers c</code> are no longer read-only (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0107-a-query-results-columns-may-be-qualified-by-its-tables-alias.md">ADR-107</a>).</li>
+and <code dir="auto">SELECT c.* FROM customers c</code> are no longer read-only (ADR-107).</li>
 <li><strong>Every read-only result says why</strong>, in the grid’s footer, in the core’s words.</li>
 <li><strong>Hovering a time value</strong> shows it as a UTC date.</li>
 <li><strong>A new query opens on the last database</strong> chosen on its connection.</li>
-<li><strong>Turn off a connection type’s smart commit for yourself</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0101-a-user-may-turn-off-a-types-smart-commit-for-themselves.md">ADR-101</a>): your writes on its
+<li><strong>Turn off a connection type’s smart commit for yourself</strong> (ADR-101): your writes on its
 connections commit as they run. Its questions and the destructive confirmations stay.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="security">Security</h2><a class="sl-anchor-link" href="#security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Security”</span></a></div>

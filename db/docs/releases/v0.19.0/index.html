@@ -71,7 +71,7 @@ runs in your own Java runtime and checks its jar’s hash before starting it. Th
 every JDBC URL from the form’s fields; you never type one.</li>
 <li><strong>A database file runs no code of its own:</strong> INIT, Java functions, triggers, aggregates and
 linked tables are turned off, and H2’s file and network functions (FILE_READ, FILE_WRITE,
-CSVREAD, CSVWRITE, LINK_SCHEMA) refuse even when a stored view calls them (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0093-the-jdbc-bridge-refuses-its-engines-file-and-network-functions.md">ADR-093</a>).</li>
+CSVREAD, CSVWRITE, LINK_SCHEMA) refuse even when a stored view calls them (ADR-093).</li>
 <li><strong>Read as standard SQL:</strong> these engines have no dialect of ours yet, so read-only mode, agents,
 editing rows, importing and copying are not offered on them, whatever a plugin declares.</li>
 </ul>
@@ -91,7 +91,7 @@ Files are read, never written, and every length is checked before anything is re
 <div class="sl-heading-wrapper level-h2"><h2 id="oracle-read-only-mode-and-ai-agents">Oracle: read-only mode and AI agents</h2><a class="sl-anchor-link" href="#oracle-read-only-mode-and-ai-agents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Oracle: read-only mode and AI agents”</span></a></div>
 <ul>
 <li><strong>Read-only connections and agents’ reads on Oracle,</strong> only on a session the database itself
-keeps read-only (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0092-oracle-read-barrier-needs-a-database-without-links.md">ADR-092</a>): the user is <code dir="auto">READ ONLY</code>, and the database has no database link, no
+keeps read-only (ADR-092): the user is <code dir="auto">READ ONLY</code>, and the database has no database link, no
 Java of its users, no network permission for a user that is not Oracle’s and no external
 library. Each is checked when the connection opens and again before every agent’s read; a
 database that fails one gets neither, and the connection test names which.</li>
@@ -103,7 +103,7 @@ a session that passed the check.</li>
 <ul>
 <li><strong>The guard asks before a statement a server may read differently from standard SQL</strong> (a
 backslash before a quote, a dollar quote), on every engine read as standard SQL, someone else’s
-plugins included (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0079-engines-without-a-dialect-are-read-as-standard-sql.md">ADR-079</a>).</li>
+plugins included (ADR-079).</li>
 <li><strong>Dremio has its own dialect:</strong> <code dir="auto">//</code> starts a comment and line comments end at a carriage
 return, so a statement can no longer hide behind them.</li>
 <li><strong>GizmoSQL’s SQLite backend is refused:</strong> it runs each statement twice, so a write would apply

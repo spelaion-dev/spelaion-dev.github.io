@@ -28,4 +28,5 @@ node --test .github/docs-site/lib.test.mjs
 `ONLY=db` or `ONLY=ssh` before the `build.mjs` line builds only that app's docs, to try a change
 sooner. Then run it without: only a whole build is one to commit.
 
-A link that leads nowhere fails the build, and the site stays as it was.
+A link that leads nowhere fails the build, and the site stays as it was. The guides cite design
+records that are only on GitHub: they keep their name and lose the link, so readers stay here.

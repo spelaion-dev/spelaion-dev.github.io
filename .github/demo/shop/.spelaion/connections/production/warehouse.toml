@@ -1,0 +1,8 @@
+schema_version = 1
+name = "Warehouse"
+engine = "clickhouse"
+host = "warehouse.internal"
+port = 8123
+user = "shop"
+database = "events"
+env = "prod"

@@ -74,7 +74,7 @@ same way, in your language’s key names, and with ⌘ ⌥ ⇧ on macOS. The exp
 shortcuts beside each item.</li>
 <li><strong>Change any shortcut.</strong> Settings › Keyboard shortcuts lists every command with its keys and a
 search; any shortcut can be changed, removed or reset, and clashes are refused. Keys that
-dialogs rely on (Enter, Escape, Tab) cannot be taken (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0064-keyboard-shortcuts-are-a-personal-preference.md">ADR-064</a>).</li>
+dialogs rely on (Enter, Escape, Tab) cannot be taken (ADR-064).</li>
 <li><strong>More in the command palette.</strong> The explorer’s actions on schemas, tables, views, routines,
 sequences and triggers (rename, drop, duplicate, generate DDL, copy name…) run from the
 palette through the same dialogs, and the result grid’s selection can be copied (TSV, CSV, JSON,
@@ -128,7 +128,7 @@ rest, in its text and its structured content.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="under-the-hood">Under the hood</h2><a class="sl-anchor-link" href="#under-the-hood"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Under the hood”</span></a></div>
 <ul>
-<li><a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0063-signing-windows-installers-and-notarizing-macos.md">ADR-063</a> decides how the installers will be signed: Apple Developer ID and notarization for macOS
+<li>ADR-063 decides how the installers will be signed: Apple Developer ID and notarization for macOS
 first, then SignPath for Windows; the code signing policy is published in
 <code dir="auto">docs/code-signing-policy.md</code>.</li>
 <li>The core’s and the configuration crate’s integration tests are linked into one binary each,

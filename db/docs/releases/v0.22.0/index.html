@@ -64,7 +64,7 @@ corners.</li>
 <div class="sl-heading-wrapper level-h2"><h2 id="read-before-updating">Read before updating</h2><a class="sl-anchor-link" href="#read-before-updating"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Read before updating”</span></a></div>
 <ul>
 <li>
-<p><strong>Saved repository passwords move to new names</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0113-a-repositorys-keychain-names-end-its-root-with-a-double-slash.md">ADR-113</a>). A repository’s entries in the
+<p><strong>Saved repository passwords move to new names</strong> (ADR-113). A repository’s entries in the
 system keychain are now named <code dir="auto">repo:&lt;folder&gt;//…</code>.</p>
 <ul>
 <li><strong>Most repositories:</strong> each password moves the first time it is used, and nothing is asked.</li>
@@ -76,7 +76,7 @@ that repository’s path.</li>
 </ul>
 </li>
 <li>
-<p><strong>A repository file’s <code dir="auto">keychain:&lt;name&gt;</code> is the repository’s own</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0111-a-repositorys-named-keychain-reference-is-its-own.md">ADR-111</a>). It reads
+<p><strong>A repository file’s <code dir="auto">keychain:&lt;name&gt;</code> is the repository’s own</strong> (ADR-111). It reads
 <code dir="auto">&lt;name&gt;</code> under the repository’s folder, never a personal entry or another repository’s.</p>
 <ul>
 <li>A password you saved under the bare name for a repository reference is asked once more.</li>
@@ -95,7 +95,7 @@ after a <code dir="auto">;</code> on the same line;</li>
 <p>Each one read differently on its own than inside its script.</p>
 </li>
 <li>
-<p><strong>A client command line may start after a <code dir="auto">;</code></strong> on its line (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0110-a-client-command-line-may-start-after-a-semicolon-on-its-line.md">ADR-110</a>). In <code dir="auto">select 1; @set x = 1; select 2</code> the value of <code dir="auto">x</code> runs to the end of the line, so <code dir="auto">select 2</code> never runs. The run
+<p><strong>A client command line may start after a <code dir="auto">;</code></strong> on its line (ADR-110). In <code dir="auto">select 1; @set x = 1; select 2</code> the value of <code dir="auto">x</code> runs to the end of the line, so <code dir="auto">select 2</code> never runs. The run
 now says so in Messages.</p>
 </li>
 </ul>
@@ -176,7 +176,7 @@ kept.</li>
 <ul>
 <li>
 <p><strong>Looking at the server asks nothing</strong> where the connection type confirms data changes
-(<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0112-looking-at-a-sql-server-asks-nothing-on-production.md">ADR-112</a>):</p>
+(ADR-112):</p>
 <ul>
 <li><code dir="auto">EXEC sp_who</code>, <code dir="auto">sp_help</code>, <code dir="auto">sp_helptext</code>, <code dir="auto">sp_spaceused</code> and a few other reporting
 procedures;</li>
@@ -184,7 +184,7 @@ procedures;</li>
 <code dir="auto">SQLPERF(LOGSPACE)</code>;</li>
 <li><code dir="auto">SET STATISTICS …</code>, <code dir="auto">SET SHOWPLAN_…</code> and <code dir="auto">SET NOCOUNT</code>.</li>
 </ul>
-<p>They must be written exactly as listed in <a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0112-looking-at-a-sql-server-asks-nothing-on-production.md">ADR-112</a>. Anything else still asks, and agents and
+<p>They must be written exactly as listed in ADR-112. Anything else still asks, and agents and
 read-only connections still refuse them all.</p>
 </li>
 </ul>

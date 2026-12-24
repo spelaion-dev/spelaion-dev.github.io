@@ -54,7 +54,7 @@ changes, for yourself, and old SSH servers that only speak SHA-1 MACs can be rea
 <div class="sl-heading-wrapper level-h2"><h2 id="six-new-engines-each-read-by-the-core">Six new engines, each read by the core</h2><a class="sl-anchor-link" href="#six-new-engines-each-read-by-the-core"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Six new engines, each read by the core”</span></a></div>
 <p>Each engine’s language is read by SpelaionDB itself, with its own splitter and guard, so a
 statement that writes or deletes everything is caught before it reaches the server, as on SQL
-engines (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0056-engines-whose-language-is-not-sql.md">ADR-056</a>). None of them offers read-only mode or AI agents yet: nothing in the core can
+engines (ADR-056). None of them offers read-only mode or AI agents yet: nothing in the core can
 prove a connection’s user only reads, and each would need its own decision.</p>
 <ul>
 <li><strong>Couchbase:</strong> SQL++ (N1QL) with its own dialect: backtick names, the guard reading each
@@ -64,7 +64,7 @@ JSON body), with CouchDB’s own routes; the guard reads the method and the path
 databases and design documents. User and password are all it needs.</li>
 <li><strong>SurrealDB:</strong> SurrealQL with its own dialect (records, graph edges, LET, DEFINE). Browse
 namespaces, databases and tables.</li>
-<li><strong>Harper:</strong> its SQL, read with the rules of the parser Harper runs (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0096-harper-is-read-as-its-sql-not-its-operations.md">ADR-096</a>). A statement that
+<li><strong>Harper:</strong> its SQL, read with the rules of the parser Harper runs (ADR-096). A statement that
 begins with a comment, or breaks the line right after its first word, is refused with the
 reason, because Harper would misread it. Its administrative operations are never offered. A
 running Harper query cannot be cancelled: Harper has no way to.</li>
@@ -79,7 +79,7 @@ sends. Connect to the emulator, which takes no credential, or to Google’s own 
 <ul>
 <li><strong>A service account key or an access token</strong> is kept in your keychain (a key as its four
 fields) and used only by the core: the core signs a one-hour token with the key and renews it
-every 50 minutes, and the plugin only ever sees the token (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0095-google-credentials-are-held-and-signed-by-the-core.md">ADR-095</a>).</li>
+every 50 minutes, and the plugin only ever sees the token (ADR-095).</li>
 <li><strong>Sent only to Google:</strong> the credential goes to <code dir="auto">firestore.googleapis.com</code> alone, always over
 verified TLS; an emulator, named by its address, never receives one.</li>
 <li><strong>Plugin protocol 1.5</strong> lets the core give an open session a new password; renewed passwords
@@ -88,7 +88,7 @@ are scrubbed like any other secret.</li>
 <div class="sl-heading-wrapper level-h2"><h2 id="sql-server-the-other-databases-of-the-server">SQL Server: the other databases of the server</h2><a class="sl-anchor-link" href="#sql-server-the-other-databases-of-the-server"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SQL Server: the other databases of the server”</span></a></div>
 <ul>
 <li><strong>Open the server’s other databases</strong> from the explorer, listing those you name in
-<code dir="auto">databases</code> or all of them with <code dir="auto">all_databases</code> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0094-several-sql-server-databases-under-one-connection.md">ADR-094</a>). Each opens in a session of its own,
+<code dir="auto">databases</code> or all of them with <code dir="auto">all_databases</code> (ADR-094). Each opens in a session of its own,
 logged into that database, never moved there with <code dir="auto">USE</code>.</li>
 <li><strong>A tab’s database picker</strong> moves the tab to another database by disconnecting and
 connecting; a <code dir="auto">USE</code> you type still runs, and the picker shows where the session is.</li>
@@ -98,7 +98,7 @@ opens.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="fewer-questions-on-your-terms">Fewer questions, on your terms</h2><a class="sl-anchor-link" href="#fewer-questions-on-your-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Fewer questions, on your terms”</span></a></div>
 <ul>
-<li><strong>Turn off a connection type’s questions for yourself</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0098-a-user-may-turn-off-a-types-confirmations-for-themselves.md">ADR-098</a>): in Settings › Connection
+<li><strong>Turn off a connection type’s questions for yourself</strong> (ADR-098): in Settings › Connection
 types, “don’t ask me before changing data” and “don’t ask me before every run”, or “Run, and
 don’t ask again on {type}” from the dialog itself. It works on the built-in types (Production
 included) and your own; a type your team defines in the repository stays as strict as the team
@@ -111,7 +111,7 @@ connection as if they changed data.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="connections">Connections</h2><a class="sl-anchor-link" href="#connections"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Connections”</span></a></div>
 <ul>
-<li><strong>Old SSH servers</strong> (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0097-ssh-offers-what-the-openssh-client-offers.md">ADR-097</a>): each hop now offers what OpenSSH’s current client offers and
+<li><strong>Old SSH servers</strong> (ADR-097): each hop now offers what OpenSSH’s current client offers and
 our SSH library implements: <code dir="auto">hmac-sha1</code> (after every SHA-2 MAC, so a server with SHA-2 never
 gets SHA-1), the NIST elliptic-curve key exchanges and <code dir="auto">aes128-gcm</code>. MD5, SHA-1 key exchange,
 CBC and 3DES stay off. Host keys are checked as before.</li>

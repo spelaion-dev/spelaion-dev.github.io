@@ -59,7 +59,7 @@ into a table of the app’s own beside the target and puts it in place in one at
 end (<code dir="auto">RENAME</code> or <code dir="auto">EXCHANGE TABLES</code>); a failure or a cancel drops that table and leaves the
 target untouched. Appending to an existing table, and databases that are not Atomic, are
 refused. Tables left behind by an app that quit mid-import are listed by the next import
-(<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0066-clickhouse-imports-load-aside-and-swap-in.md">ADR-066</a>).</li>
+(ADR-066).</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="more-engines-through-the-plugins">More engines through the plugins</h2><a class="sl-anchor-link" href="#more-engines-through-the-plugins"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “More engines through the plugins”</span></a></div>
 <ul>
@@ -100,7 +100,7 @@ it was hidden and how wide it was.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="under-the-hood">Under the hood</h2><a class="sl-anchor-link" href="#under-the-hood"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Under the hood”</span></a></div>
 <ul>
-<li><a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0065-one-lexical-scanner-per-dialect.md">ADR-065</a>: one lexical scanner per SQL dialect, shared by the splitter, the placeholder scanner,
+<li>ADR-065: one lexical scanner per SQL dialect, shared by the splitter, the placeholder scanner,
 the guard’s fallback and the remote SQLite check (implementation in follow-up cards).</li>
 <li>The release builds the CLI once, inside each platform’s app build.</li>
 <li>The plugins’ CI keeps DuckDB’s unpacked sources out of the Rust cache.</li>

@@ -1,0 +1,8 @@
+schema_version = 1
+name = "Billing"
+engine = "mysql"
+host = "billing.internal"
+port = 3306
+user = "shop"
+database = "billing"
+env = "prod"

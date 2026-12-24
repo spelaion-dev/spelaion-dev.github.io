@@ -58,6 +58,15 @@ export function finishLinks(md, resolve) {
   }).join('\n');
 }
 
+/**
+ * What a link to a Markdown file or folder of an app's docs on GitHub says, without the link: the
+ * design records and the specification are for whoever works on the app, and the site keeps its
+ * readers here. Links to the code and to the releases stay.
+ */
+export function unlinkDocs(md) {
+  return md.replace(/(?<!!)\[((?:[^[\]]|\[[^\]]*\])*)\]\(https:\/\/github\.com\/spelaion-dev\/[a-z-]+\/(?:blob|tree)\/[^/)\s]+\/docs\/(?:[^)\s]*\.md(?:#[^)\s]*)?|[^).\s]*)\)/g, '$1');
+}
+
 /** Drops a `## heading` section (up to the next one). Text without it is returned as it is. */
 export function dropSection(md, heading) {
   const lines = md.split('\n');

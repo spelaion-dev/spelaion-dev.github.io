@@ -56,7 +56,7 @@ hide a destructive statement.</p>
 <ul>
 <li><strong>From a schema’s menu in the explorer:</strong> pick the target connection and schema, and the core
 reads both catalogs in sessions of their own, for reads only, so the explorer stays usable and
-a cancel stops them (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0070-schema-compare.md">ADR-070</a>).</li>
+a cancel stops them (ADR-070).</li>
 <li><strong>A report per object:</strong> tables, columns, keys, constraints, indexes, views and routines, each
 marked changed, only in the source or only in the target, with what differs in each part.
 A view’s or routine’s source is compared without counting runs of blanks between tokens, and
@@ -70,7 +70,7 @@ engine. On other engines the action says why it is not available.</li>
 <div class="sl-heading-wrapper level-h2"><h2 id="copy-tables-between-connections">Copy tables between connections</h2><a class="sl-anchor-link" href="#copy-tables-between-connections"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Copy tables between connections”</span></a></div>
 <ul>
 <li><strong>From a table’s menu in the explorer</strong>, into a schema of any other connection: structure and
-data, structure only, or data only into a table that is there (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0069-copying-tables-between-connections.md">ADR-069</a>).</li>
+data, structure only, or data only into a table that is there (ADR-069).</li>
 <li><strong>The columns are mapped across engines</strong> and shown before anything runs: each source type,
 the type it becomes, and what changes. The <code dir="auto">CREATE TABLE</code> and the insert are shown as they will
 run; values travel as parameters or the engine’s bulk data, never written into the SQL.</li>
@@ -92,7 +92,7 @@ none. The guard now reads every statement through its dialect’s own scanner.</
 <li><strong>Idle transactions can be rolled back.</strong> A connection type can set
 <code dir="auto">close_idle_transaction_after</code>: an editor tab whose transaction stays open and unused that long
 is warned a minute before, then rolled back, and the tab says how many statements were undone.
-A session in use is never touched, and nothing re-runs (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0081-idle-transactions-are-rolled-back-after-a-warning.md">ADR-081</a>).</li>
+A session in use is never touched, and nothing re-runs (ADR-081).</li>
 <li><strong>A cancelled SQL Server statement no longer breaks its session.</strong> Cancelling a batch that had
 begun or ended a transaction could leave every later request failing with error 3989; the
 plugin now keeps the transaction state right, or reports the session lost.</li>
@@ -100,17 +100,17 @@ plugin now keeps the transaction state right, or reports the session lost.</li>
 <div class="sl-heading-wrapper level-h2"><h2 id="engines">Engines</h2><a class="sl-anchor-link" href="#engines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Engines”</span></a></div>
 <ul>
 <li><strong>Materialize:</strong> sinks, connections, secrets, clusters and cluster replicas in the explorer,
-with their definitions (a secret’s value is never read) (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0082-streaming-catalog-objects-are-kinds-of-the-contract.md">ADR-082</a>).</li>
+with their definitions (a secret’s value is never read) (ADR-082).</li>
 <li><strong>ClickHouse:</strong> the import dialog says the import is kept whole, instead of offering “Commit
 every”, which does not apply there.</li>
 <li><strong>SQL Server LocalDB</strong> stays without TLS on its pipe: LocalDB offers none, so nothing can be
 done from the client. A connection that asks for encryption fails, and is never sent in plain
-text. <a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0068-sql-server-localdb.md">ADR-068</a> now gives the real reason.</li>
+text. ADR-068 now gives the real reason.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="under-the-hood">Under the hood</h2><a class="sl-anchor-link" href="#under-the-hood"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Under the hood”</span></a></div>
 <ul>
 <li>PostgreSQL’s splitter, code ranges and COPY reader read text through one lexical scanner
-(<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0065-one-lexical-scanner-per-dialect.md">ADR-065</a>), compared with the old reader on a million cases per input; property tests now check
+(ADR-065), compared with the old reader on a million cases per input; property tests now check
 that every reader of each dialect agrees with its splitter.</li>
 <li>Plugin protocol 1.3: Materialize’s object kinds, and byte columns in <code dir="auto">insert_rows</code>.</li>
 <li><code dir="auto">spelaion-plugin-fetch --platform</code> names a plugin’s program as on the platform it fetches for.</li>

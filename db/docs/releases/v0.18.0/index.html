@@ -55,7 +55,7 @@ tunnel stops asking for it every time.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="sql-notebooks">SQL notebooks</h2><a class="sl-anchor-link" href="#sql-notebooks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SQL notebooks”</span></a></div>
 <ul>
 <li><strong>A notebook is a Markdown file</strong> with named SQL cells and text between them. GitHub and any
-editor show it as a document, and a diff shows the SQL and the text that changed (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0087-sql-notebooks-are-markdown-files-with-named-sql-cells.md">ADR-087</a>).</li>
+editor show it as a document, and a diff shows the SQL and the text that changed (ADR-087).</li>
 <li><strong>One cell can use another’s result:</strong> <code dir="auto">{{name}}</code> in a cell becomes a CTE of that cell’s
 query, checked by the guard and the read-only barrier like any other statement.</li>
 <li><strong>Run a cell or Run all</strong>, top to bottom, stopping at the first error with a summary. Each cell
@@ -68,7 +68,7 @@ file, so nothing a query returned ends up in git; Export as HTML writes them on 
 <ul>
 <li><strong>Save as task…</strong> in the export, import, backup and restore, and Run SQL file dialogs keeps
 the run’s options under a name. A task never stores a password: saving refuses one that holds
-the connection’s password or a password in a backup tool’s arguments (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0089-saved-tasks-are-local-data-run-only-when-started.md">ADR-089</a>).</li>
+the connection’s password or a password in a backup tool’s arguments (ADR-089).</li>
 <li><strong>A Tasks view</strong> in the activity bar runs, edits, duplicates and deletes tasks, in folders, with
 every run’s log (secrets masked).</li>
 <li><strong><code dir="auto">spelaiondb task run NAME</code></strong> runs the same task from the command line, so your own scheduler
@@ -82,7 +82,7 @@ changes.</li>
 <li><strong>Move your personal connections to another computer</strong> in a file encrypted with your password
 (Argon2id and AES-256-GCM). Their passwords go back into the new computer’s keychain, never into
 a file. A wrong password or a changed file fails cleanly and writes nothing, and an imported
-connection can never read a password the new computer already keeps (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0088-personal-connections-move-in-an-encrypted-file.md">ADR-088</a>).</li>
+connection can never read a password the new computer already keeps (ADR-088).</li>
 <li><strong>A log viewer</strong> in Settings, by level, with export; every entry is scrubbed of secrets.</li>
 <li><strong>Settings reach every window.</strong> A preference changed in one window, or a settings file
 imported, shows at once in the other open windows, and a window opened earlier no longer saves
@@ -93,7 +93,7 @@ an old value back.</li>
 <li><strong>Remember an SSH key’s passphrase</strong> in the system keychain: a box on the passphrase question,
 off by default. Only a passphrase that opened the key is kept, one entry per key file; one that
 no longer works is forgotten and you are asked again, and Forget in the SSH settings removes it.
-Pageant and the OpenSSH agent are still tried first (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0090-an-ssh-key-passphrase-may-be-remembered-in-the-keychain.md">ADR-090</a>).</li>
+Pageant and the OpenSSH agent are still tried first (ADR-090).</li>
 <li><strong>A changed team <code dir="auto">known_hosts</code> is always reviewed.</strong> A new session made from an open one used
 to reuse the old resolution after the team changed a host key; now it goes through the review.</li>
 </ul>
@@ -102,11 +102,11 @@ to reuse the old resolution after the team changed a host key; now it goes throu
 <li><strong>Client commands in scripts:</strong> <code dir="auto">@set</code>, <code dir="auto">@unset</code> and <code dir="auto">@echo</code> in the editor’s script runs, and
 <code dir="auto">@include</code> to read another <code dir="auto">.sql</code> file of the script’s own folder tree (only <code dir="auto">.sql</code>, never
 outside the tree, at most 8 levels and 100 files). A line starting with <code dir="auto">@</code> is never sent to
-the server, and agents and read-only connections refuse it (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0078-client-commands-in-scripts.md">ADR-078</a>).</li>
+the server, and agents and read-only connections refuse it (ADR-078).</li>
 <li><strong>Every SQL dialect is read by one lexical scanner:</strong> SQLite, DuckDB, Oracle, ClickHouse,
 Trino, Hive, Spanner, Databend, TDengine and CQL join PostgreSQL, MySQL and SQL Server, and the
 SQLite-over-SSH check reads SQLite’s. Statements split exactly as before, checked against the
-old code on 300,000 generated scripts per dialect (<a href="https://github.com/spelaion-dev/spelaiondb/blob/v0.23.0/docs/adr/0065-one-lexical-scanner-per-dialect.md">ADR-065</a>).</li>
+old code on 300,000 generated scripts per dialect (ADR-065).</li>
 <li><strong>A CQL statement starting with <code dir="auto">BEGIN</code> that is not a batch no longer crashes the app.</strong> The
 guard read it as a batch forever and overflowed the stack.</li>
 </ul>
