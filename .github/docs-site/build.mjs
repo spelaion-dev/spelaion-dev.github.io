@@ -112,7 +112,7 @@ const { micromark } = await import(pathToFileURL(path.join(builder, 'node_module
 const { resolveLink } = await import(pathToFileURL(path.join(builder, 'scripts/lib.mjs')));
 const entries = [];
 
-for (const app of apps) {
+for (const app of apps.filter((a) => !process.env.ONLY || a.id === process.env.ONLY)) {
   const base = `/${app.id}/docs`;
   const content = path.join(builder, 'src/content/docs');
   // spelaiondb-doc's script links code and ADRs to spelaiondb on GitHub: a ref of our own marks
@@ -147,12 +147,13 @@ for (const app of apps) {
   }
 
   for (const d of ['dist', '.astro']) fs.rmSync(path.join(builder, d), { recursive: true, force: true });
-  run('npm', ['run', 'build'], { DOCS_APP: app.id, DOCS_ORDER: (app.order ?? []).join(','), ASTRO_TELEMETRY_DISABLED: '1' });
+  run('node', ['node_modules/astro/bin/astro.mjs', 'build'], { DOCS_APP: app.id, DOCS_ORDER: (app.order ?? []).join(','), ASTRO_TELEMETRY_DISABLED: '1' });
   const out = path.join(site, app.id, 'docs');
   fs.rmSync(out, { recursive: true, force: true });
   fs.cpSync(path.join(builder, 'dist'), out, { recursive: true });
 }
 
+if (process.env.ONLY) process.exit(0);
 // What's new: every release of both apps, newest first, in the look of the site's own pages.
 const byVersion = (a, b) => (newestTag([a.tag, b.tag]) === a.tag ? -1 : 1);
 entries.sort((a, b) => b.date.localeCompare(a.date) || a.app.id.localeCompare(b.app.id) || byVersion(a, b));

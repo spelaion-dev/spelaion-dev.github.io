@@ -1,23 +1,11 @@
 ---
-// One theme for the whole site: Starlight keeps its own choice, so it starts from the one that
-// /assets/theme.js saved, and a change made here is saved for the other pages too.
-import Default from '@astrojs/starlight/components/ThemeProvider.astro';
+// One theme for the whole site: dark, unless the visitor chose light here or on another page.
+// Runs before the page is drawn, so the other theme never flashes.
 ---
 <script is:inline>
   (() => {
-    const KEY = 'spelaion-theme';
-    const chosen = (value) => value === 'light' || value === 'dark';
-    try {
-      const theme = localStorage.getItem(KEY);
-      localStorage.setItem('starlight-theme', chosen(theme) ? theme : '');
-    } catch (_) {}
-    document.addEventListener('change', (event) => {
-      if (!event.target.closest('starlight-theme-select')) return;
-      try {
-        if (chosen(event.target.value)) localStorage.setItem(KEY, event.target.value);
-        else localStorage.removeItem(KEY);
-      } catch (_) {}
-    });
+    let theme;
+    try { theme = localStorage.getItem('spelaion-theme'); } catch (_) {}
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
   })();
 </script>
-<Default />

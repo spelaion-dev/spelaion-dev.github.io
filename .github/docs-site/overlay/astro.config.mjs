@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import { guideSidebar } from './scripts/sidebar.mjs';
+import { codeThemes } from './code-themes.mjs';
 
 const app = process.env.DOCS_APP;
 const name = { db: 'SpelaionDB', ssh: 'SpelaionSSH' }[app];
@@ -45,6 +46,11 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         SocialIcons: './src/components/SiteLinks.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
+      expressiveCode: {
+        themes: codeThemes,
+        styleOverrides: { borderRadius: '10px', borderColor: 'var(--sl-color-hairline)', frames: { shadowColor: 'transparent' } },
       },
       // The site has its own 404 page, at its root.
       disable404Route: true,

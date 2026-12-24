@@ -1,14 +1,13 @@
 /* spelaion.dev's look for Starlight: the colors, font and corners of assets/site.css. */
-:root,
-.page > header {
+:root {
   --sl-color-white: #f1ece1;
   --sl-color-gray-1: #e6e1d6;
   --sl-color-gray-2: #d3d2cd;
   --sl-color-gray-3: #aab0bc;
   --sl-color-gray-4: #6f7b99;
   --sl-color-gray-5: #3a4a72;
-  --sl-color-gray-6: #17233f;
-  --sl-color-black: #111a2e;
+  --sl-color-gray-6: #17223d;
+  --sl-color-black: #0b1222;
   --sl-color-accent-low: #3b2b10;
   --sl-color-accent: #b87410;
   --sl-color-accent-high: #ffb938;
@@ -40,16 +39,6 @@
   --sl-color-hairline: #e3e0d8;
 }
 
-/* The header is the "cave": ink in both themes. */
-.page > header {
-  --sl-color-text: var(--sl-color-gray-2);
-  --sl-color-text-accent: var(--sl-color-accent-high);
-  --sl-color-bg-nav: #17233f;
-  --sl-color-hairline-shade: #17233f;
-  color: var(--sl-color-white);
-}
-:root[data-theme='dark'] .page > header { --sl-color-bg-nav: #0b1222; }
-
 h1, h2, h3, h4 { letter-spacing: -.015em; text-wrap: balance; }
 
 /* SpelaionSSH's guide has each picture in both themes, side by side in its Markdown. */
@@ -60,3 +49,28 @@ h1, h2, h3, h4 { letter-spacing: -.015em; text-wrap: balance; }
   border: 1px solid var(--sl-color-hairline);
   border-radius: 10px;
 }
+
+/* The home page's shapes: small corners, no filled pills, a quiet mark on the current page. */
+:root { --sl-nav-height: 4.5rem; --sl-color-bg-nav: var(--sl-color-bg); }
+.page > header { border-bottom-color: var(--sl-color-hairline); }
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-accent-high);
+  border-radius: 6px;
+}
+.sl-markdown-content :not(pre) > code { border-radius: 4px; }
+.sl-markdown-content a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.pagination-links a { border-radius: 10px; box-shadow: none; }
+
+/* The front page of each app's docs: every subject at a glance, across the whole page. */
+:root:not([data-has-toc]) { --sl-content-width: 62rem; }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
+.topics > * { margin-top: 0 !important; }
+.topics .sl-heading-wrapper { display: flex; padding-bottom: .5rem; border-bottom: 1px solid var(--sl-color-hairline); }
+.topics h2 { font-size: 1.1875rem; }
+.topics ul { list-style: none; padding: 0; margin-top: .5rem; }
+.topics li { margin: 0 !important; }
+.topics li a { display: block; padding-block: .3rem; line-height: 1.4; color: var(--sl-color-gray-2); text-decoration-color: transparent; }
+.topics li a:hover { color: var(--sl-color-white); text-decoration-color: currentColor; }
+.sl-markdown-content p { text-wrap: pretty; }
