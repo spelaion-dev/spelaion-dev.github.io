@@ -21,6 +21,10 @@ SpelaionDB's configuration files.
   [rrweb](https://github.com/rrweb-io/rrweb)'s (MIT, `demo/LICENSE-rrweb.txt`), and
   `assets/home.js` the controls. **When an app's interface changes, record it again**:
   [`.github/demo/README.md`](.github/demo/README.md) says how.
+- The clips of the docs, which show where an option is, are recordings of the same kind: `clips/`
+  has them, with their still pictures, and `assets/clips.js` and `assets/clips.css` play them.
+  They are recorded again when that part of the app changes; the same README says how to do it and
+  how to add one.
 - `assets/download.js` asks GitHub's API for each app's latest release: a download button
   (`data-download="db"` or `"ssh"`) offers the installer for the visitor's system, an Install
   link (`data-app` and `data-asset`, a pattern of the file's name) points at its file, and a

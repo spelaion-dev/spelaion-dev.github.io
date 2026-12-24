@@ -78,7 +78,7 @@ export async function start(exe, args, { personal, state, env = {} }) {
     app.kill();
     await ended;
   };
-  return { page, env: full, close };
+  return { page, port, env: full, close };
 }
 
 async function attach(port) {
@@ -112,6 +112,9 @@ export async function recorder(page, name) {
       window.__events = [];
       window.__stop = window.__record({
         emit: (event) => window.__events.push(event),
+        // Of this computer, not of the demo: what a field suggests (its programs and fonts), and the
+        // servers in the person's own ~/.ssh/known_hosts.
+        blockSelector: 'datalist, .host-group[aria-label$="known_hosts"]',
         sampling: { mousemove: 40, scroll: 80 }, slimDOMOptions: "all", inlineImages: true,
       });
     })()`);
@@ -122,6 +125,8 @@ export async function recorder(page, name) {
     chapter: async (title) => { log(title); await custom("chapter", title); },
     /** What a phone shows from here on: the window's part from (x, y), `width` wide. */
     look: (x, y, width = 500) => custom("look", [x, y, width]),
+    /** A mark of another kind: the clips of the docs have their own. */
+    mark: custom,
     /** The still picture of the chapter, for who asks for less motion. */
     still: async () => { await custom("still", 1); await shot(); },
     save: async () => {
