@@ -4,7 +4,8 @@
 // - a link `a[data-app="<app>"][data-asset="<pattern>"]` gets the file its pattern names;
 // - a line `[data-release="<app>"]` gets the version, the release notes and, when it has
 //   `data-all`, a link to every download;
-// - a `[data-version="<app>"]` in a sentence gets the version's first two numbers.
+// - a `[data-version="<app>"]` in a sentence gets the version's first two numbers;
+// - the page's data for search engines, `script[data-structured="<app>"]`, gets the version.
 // Without JavaScript, or if GitHub cannot be reached, they all keep the latest release's page.
 (() => {
   const APPS = {
@@ -96,6 +97,9 @@
           parts.push(Object.assign(document.createElement("a"), { href: line.dataset.all, textContent: "Other systems" }));
         }
         line.replaceChildren(...parts);
+      }
+      for (const data of document.querySelectorAll(`script[data-structured="${key}"]`)) {
+        data.textContent = JSON.stringify({ ...JSON.parse(data.textContent), softwareVersion: version });
       }
     })();
   }
