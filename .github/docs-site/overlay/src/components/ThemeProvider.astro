@@ -1,0 +1,11 @@
+---
+// One theme for the whole site: dark, unless the visitor chose light here or on another page.
+// Runs before the page is drawn, so the other theme never flashes.
+---
+<script is:inline>
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem('spelaion-theme'); } catch (_) {}
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  })();
+</script>

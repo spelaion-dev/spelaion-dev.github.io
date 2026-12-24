@@ -4,7 +4,7 @@
 The newest published release of spelaion-dev/spelaionssh (not a draft, not a pre-release)
 gives its `docs/website/ssh/screenshot-{light,dark}.png`, the window in each theme, made by the
 app's `apps/desktop/smoke/guide-shots.mjs`. They replace `ssh/screenshot-{light,dark}.png`,
-which the home page and `/ssh/` show. A release without them leaves the site's as they are.
+which `/ssh/` shows. A release without them leaves the site's as they are.
 
 Run from the root of the site:  python3 .github/scripts/sync_spelaionssh.py
 GITHUB_TOKEN, when set, is sent to GitHub's API (more requests per hour). When GITHUB_OUTPUT is

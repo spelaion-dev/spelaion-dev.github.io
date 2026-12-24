@@ -1,0 +1,30 @@
+---
+// The way back to the home page, and the switch between the docs of the two apps.
+const app = import.meta.env.BASE_URL.split('/')[1];
+const apps = [
+  { id: 'db', name: 'DB' },
+  { id: 'ssh', name: 'SSH' },
+];
+---
+<div class="site">
+  <a class="home" href="/"><img src="/logos/spelaion-dark.svg" alt="" width="32" height="32" /><span>Spelaion</span></a>
+  <nav aria-label="Docs of">
+    {apps.map(({ id, name }) => (
+      <a href={`/${id}/docs/`} aria-current={id === app ? 'true' : undefined}>{name}</a>
+    ))}
+  </nav>
+</div>
+<style>
+  .site { display: flex; align-items: center; gap: 1rem; white-space: nowrap; }
+  a { text-decoration: none; }
+  .home { display: flex; align-items: center; gap: .625rem; color: var(--sl-color-white); font-weight: 600; }
+  .home img { flex: none; width: 2rem; height: 2rem; }
+  nav { display: flex; gap: 2px; }
+  nav a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.25rem; padding-inline: .625rem; border-radius: 6px; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); font-weight: 600; }
+  nav a:hover { color: var(--sl-color-white); }
+  nav a[aria-current] { background: var(--sl-color-gray-6); color: var(--sl-color-white); }
+  @media (max-width: 26rem) {
+    .site { gap: .5rem; }
+    .home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

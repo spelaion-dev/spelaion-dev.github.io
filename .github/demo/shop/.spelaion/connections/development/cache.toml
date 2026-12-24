@@ -1,0 +1,8 @@
+schema_version = 1
+name = "Cache"
+engine = "redis"
+host = "localhost"
+port = 6379
+user = "shop"
+database = "0"
+env = "dev"

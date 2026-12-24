@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What’s new | Spelaion</title>
+  <meta name="description" content="Every release of SpelaionDB and SpelaionSSH, newest first: what each version added, changed and fixed.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://spelaion.dev/changelog/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spelaion">
+  <meta property="og:title" content="What’s new in Spelaion">
+  <meta property="og:description" content="Every release of SpelaionDB and SpelaionSSH, newest first: what each version added, changed and fixed.">
+  <meta property="og:image" content="https://spelaion.dev/og.png">
+  <meta property="og:image:alt" content="Spelaion's mark and name, with its two apps, SpelaionDB and SpelaionSSH">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://spelaion.dev/changelog/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/home.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/logos/spelaion-dark.svg" alt="" width="32" height="32">Spelaion</a>
+      <nav aria-label="Main">
+        <a class="mid" href="/#engines">Engines</a>
+        <a class="far" href="/#compare">Compare</a>
+        <a href="/db/docs/">Docs</a>
+        <a href="https://github.com/spelaion-dev">GitHub</a>
+      </nav>
+      <button class="look" type="button" aria-label="Switch between dark and light" hidden>
+        <svg class="ic moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="ic sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-title">
+      <h1>What’s new</h1>
+      <p class="lead">Every release of SpelaionDB and SpelaionSSH, newest first.</p>
+    </div>
+    <section class="entries" aria-label="Releases">
+      <div class="wrap">
+        <article class="entry" id="ssh-0.11.1" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-23">23 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.11.1/">SpelaionSSH 0.11.1</a></h2>
+            <p>A terminal no longer stays deaf to the keys after its tab moves to another window. In a split tab, the tab's menu and the commands act on the pane with the focus: each pane's files are shown and hidden on their own, and Close other tabs no longer closes the panes of the tab you keep.</p>
+<p>The agents' audit names a client that does not send initialize, and also records the calls that the MCP library refuses by itself. That library is updated to its version 3.17: an agent's call that sends its arguments as null is now refused, and has to leave them out instead.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.11.1/" aria-label="Release notes of SpelaionSSH 0.11.1">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.11.0" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-23">23 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.11.0/">SpelaionSSH 0.11.0</a></h2>
+            <p>Updating is recommended: this version fixes a quick second click that could turn off your approval of what agents do on a production server, a file's error no longer repeats its values, and a key change that fails leaves nothing behind.</p>
+<p>The tree's folders are made, renamed, moved, duplicated and deleted from the window, and a server that moves takes its agent access, password, clusters and tabs along. Two folders are compared and synchronised one way, files are uploaded from a menu and with Ctrl+U, and SCP is used on a server that has no SFTP program. A terminal's output is highlighted by rules of your own, the status line can show a server's CPU, memory and disk, and a system notification can tell when a session finishes or loses its connection.</p>
+<p>The MCP agents have a page of their own, which also sets up Claude Code, Claude Desktop and Codex. Every agent can be made read-only, or everything an agent writes approved by you, with a notification when a call waits. Their calls are shown by session, exported and cleared, and a call refused for its arguments or its tool's name is audited too.</p>
+<p>A new host is pinned by its post-quantum hybrid key when it has one, and a known host can gain it. A team bastion's password is typed once for SpelaionSSH and SpelaionDB. A network profile can use a SOCKS4 proxy, and a PuTTY session is imported with its jumps. The app says when a server does not answer, instead of waiting without end.</p>
+<p>The whole interface was reviewed, by keyboard, in small windows and in both languages: menus, dialogs, focus rings, tabs and the files panel's bar were fixed.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.11.0/" aria-label="Release notes of SpelaionSSH 0.11.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.23.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-21">21 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.23.0/">SpelaionDB 0.23.0</a></h2>
+            <p>SpelaionDB 0.23.0 makes everyday work quicker:</p>
+<ul>
+<li><strong>New databases and schemas</strong> come from a dialog with the server's own choices.</li>
+<li><strong>Notebooks</strong> do what a query tab does.</li>
+<li><strong>The connection form</strong> lets you name a connection your way.</li>
+<li><strong>H2 and HSQLDB files</strong> with their own users open from the form.</li>
+<li><strong>The user guide</strong> is rewritten and split by task, with reference pages generated from the
+code.</li>
+</ul>
+            <p class="entry-more"><a href="/db/docs/releases/v0.23.0/" aria-label="Release notes of SpelaionDB 0.23.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.10.0" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-20">20 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.10.0/">SpelaionSSH 0.10.0</a></h2>
+            <p>Agents propose new connections that only you add, after reviewing them in the app; they get shells of their own on a server, off by default; and their commands are approved in the app, on the servers you turn that on for. A trusted team folder's snippets are sent like your own. The key generator makes a post-quantum hybrid key, the padlock names each hop's host key and login as post-quantum or not, and a host pinned with a hybrid key is asked for that key alone. Add to my startup file puts the follow-the-terminal snippet in a server's startup file with one click, and the import report is written in the interface's language. A container's new shell keeps the focus when its host's containers are listed again, and a window that opens while groups or sessions change no longer misses them.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.10.0/" aria-label="Release notes of SpelaionSSH 0.10.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.22.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-15">15 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.22.0/">SpelaionDB 0.22.0</a></h2>
+            <p>SpelaionDB 0.22.0: a release of fixes, most of them for safety.</p>
+<ul>
+<li><strong>The guard and the agents' checks</strong> now read statements the way each server does in more
+corners.</li>
+<li><strong>A repository's files</strong> can reach only their own saved passwords.</li>
+<li><strong>Secret commands</strong> can no longer hang a connection.</li>
+</ul>
+<p>It also brings:</p>
+<ul>
+<li>an estimate of the rows an agent's write would change, in the approval dialog;</li>
+<li>SOCKS4 proxies;</li>
+<li>Google access tokens that renew themselves;</li>
+<li>quieter Production connections on SQL Server;</li>
+<li>result grids that keep the column layout you set.</li>
+</ul>
+            <p class="entry-more"><a href="/db/docs/releases/v0.22.0/" aria-label="Release notes of SpelaionDB 0.22.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.21.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-10">10 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.21.0/">SpelaionDB 0.21.0</a></h2>
+            <p>SpelaionDB 0.21.0: your agent asks before it writes. A connection can let AI agents write only
+after you approve each statement in the app, and agents may call only the functions SpelaionDB
+lists for their engine, plus those you name. The MCP server offers prompts, a plan can be copied
+as text for an assistant, and the workspace has a new compact look. SpelaionDB also reads
+post-quantum hybrid SSH host keys.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.21.0/" aria-label="Release notes of SpelaionDB 0.21.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.9.1" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-10">10 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.9.1/">SpelaionSSH 0.9.1</a></h2>
+            <p>An MCP agents view in the activity bar, Kubernetes as a tree of clusters, namespaces and pods, a pane that closes on a clean exit, the connection name and environment badge in each pane's status line, a complete key generator, a resizable files panel, the connection editor in tabs and a title bar without New connection. A failed upload no longer lets its in-flight writes land after it is reported failed, and the yanked ecdsa 0.17.0 and p521 0.14.0 are replaced.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.9.1/" aria-label="Release notes of SpelaionSSH 0.9.1">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.9.0" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-09">9 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.9.0/">SpelaionSSH 0.9.0</a></h2>
+            <p>A release candidate for 1.0: files, many servers at once, containers and Kubernetes in the window, the window's own title bar, import from PuTTY and WinSSHTerm, every message in English and Spanish, every post-quantum key exchange, and the fixes of an outside security review.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.9.0/" aria-label="Release notes of SpelaionSSH 0.9.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.2.0" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-08">8 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.2.0/">SpelaionSSH 0.2.0</a></h2>
+            <p>Routes and teams.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.2.0/" aria-label="Release notes of SpelaionSSH 0.2.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.1.0" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-03">3 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.1.0/">SpelaionSSH 0.1.0</a></h2>
+            
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.1.0/" aria-label="Release notes of SpelaionSSH 0.1.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.20.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-02">2 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.20.0/">SpelaionDB 0.20.0</a></h2>
+            <p>SpelaionDB 0.20.0 goes beyond SQL. Connect to Couchbase, CouchDB, SurrealDB, Harper, OrientDB and
+Google Cloud Firestore, each through a plugin of ours, with the core reading every statement or
+request before it is sent. A SQL Server connection now opens the other databases of its server,
+as PostgreSQL's already did. You can turn off the questions a connection type asks before data
+changes, for yourself, and old SSH servers that only speak SHA-1 MACs can be reached.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.20.0/" aria-label="Release notes of SpelaionDB 0.20.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.19.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-01">1 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.19.0/">SpelaionDB 0.19.0</a></h2>
+            <p>SpelaionDB 0.19.0 reaches more SQL databases. Open H2 and HSQLDB files through a JDBC bridge
+that runs in your own Java, and Firebird through a plugin of ours. Read a folder of dBase and
+FoxPro files. Add a plugin someone else wrote, from a file or an address, pinned by its hash and
+labelled as not ours. And Oracle gets read-only mode and AI agents, on a database whose DBA keeps
+the user read-only and the database free of the ways around it.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.19.0/" aria-label="Release notes of SpelaionDB 0.19.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.18.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-27">27 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.18.0/">SpelaionDB 0.18.0</a></h2>
+            <p>SpelaionDB 0.18.0 keeps the work you repeat. Write an investigation as a SQL notebook, with
+the reasoning between the queries and one cell reading another's result. Save an export, an
+import, a backup or a script run as a task and run it again from the app or the command line.
+Take your settings and personal connections to another computer, passwords included, in a file
+only your password opens. And remember an SSH key's passphrase in the system keychain, so a
+tunnel stops asking for it every time.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.18.0/" aria-label="Release notes of SpelaionDB 0.18.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.17.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-26">26 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.17.0/">SpelaionDB 0.17.0</a></h2>
+            <p>SpelaionDB 0.17.0 shows more at once. Put two tabs side by side, move a tab's results or a
+connection into a window of its own, and open several folders in one window, each with its own
+trust. Save an ER diagram with the tables where you put them, notes and colored groups. Watch a
+server's sessions and throughput live. A PostgreSQL connection now shows every database it may
+open, and a tab chooses which one it runs on.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.17.0/" aria-label="Release notes of SpelaionDB 0.17.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.16.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-25">25 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.16.0/">SpelaionDB 0.16.0</a></h2>
+            <p>SpelaionDB 0.16.0 compares and copies databases. Compare two schemas and get a report of what
+differs, object by object, with the script that makes one like the other opened in the editor,
+never run from the comparison. Copy tables from one connection to another, across engines, with
+the columns mapped, the statements shown before anything runs, and binary columns carried as
+bytes. The guard also reads comments as each engine does now, so a nested comment can no longer
+hide a destructive statement.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.16.0/" aria-label="Release notes of SpelaionDB 0.16.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.15.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-24">24 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.15.0/">SpelaionDB 0.15.0</a></h2>
+            <p>SpelaionDB 0.15.0 takes the engines and plugins we already ship further: ClickHouse searches,
+explains and imports; RisingWave, Materialize, CrateDB, StarRocks and Babelfish connect through
+the plugins they speak; SQL Server LocalDB opens over its pipe on Windows. Where an engine cannot
+keep a safeguard, the app says so and refuses, instead of pretending.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.15.0/" aria-label="Release notes of SpelaionDB 0.15.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.14.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-23">23 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.14.0/">SpelaionDB 0.14.0</a></h2>
+            <p>SpelaionDB 0.14.0 is about looking finished: one icon set, one set of design tokens behind every
+style, a grouped editor menu, shortcuts written the same way everywhere, buttons named by what they
+do, and an import that shows what each client has before you choose.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.14.0/" aria-label="Release notes of SpelaionDB 0.14.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.13.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-22">22 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.13.0/">SpelaionDB 0.13.0</a></h2>
+            <p>SpelaionDB 0.13.0 is about not misleading you: what the app and its agents show is what is
+really happening. A result cut short says so, a run says where it is, a tunnel says when it is
+still opening, and a cancel pressed at any moment stops the statement it was meant for.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.13.0/" aria-label="Release notes of SpelaionDB 0.13.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.12.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-19">19 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.12.0/">SpelaionDB 0.12.0</a></h2>
+            <p>SpelaionDB 0.12.0 is about the work around the queries: files in the formats other tools read,
+the maintenance a database needs, tables that tell everything the catalog knows about them, and
+connections that go through poolers and bastions safely.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.12.0/" aria-label="Release notes of SpelaionDB 0.12.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.11.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-18">18 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.11.0/">SpelaionDB 0.11.0</a></h2>
+            <p>SpelaionDB 0.11.0 is about keeping up with you: results that stay while you try a variant, a
+Run button that says what it will send, sorts and filters you do not retype, a way from the SQL
+to the table it names, your own snippets and variables, values shown the way you read them, and
+ways through results of a million rows.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.11.0/" aria-label="Release notes of SpelaionDB 0.11.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.10.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-16">16 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.10.0/">SpelaionDB 0.10.0</a></h2>
+            <p>SpelaionDB 0.10.0 is about engines: every database except SQLite is now reached through a
+plugin of its own, and that opened the door to many more. The app now reaches columnar and
+distributed SQL engines, document, key-value and graph databases, search engines, time series
+and Google Cloud Spanner. The plugins it uses are installed and updated from a signed catalogue, without waiting
+for an app release.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.10.0/" aria-label="Release notes of SpelaionDB 0.10.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.9.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-13">13 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.9.0/">SpelaionDB 0.9.0</a></h2>
+            <p>SpelaionDB 0.9.0 is about administering a database without leaving the app: backups and
+restores, structure editing with forms, ER diagrams, users and privileges, a view of what the
+server is doing, search across a database, column masking, more ways to reach a server, and
+charts.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.9.0/" aria-label="Release notes of SpelaionDB 0.9.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.8.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-09">9 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.8.0/">SpelaionDB 0.8.0</a></h2>
+            <p>SpelaionDB 0.8.0 is about understanding and moving data: execution plans you can read on every
+engine, data imported from files or the clipboard, foreign keys you can follow, and your
+connections brought over from the client you used before.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.8.0/" aria-label="Release notes of SpelaionDB 0.8.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.7.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-08">8 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.7.0/">SpelaionDB 0.7.0</a></h2>
+            <p>SpelaionDB 0.7.0 is about working in it all day: transactions you control, exports that stream,
+scripts that behave like a script runner, a connection test that says what failed, and an MCP
+page that sets up AI clients in one click.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.7.0/" aria-label="Release notes of SpelaionDB 0.7.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.6.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-07">7 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.6.0/">SpelaionDB 0.6.0</a></h2>
+            <p>SpelaionDB 0.6.0 expands the explorer, adds network profiles with proxy support, and makes
+lost database sessions visible.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.6.0/" aria-label="Release notes of SpelaionDB 0.6.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.5.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-05">5 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.5.0/">SpelaionDB 0.5.0</a></h2>
+            <p>SpelaionDB 0.5.0 makes the explorer a database navigator: objects in folders by type, filters,
+DDL and the SQL you would otherwise type by hand. It also tightens what AI agents may run.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.5.0/" aria-label="Release notes of SpelaionDB 0.5.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.4.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-04">4 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.4.0/">SpelaionDB 0.4.0</a></h2>
+            <p>SpelaionDB 0.4.0 is the first public release. SpelunkDB has a new name, its home is now
+<a href="https://github.com/spelaion-dev/spelaiondb">spelaion-dev/spelaiondb</a>, and from this version on
+the app keeps itself up to date.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.4.0/" aria-label="Release notes of SpelaionDB 0.4.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.3.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-04">4 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.3.0/">SpelaionDB 0.3.0</a></h2>
+            <p>SpelunkDB 0.3.0 adds DuckDB and SQL Server, opens SQLite files on a server through SSH, lets
+AI agents write where you allow it, and makes sharing connections with a team safe and
+password-free.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.3.0/" aria-label="Release notes of SpelaionDB 0.3.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.2.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-03">3 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.2.0/">SpelaionDB 0.2.0</a></h2>
+            <p>SpelunkDB 0.2.0 brings your connections over from DBeaver and reaches databases that live
+inside Kubernetes.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.2.0/" aria-label="Release notes of SpelaionDB 0.2.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="db-0.1.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-11-03">3 November 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.1.0/">SpelaionDB 0.1.0</a></h2>
+            <p>The first preview of SpelunkDB: an open-source desktop database client with first-class SSH
+tunnels and a read-only MCP server for AI agents.</p>
+            <p class="entry-more"><a href="/db/docs/releases/v0.1.0/" aria-label="Release notes of SpelaionDB 0.1.0">Release notes</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Open source under Apache-2.0.</p>
+      <nav aria-label="Footer">
+        <a href="/db/">SpelaionDB</a>
+        <a href="/ssh/">SpelaionSSH</a>
+        <a href="/changelog/" aria-current="page">What’s new</a>
+        <a href="https://github.com/spelaion-dev">GitHub</a>
+        <a href="https://ko-fi.com/spelaion">Support the project</a>
+        <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

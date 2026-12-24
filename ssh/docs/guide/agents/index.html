@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Agents (MCP) | SpelaionSSH docs</title><link rel="canonical" href="https://spelaion.dev/ssh/docs/guide/agents/"/><link rel="sitemap" href="/ssh/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/ssh/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Agents (MCP)"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/ssh/docs/guide/agents/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionSSH docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-ssh.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem('spelaion-theme'); } catch (_) {}
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  })();
+</script><link rel="stylesheet" href="/ssh/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/ssh/docs/_astro/index.WuIA_oe3.css"><script type="module" src="/ssh/docs/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><div class="site" data-astro-cid-hen6hmfb><a class="home" href="/" data-astro-cid-hen6hmfb><img src="/logos/spelaion-dark.svg" alt="" width="32" height="32" data-astro-cid-hen6hmfb><span data-astro-cid-hen6hmfb>Spelaion</span></a><nav aria-label="Docs of" data-astro-cid-hen6hmfb><a href="/db/docs/" data-astro-cid-hen6hmfb>DB</a><a href="/ssh/docs/" aria-current="true" data-astro-cid-hen6hmfb>SSH</a></nav></div></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/ssh/docs/_astro/Search.astro_astro_type_script_index_0_lang.CQbj5WKS.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="/ssh/docs/releases/" data-astro-cid-7wjhrn73>What’s new</a></div><button class="look" type="button" aria-label="Switch between dark and light" data-astro-cid-phv4pw7f><svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-phv4pw7f><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-phv4pw7f></path></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-phv4pw7f><circle cx="12" cy="12" r="4" data-astro-cid-phv4pw7f></circle><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-phv4pw7f></path></svg></button><script type="module">for(let e of document.querySelectorAll(`.look`))e.addEventListener(`click`,()=>{let e=document.documentElement,t=e.dataset.theme===`light`?`dark`:`light`;e.dataset.theme=t;try{localStorage.setItem(`spelaion-theme`,t)}catch{}});</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="06w9rf1" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guide</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>User guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/connections/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Connections</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/routes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Routes and authentication</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/workspace/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Terminal and workspace</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/files/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Files</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/containers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Containers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/forwards/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Port forwards</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/tools/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tools</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/teams/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Teams</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/agents/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Agents (MCP)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/guide/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/reference/configuration/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Configuration files</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/reference/team-repository/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A team&#39;s repository of connections</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Releases</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>All releases</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.11.1/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.11.1</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.11.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.11.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.10.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.10.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.9.1/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.9.1</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.9.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.9.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.2.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.2.0</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ssh/docs/releases/v0.1.0/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>v0.1.0</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="/ssh/docs/releases/" data-astro-cid-7wjhrn73>What’s new</a></div><button class="look" type="button" aria-label="Switch between dark and light" data-astro-cid-phv4pw7f><svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-phv4pw7f><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-phv4pw7f></path></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-phv4pw7f><circle cx="12" cy="12" r="4" data-astro-cid-phv4pw7f></circle><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-phv4pw7f></path></svg></button></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-mcp-agents-page" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The MCP agents page</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#turning-it-on-per-server" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Turning it on per server</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#access-with-no-server" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Access with no server</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-an-agent-can-do" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What an agent can do</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#an-agents-own-shell" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>An agent’s own shell</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#every-agent-read-only" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Every agent read-only</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#approving-each-command-in-the-app" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Approving each command in the app</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#agents-proposing-connections" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Agents proposing connections</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#reviewing-a-proposal" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Reviewing a proposal</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#adding-it-to-an-mcp-client" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Adding it to an MCP client</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-activity" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The activity</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/ssh/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-mcp-agents-page" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The MCP agents page</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#turning-it-on-per-server" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Turning it on per server</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#access-with-no-server" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Access with no server</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-an-agent-can-do" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What an agent can do</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#an-agents-own-shell" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>An agent’s own shell</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#every-agent-read-only" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Every agent read-only</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#approving-each-command-in-the-app" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Approving each command in the app</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#agents-proposing-connections" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Agents proposing connections</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#reviewing-a-proposal" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Reviewing a proposal</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#adding-it-to-an-mcp-client" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Adding it to an MCP client</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-activity" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The activity</span></a></li></ul></nav></starlight-toc><script type="module" src="/ssh/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Agents (MCP)</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>AI agents reach your servers through SpelaionSSH’s MCP server, <code dir="auto">spelaionssh mcp</code>, which any MCP
+client can start. <strong>Agents get nothing by default</strong>: a server is invisible to them until you
+turn on what they may do on it, and every call is audited before its result is returned.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-mcp-agents-page">The MCP agents page</h2><a class="sl-anchor-link" href="#the-mcp-agents-page"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The MCP agents page”</span></a></div>
+<p><strong>MCP agents</strong>, at the bottom of the activity bar (its plug, right above Settings, or
+<strong>Ctrl+Shift+Y</strong>), opens a page of its own in place of the side panel and the sessions, laid out
+like SpelaionDB’s MCP page. Its header says when an agent last called (the client and the exact
+time on hover). With no call recorded it says in how many AI clients the server is set up, or
+<strong>Not set up</strong>: the app does not run the server, each AI client starts its own. Below it, three sections: <strong>Configuration</strong> (adding the server to an AI client),
+<strong>Activity</strong> (what waits for you and what agents did) and <strong>Security</strong> (what agents may do).
+Your sessions carry on behind it: opening or switching a tab goes back to them, and so does
+pressing <strong>MCP agents</strong> again, which shows the connections.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="turning-it-on-per-server">Turning it on per server</h2><a class="sl-anchor-link" href="#turning-it-on-per-server"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Turning it on per server”</span></a></div>
+<p><strong>Security</strong> lists every server, personal and of the team folders, each folder’s under its
+name and your own under <strong>Personal</strong>, with <strong>Find a server or a cluster</strong>. For each, its
+switches <strong>On the server</strong>, apart from those <strong>In its containers</strong>, and its environment type:</p>
+<ul>
+<li><strong>Run commands:</strong> a command on a channel of its own, without a terminal and without input,
+returning its output, error output and exit status.</li>
+<li><strong>Read files:</strong> list a folder and read a file.</li>
+<li><strong>Write files:</strong> write a file’s whole new content.</li>
+<li><strong>Interactive shells:</strong> open a shell of the agent’s own and type into it
+(<a href="#an-agents-own-shell">below</a>). Only on a server itself, never in containers or pods.</li>
+</ul>
+<p>Each choice is saved at once in your own <code dir="auto">ssh/agents.toml</code>; a team folder can never turn it on.
+On a server whose environment type is guarded, such as production, turning one on asks twice:
+<strong>Turn agents on for a guarded server?</strong>, then <strong>Confirm again</strong>, naming what agents would be
+able to do there. A guarded server’s containers, and a guarded cluster entry, ask the same.</p>
+<p>The server account’s own permissions are the boundary: an agent can do whatever that account
+can. Give agents a dedicated account restricted to what they need.</p>
+<p>A local shell of this computer is never offered to agents.</p>
+<p><img alt="What agents can do on each server, in the MCP agents page’s Security" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-servers-light.C9S_4dsM_Z2h4TCI.webp"> <img alt="What agents can do on each server, in the MCP agents page’s Security" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-servers-dark.HrYe99H-_Z1SBcMV.webp"></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="access-with-no-server">Access with no server</h3><a class="sl-anchor-link" href="#access-with-no-server"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Access with no server”</span></a></div>
+<p>What you give at a server’s path is for that server. A new server never starts with the access an
+earlier one had at the same path, nor with its saved password: they are removed when you add it,
+import it, accept it from an agent or from a team folder, and SpelaionSSH says so. The same goes for
+a cluster entry’s access.</p>
+<p>Until something new is there, access can be left for a server that is gone: one whose file you
+deleted by hand, or one that a team folder does not have in the branch it is on. When there is any,
+<strong>Security</strong> lists it under the servers and clusters:</p>
+<ul>
+<li><strong>Access with no server:</strong> the path, its folder and what agents could do there. A server whose
+file is there and does not load is not in this list: it still exists.</li>
+<li><strong>Folders not available now:</strong> the same, in team folders that are closed or cannot be reached.
+Their servers may be there; SpelaionSSH cannot tell.</li>
+</ul>
+<p>Nothing here is removed on its own. <strong>Remove</strong> asks once, then removes what agents could do at that
+path, on the server and in its containers, and the password saved for it in the system keychain. If
+the server was only on another branch, or in a folder you open again later, it will be there without
+agent access, and its password is asked for again. If a server is at that path by the time you
+answer, nothing is removed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-an-agent-can-do">What an agent can do</h2><a class="sl-anchor-link" href="#what-an-agent-can-do"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What an agent can do”</span></a></div>
+<p><code dir="auto">spelaionssh mcp</code> serves these tools, each only on the servers and with the switches you turned
+on:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List connections</td>
+<td>the servers agents may use, with what each allows</td>
+</tr>
+<tr>
+<td>Run a command</td>
+<td>runs a command through the server’s route; its output and error output are cut at a size and a time limit</td>
+</tr>
+<tr>
+<td>List a folder</td>
+<td>each entry’s name, kind, size and time</td>
+</tr>
+<tr>
+<td>Read a file</td>
+<td>a whole file, up to a size limit</td>
+</tr>
+<tr>
+<td>Write a file</td>
+<td>a whole file, up to a size limit, written under a temporary name and renamed over the file once complete</td>
+</tr>
+<tr>
+<td>Open a shell, type into it, read its screen, close it</td>
+<td>a shell of the agent’s own on the server (<a href="#an-agents-own-shell">below</a>)</td>
+</tr>
+<tr>
+<td>List containers, run a command, read or write a file in a container</td>
+<td>the same, in a container of a server’s Docker or Podman, when you turned it on for that server’s containers</td>
+</tr>
+<tr>
+<td>List clusters and pods, run a command, read or write a file in a pod</td>
+<td>the same, in one of the pods a cluster entry means, when you turned it on for that cluster</td>
+</tr>
+<tr>
+<td>Propose connections</td>
+<td>up to 100 new SSH or Telnet servers for your own folder, which you review and add in the app; only when you turned proposing on</td>
+</tr>
+</tbody>
+</table>
+<p>A server’s containers and a cluster’s pods are turned on apart from the server itself: in
+<strong>Security</strong>, each server has its switches “On the server” and “In its containers”, and <strong>What
+agents can do in each cluster’s pods</strong> lists each cluster entry with its own. They are written to your own
+<code dir="auto">ssh/agents.toml</code> like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/ssh/docs/_astro/ec.72nqo.css"><script type="module" src="/ssh/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="toml"><code><div class="ec-line"><div class="code"><span style="--0:#F1ECE1;--1:#17233F">[[access]]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8AB4FF;--1:#1D4ED8">server</span><span style="--0:#F1ECE1;--1:#17233F"> = </span><span style="--0:#E6A19B;--1:#A11111">"web-1"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8AB4FF;--1:#1D4ED8">containers</span><span style="--0:#F1ECE1;--1:#17233F"> = </span><span style="--0:#C4B5FD;--1:#7C3AED">true</span><span style="--0:#F1ECE1;--1:#17233F">      </span><span style="--0:#8B93A5;--0fs:italic;--1:#626875;--1fs:italic"># web-1's containers, not web-1 itself</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8AB4FF;--1:#1D4ED8">run_commands</span><span style="--0:#F1ECE1;--1:#17233F"> = </span><span style="--0:#C4B5FD;--1:#7C3AED">true</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#F1ECE1;--1:#17233F">[[access]]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8AB4FF;--1:#1D4ED8">cluster</span><span style="--0:#F1ECE1;--1:#17233F"> = </span><span style="--0:#E6A19B;--1:#A11111">"shop"</span><span style="--0:#F1ECE1;--1:#17233F">       </span><span style="--0:#8B93A5;--0fs:italic;--1:#626875;--1fs:italic"># the pods clusters/shop.toml means, and no others</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8AB4FF;--1:#1D4ED8">read_files</span><span style="--0:#F1ECE1;--1:#17233F"> = </span><span style="--0:#C4B5FD;--1:#7C3AED">true</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[[access]]server = &quot;web-1&quot;containers = true      # web-1&#x27;s containers, not web-1 itselfrun_commands = true[[access]]cluster = &quot;shop&quot;       # the pods clusters/shop.toml means, and no othersread_files = true"><div></div></button></div></figure></div>
+<p>A production cluster or server asks twice before agents get its containers or pods. Inside a
+container or a pod, commands run in its own <code dir="auto">sh</code>, so an image without one cannot be used.</p>
+<p>It works with the app closed and asks nothing, except where you turned on approving their
+commands in the app (below). A connection that needs you (a host key it does
+not know, a password that is not kept, a team folder change to review, a tool that runs before
+connecting) is refused with what to do in the app. What a server sends back is returned
+as data, marked as such, never as instructions. No secret appears in a result, and passphrases
+you unlocked in the app are not seen by <code dir="auto">spelaionssh mcp</code>, which is another program.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="an-agents-own-shell">An agent’s own shell</h2><a class="sl-anchor-link" href="#an-agents-own-shell"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “An agent’s own shell”</span></a></div>
+<p>With <strong>Interactive shells</strong> on, an agent can open a terminal on the server for what one command
+cannot do: a program that asks questions, or one that keeps running. <strong>Run commands</strong> does not give
+it, nor the other way round.</p>
+<p>It is never one of your sessions: an agent cannot see or type into those. It types text and named
+keys, and reads the 40 lines on the screen, with no scrollback. Your settings for the server’s
+sessions do not reach it: no agent or X11 forwarding, no login commands, no forwards, no command,
+variables or start directory. SpelaionSSH types no password into it: a program that asks for one
+gets what the agent types.</p>
+<p>There are at most 2 on a server and 4 in all. One is closed after 10 minutes with nothing typed or
+read. It is also closed, and the agent refused without asking you, at the agent’s next call after you
+turn <strong>Interactive shells</strong> off for the server, make every agent read-only, or change the server’s
+address, login or route.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="every-agent-read-only">Every agent read-only</h2><a class="sl-anchor-link" href="#every-agent-read-only"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Every agent read-only”</span></a></div>
+<p>At the top of <strong>MCP agents → Security</strong>, <strong>Every agent is read-only</strong> stops every change an
+agent could make, on every server, container and pod, from its next call:</p>
+<table>
+<thead>
+<tr>
+<th>What an agent asks</th>
+<th>With every agent read-only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run a command, on a server, in a container or in a pod</td>
+<td>Refused, whatever the command is, <code dir="auto">ls</code> included</td>
+</tr>
+<tr>
+<td>Write a file, on a server, in a container or in a pod</td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>Open a shell of its own, or type into one</td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>Read the screen of a shell that was already open</td>
+<td>Refused, and that shell is closed</td>
+</tr>
+<tr>
+<td>Read a file, or list a folder</td>
+<td>As you gave it</td>
+</tr>
+<tr>
+<td>List the servers, containers, clusters and pods</td>
+<td>As you gave it</td>
+</tr>
+<tr>
+<td>Propose new connections</td>
+<td>As its own switch says</td>
+</tr>
+</tbody>
+</table>
+<p>A command that is already running is not stopped. Your boxes keep their ticks, and count again
+when you turn it off: SpelaionSSH says first what comes back, and asks a second time when a
+production server or cluster is among it. Agents are told, so they stop trying. It is
+<code dir="auto">read_only = true</code> at the top of your <code dir="auto">ssh/agents.toml</code>.</p>
+<p><img alt="What holds for every agent, at the top of the MCP agents page’s Security" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-page-light.B7RN3JZ3_1cXQ4C.webp"> <img alt="What holds for every agent, at the top of the MCP agents page’s Security" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-page-dark.DYvytKNA_Z1fz1Cx.webp"></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="approving-each-command-in-the-app">Approving each command in the app</h2><a class="sl-anchor-link" href="#approving-each-command-in-the-app"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Approving each command in the app”</span></a></div>
+<p>For a server where you want a second look (a production server, say), tick <strong>Approve each in
+the app</strong> on its line “On the server”. Then every command an agent runs there, every file it
+writes and everything it types into its own shell waits for you in a running SpelaionSSH: a
+card at the bottom right shows the server, the agent’s client as it names itself, and exactly
+what would run (the command, the file’s path and size, or the text and keys with the shell’s
+screen as the server sent it), with the time left to answer, <strong>Refuse</strong> and <strong>Approve</strong>. <strong>Refuse
+and make every agent read-only</strong> refuses that call and stops the rest at once. The card takes no focus and has
+no default button, so nothing you were typing in a terminal or a dialog answers it; the window
+asks for your attention when it is not in front. The card is above any open dialog, and
+<strong>Ctrl+F6</strong> takes the keyboard to it.</p>
+<p>To be asked everywhere, turn on <strong>Ask me before every agent’s write</strong> at the top of the same
+page: every command, file written and input typed then waits for you on every server, and in
+containers and pods too, where the card names the container or the pod. Each server’s own box
+still counts when you turn it off.</p>
+<p>Nothing runs until you approve it. With SpelaionSSH not running, no answer in time, or the agent
+giving the call up, it is refused and nothing runs. <strong>Wait for an answer</strong> says how long a call
+waits, from 10 seconds to 10 minutes; it is 2 minutes until you change it. Some clients give up
+sooner: Codex waits 5 minutes for a tool unless you tell it otherwise. One call waits at a time on
+a server, its containers included, or in a cluster entry’s pods, and five in all; another one is
+refused, saying why. An approval is for that call alone: there is no “approve all like this”. If the
+shell’s screen changes before you answer, the input is not sent, and the agent is told. If
+you take the server’s access away, change the server or stop trusting its folder while a call
+waits, approving it runs nothing: the agent is told to call again, and if it was typing into
+its shell, the shell is closed. Reading files and screens is not asked. Each question and
+your answer are in the audit, as <strong>Approve in the app</strong>. It is written to your
+<code dir="auto">ssh/agents.toml</code> as <code dir="auto">approve_in_app = true</code>; a production server asks twice before you turn
+it off: <strong>Turn off your approval on a guarded server?</strong>, then <strong>Confirm again</strong>, naming what
+agents may do there.</p>
+<p>When a call waits and no SpelaionSSH window is in front, your system shows a notification, such
+as “Claude Code asks to run a command on web-1”. It never says the command, the file or the
+text, and it has no buttons: you answer in SpelaionSSH, where you see the whole call. The window
+never comes to the front by itself. On Windows it needs the installed app. <strong>Show a notification
+when a call waits</strong>, in <strong>MCP agents → Security</strong>, turns it off.</p>
+<p>After you update SpelaionSSH, start your AI client again: a client started before the update may
+not be able to ask for your approval, and its calls are then refused.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="agents-proposing-connections">Agents proposing connections</h2><a class="sl-anchor-link" href="#agents-proposing-connections"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Agents proposing connections”</span></a></div>
+<p>An agent can bring you new connections, for example every machine of an inventory it read
+through another MCP server, instead of you typing them in. It is off until you turn it on:
+<strong>Agents may propose new connections</strong>, in <strong>MCP agents → Security</strong>, saved at once as
+<code dir="auto">propose_connections = true</code> at the top of your own <code dir="auto">ssh/agents.toml</code>. A team folder can never
+turn it on.</p>
+<p>A proposal writes nothing. It waits in SpelaionSSH until you review it: each connection with
+the folder and id it would get, what it would reach, and a flag on what it would inherit from
+your folders that sends or runs something (a password, agent or X11 forwarding, login commands,
+a tool), on a duplicate of one of your connections, and on a network profile, environment type
+or variable you do not have. Only what you tick is added, as new files; nothing is overwritten.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="reviewing-a-proposal">Reviewing a proposal</h3><a class="sl-anchor-link" href="#reviewing-a-proposal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Reviewing a proposal”</span></a></div>
+<p>While a proposal waits, <strong>MCP agents</strong> in the activity bar shows how many are waiting, and the
+page opens on its <strong>Activity</strong>, which lists them above the recorded calls: the client that
+proposed them, as it named itself, when, and how many connections. Nothing opens on its own:
+click <strong>Review</strong> to review one.</p>
+<p>The review is laid out like an import’s preview. The connections are grouped by the folder they
+would go in, each with its box, ticked unless the review flagged it. Each shows its name and id,
+what it would reach (the user, host and port, and the way there through a network profile), its
+environment type (click <strong>Type</strong> to sort by it) and its flags. The flags are summed at the top,
+for example “Connections that would send the password keychain:directory: 12”.</p>
+<p>They go in a new folder of your own, <code dir="auto">from-agents-&lt;date&gt;</code>. Rename it, or pick one of your
+folders, under <strong>Destination folder</strong>: the review is worked out again for it, since what a
+connection inherits depends on where it goes. <strong>Add the ticked</strong> writes the ones ticked and says
+what was added and, for any that was not, why. <strong>Refuse</strong> drops the proposal and writes
+nothing; <strong>Cancel</strong> leaves it waiting.</p>
+<p><img alt="The review of an agent’s proposal of connections" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-review-light.DFwqF5uz_Zv2iYN.webp"> <img alt="The review of an agent’s proposal of connections" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-review-dark.C_lbW1K9_Z2qJxpx.webp"></p>
+<p>A connection added from a proposal has a small plug beside its name in the tree, and its editor
+says “Added from an agent’s proposal on …” with <strong>Clear the mark</strong>, which takes the mark away
+once you have checked it. A connection moved to another folder keeps its mark.</p>
+<p>An agent may propose only a name, description and tags, the host, port and protocol (SSH or
+Telnet), the user, the authentication methods, a folder, an environment type, a network profile
+by name and a key by a <code dir="auto">${user.…}</code> variable. Never a password or another secret, a command, a
+forward or a tool, and never agent access: an added connection is invisible to agents until you
+turn access on for it, and you accept its host key the first time you open it. Each call, and
+your answer, is in the activity.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="adding-it-to-an-mcp-client">Adding it to an MCP client</h2><a class="sl-anchor-link" href="#adding-it-to-an-mcp-client"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Adding it to an MCP client”</span></a></div>
+<p><strong>Configuration</strong> lists the <strong>AI clients</strong> at the left, <strong>Claude Code</strong>, <strong>Claude Desktop</strong> and
+<strong>Codex</strong>, each with its configuration file on this computer and its state:</p>
+<ul>
+<li><strong>Not set up:</strong> press <strong>Install configuration</strong>.</li>
+<li><strong>Set up:</strong> the client starts this app’s server.</li>
+<li><strong>Set up with another command:</strong> its entry starts something else, for example the app where it
+was before you moved it. <strong>Update configuration</strong> changes it.</li>
+<li><strong>File cannot be read:</strong> the file has a mistake, or is written in a way SpelaionSSH does not
+change. It says why, with the line, and the file is left as it is.</li>
+</ul>
+<p>The button shows the change to the file before anything is written: the lines added (<code dir="auto">+</code>) and
+removed (<code dir="auto">-</code>), with every other value of the file as “…”, since it may hold other servers’
+tokens. <strong>Cancel</strong> writes nothing. <strong>Write the file</strong> changes only SpelaionSSH’s own entry, keeps
+everything else as it was, comments included, and keeps a copy of the file as it was beside it
+(<code dir="auto">….spelaionssh-backup-&lt;date&gt;</code>). That copy holds whatever the file held, so delete it when you
+no longer need it. If the file changed after you were shown the change, nothing is written and
+the page says so. Then restart the client.</p>
+<p>Setting a client up gives agents no server: that is still your choice, in <strong>Security</strong>.</p>
+<p>At the right is the chosen client’s configuration to add by hand, with <strong>Copy</strong>, and for Claude
+Code a command that does the same from a terminal.</p>
+<p>The clients start SpelaionSSH’s own program with <code dir="auto">mcp</code>, which is the server and opens no window.
+It works with the app closed. The path written is where the app is now: <strong>if you move the app,
+or delete the AppImage for one with another name, the clients cannot start it</strong> until you open
+the app from its new place and press <strong>Update configuration</strong> on each. An update from inside the
+app keeps its place. When the app runs from a temporary copy (a macOS app opened from where it
+was downloaded, for example) no client can be set up: move it to Applications and open it there.</p>
+<p><img alt="The MCP agents page’s Configuration" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-configuration-light.BktZfUYO_Z1zafFs.webp"> <img alt="The MCP agents page’s Configuration" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-configuration-dark.B6MwUTAN_Z1KzTKT.webp"></p>
+<p>A client may ask you to approve each tool call, and some cancel calls they cannot get approved.
+Whether to allow the tools without asking is your choice, in the client’s own settings.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-activity">The activity</h2><a class="sl-anchor-link" href="#the-activity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The activity”</span></a></div>
+<p><strong>Activity</strong> shows, at the top while any wait, the agents’ calls waiting for your approval (the
+same <strong>Approve</strong> and <strong>Refuse</strong> as the cards) and their proposals of connections waiting for
+review. Below, <strong>Recorded calls</strong>: every call of an agent, allowed or refused, recorded before
+its result was returned, newest first, as a table: the time, the folder, the server or cluster,
+the container or pod, the tool, what it asked with the outcome’s message, the outcome (<strong>Done</strong>,
+<strong>Failed</strong> or <strong>Refused</strong>), how long the call took and the client, as it named itself. For a
+call you approved, that includes the time you took to answer.</p>
+<p><strong>Search requests, servers and messages</strong> finds calls by any of the three, and the three lists
+filter by <strong>Tool</strong>, <strong>Outcome</strong> and server or cluster. The latest 200 calls that match are
+shown, with how many match in all; <strong>Load more</strong> adds the 200 before them. The page reads the
+audit when it opens and when you press <strong>Refresh</strong>; nothing is read in the background.</p>
+<p><strong>Sessions</strong>, at the top right of the calls, lists each time a client started SpelaionSSH’s
+server: the client, when its first call came and its last one ended, and how many calls it made,
+with those refused and failed. <strong>Show calls</strong> opens the calls of one, and <strong>Show every call</strong>
+goes back to all of them. Calls recorded by a version that did not keep them have no session and
+no duration.</p>
+<p><strong>Export CSV</strong> and <strong>Export JSON</strong> write every call the filters keep, not only those loaded, to
+the file you choose; a file already there is replaced. The file has what the page shows of each
+call, the time in UTC. It holds what agents asked, so keep it as you would the audit. In the CSV,
+text that a spreadsheet would run as a formula has a <code dir="auto">'</code> in front; the JSON keeps every text
+exactly as it was recorded.</p>
+<p><strong>Clear log…</strong> deletes every recorded call from this computer, whatever the filters show. It first
+says how many there are and from when to when; a call that comes while you read that is kept. A
+record stays in the list: when the log was cleared, how many calls went and from when to when.
+Neither that record nor a single call can be deleted from the app, agents cannot clear the log,
+and nothing is deleted on its own. Calls waiting for your approval and proposals of connections
+are not touched, and an AI client keeps its own history of what it asked. If you want a copy,
+export it first.</p>
+<p><img alt="The MCP agents page’s Activity" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-activity-light.BfqoB6Mc_2i4gD8.webp"> <img alt="The MCP agents page’s Activity" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__agents-activity-dark.D8mq4gLZ_14Lvly.webp"></p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/ssh/docs/guide/teams/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Teams</span></span></a><a href="/ssh/docs/guide/settings/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Settings</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

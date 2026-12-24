@@ -1,36 +1,28 @@
-// The page's theme: the system's (the default), light or dark, as the visitor picks it in the
-// header's switch and kept in this browser. Loaded in <head>, before the page is drawn, so a
-// chosen theme never flashes the other one.
+// The site's theme: dark, or light when the visitor picks it with the header's button. The choice
+// is kept in this browser and is one for every page: the docs read and write the same key
+// (.github/docs-site/overlay/src/components/ThemeProvider.astro and ThemeSelect.astro). Loaded in
+// <head>, before the page is drawn, so the other theme never flashes.
 //
-// The stylesheet's colors follow `color-scheme`, which data-theme on <html> sets. A <picture>'s
+// The stylesheets' colors follow `color-scheme`, which data-theme on <html> sets. A <picture>'s
 // <source media="(prefers-color-scheme: dark)"> and the theme-color <meta> tags follow only the
-// system, so a chosen theme rewrites their media: "all" for the one it wants, "not all" for the
-// other, and back to the original for the system's.
+// system, so their media is rewritten: "all" for the theme in use, "not all" for the other.
 (() => {
   const KEY = "spelaion-theme";
   const root = document.documentElement;
 
   const saved = () => {
     try {
-      const value = localStorage.getItem(KEY);
-      return value === "light" || value === "dark" ? value : "system";
+      return localStorage.getItem(KEY) === "light" ? "light" : "dark";
     } catch (_) {
-      return "system";
+      return "dark";
     }
   };
 
   const followMedia = (theme) => {
     for (const el of document.querySelectorAll("source[media], meta[name='theme-color'][media], [data-media]")) {
       if (!el.dataset.media) el.dataset.media = el.getAttribute("media");
-      const original = el.dataset.media;
-      if (theme === "system") {
-        el.setAttribute("media", original);
-      } else {
-        const wantsDark = /prefers-color-scheme:\s*dark/.test(original);
-        const wantsLight = /prefers-color-scheme:\s*light/.test(original);
-        if (!wantsDark && !wantsLight) continue;
-        el.setAttribute("media", (theme === "dark") === wantsDark ? "all" : "not all");
-      }
+      const wants = /prefers-color-scheme:\s*(dark|light)/.exec(el.dataset.media)?.[1];
+      if (wants) el.setAttribute("media", wants === theme ? "all" : "not all");
     }
   };
 
@@ -45,30 +37,25 @@
   };
 
   const apply = (theme) => {
-    if (theme === "system") delete root.dataset.theme;
-    else root.dataset.theme = theme;
+    root.dataset.theme = theme;
     followMedia(theme);
-    for (const button of document.querySelectorAll("[data-theme-choice]")) {
-      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
-    }
   };
 
   apply(saved());
 
   document.addEventListener("DOMContentLoaded", () => {
-    apply(saved());
-    for (const group of document.querySelectorAll(".theme-switch")) group.hidden = false;
-    document.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-theme-choice]");
-      if (!button) return;
-      const theme = button.dataset.themeChoice;
-      try {
-        if (theme === "system") localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, theme);
-      } catch (_) {
-        // Private browsing: the choice lasts for this page only.
-      }
-      atOnce(() => apply(theme));
-    });
+    followMedia(root.dataset.theme);
+    for (const button of document.querySelectorAll(".look")) {
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const theme = root.dataset.theme === "light" ? "dark" : "light";
+        try {
+          localStorage.setItem(KEY, theme);
+        } catch (_) {
+          // Private browsing: the choice lasts for this page only.
+        }
+        atOnce(() => apply(theme));
+      });
+    }
   });
 })();

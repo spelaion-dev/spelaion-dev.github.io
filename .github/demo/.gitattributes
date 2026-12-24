@@ -1,0 +1,3 @@
+# They run inside Linux containers.
+hosts/* text eol=lf
+seed.sql text eol=lf

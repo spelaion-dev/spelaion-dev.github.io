@@ -1,0 +1,11 @@
+schema_version = 1
+name = "Orders"
+engine = "postgres"
+host = "127.0.0.1"
+port = 25432
+user = "shop"
+database = "shop"
+env = "prod"
+
+[tls]
+mode = "disable"
