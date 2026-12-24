@@ -28,6 +28,7 @@
   let engine;
   const loading = {};
   const takes = {}; // The recordings that are ready.
+  /** The recording of an app once it can play, or nothing if it did not come: the still picture stays. */
   const load = (name) => loading[name] ??= (async () => {
     // The player leaves its document open, which would keep the page from ever finishing to load.
     if (document.readyState !== "complete") {
@@ -51,7 +52,7 @@
     player.on("fullsnapshot-rebuilded", () => dress(take));
     player.on("finish", () => { if (name === app) go(0); });
     return takes[name] = take;
-  })();
+  })().catch(() => { engine = loading[name] = undefined; }); // Asked for again, it tries again.
 
   /** The recorded app follows the page's theme. */
   const dress = (take) => {
@@ -80,7 +81,7 @@
     const mine = ++turn;
     mark(i);
     const take = await load(app);
-    if (mine !== turn) return; // Something else was asked for meanwhile.
+    if (!take || mine !== turn) return; // Something else was asked for meanwhile.
     for (const name of APPS) $(`#stage-${name}`).hidden = name !== app;
     const at = from ?? (playing ? take.starts[i] : take.stills[i]);
     take.look = null;
@@ -142,6 +143,7 @@
     playing = !playing;
     label();
     const take = await load(app);
+    if (!take) return;
     if (playing) go(scene, take.player.getCurrentTime() || undefined);
     else take.player.pause();
   });
@@ -157,7 +159,7 @@
     if (now === seen) return;
     seen = now;
     const take = await load(app);
-    if (!playing) return;
+    if (!take || !playing) return;
     if (seen) take.player.play(take.player.getCurrentTime());
     else take.player.pause();
   };
