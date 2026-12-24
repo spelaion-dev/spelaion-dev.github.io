@@ -1,0 +1,33 @@
+/* The clips of the docs (assets/clips.js): the window's frame, the mark on the option and the
+   still pictures. */
+.clip { --clip-line: var(--sl-color-hairline, #253354); --clip-mark: #ffb938; margin: 1.5rem 0 0; }
+[data-theme="light"] .clip { --clip-mark: #c06f00; }
+.clip-view { position: relative; overflow: hidden; aspect-ratio: 1240 / 760; border: 1px solid var(--clip-line); border-radius: 10px; background: #17191d; }
+[data-theme="light"] .clip-view { background: #f6f7f9; }
+.clip picture { display: block; }
+.clip-view img { display: block; width: 100%; height: 100%; max-width: none; border: 0; border-radius: 0; }
+[data-theme="dark"] .clip-light, [data-theme="light"] .clip-dark { display: none; }
+
+.clip-stage { position: absolute; left: 0; top: 0; width: 1240px; height: 760px; transform-origin: 0 0; pointer-events: none; -webkit-user-select: none; user-select: none;
+  transform: scale(calc(var(--size, 720) / var(--w, 1240))) translate(calc(var(--x, 0) * -1px), calc(var(--y, 0) * -1px)); transition: transform .9s cubic-bezier(.45, 0, .15, 1); }
+.clip-stage.cut, .clip-stage.cut .clip-mark { transition: none; }
+.clip-stage iframe { display: block; border: 0; }
+.clip-mark { position: absolute; box-sizing: border-box; border: calc(3px * var(--thick, 1)) solid var(--clip-mark); border-radius: calc(9px * var(--thick, 1)); box-shadow: 0 0 0 calc(5px * var(--thick, 1)) color-mix(in srgb, var(--clip-mark) 28%, transparent); opacity: 0; transform: scale(1.12); transition: opacity .18s, transform .28s cubic-bezier(.2, 0, 0, 1); }
+.clip-mark.on { opacity: 1; transform: none; }
+.clip .replayer-mouse { position: absolute; width: 30px; height: 30px; margin: -3px 0 0 -4px; transition: left .05s linear, top .05s linear; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2v14l4-3.6 2.4 5.4 2.6-1.1-2.4-5.3H15z' fill='%23fff' stroke='%23111' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E"); z-index: 1; }
+.clip .replayer-mouse-tail { display: none; }
+
+.clip-play { display: flex; align-items: center; min-height: 2.75rem; margin-left: auto; padding: 0 .25rem; border: 0; background: none; color: var(--sl-color-gray-3); font: inherit; font-size: .875rem; cursor: pointer; }
+.clip-play:hover { color: var(--sl-color-white); }
+.clip-play::before { content: ""; width: 1rem; height: 1rem; margin-right: .5rem; background: currentColor; --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4v16l13-8z'/%3E%3C/svg%3E"); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; }
+.clip[data-state="playing"] .clip-play::before { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4h4v16H6zM14 4h4v16h-4z'/%3E%3C/svg%3E"); }
+.clip[data-state="over"] .clip-play::before { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'/%3E%3C/svg%3E"); }
+
+/* The picture stands in for the clip where it cannot play, and gives way where it can. */
+.clip:is([data-state="ready"], [data-state="playing"], [data-state="paused"], [data-state="over"]) picture { display: none; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :root:not(.no-clips) .clip:not([data-state]) picture { display: none; }
+}
+@media (scripting: none) { .clip-play { display: none; } }
+.no-clips .clip-play, .clip[data-state="failed"] .clip-play { display: none; }
+@media (max-width: 36rem) { .clip-view { aspect-ratio: 6 / 5; } }

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { dropSection, finishLinks, lead, linkForeignAdrs, moveLinks, newestTag, notesFromTag, picturesToMarkdown, readmeOrder, titleFromHeading, unlinkDocs } from './lib.mjs';
+import {
+  clipFigure, dropSection, finishLinks, lead, linkForeignAdrs, loadClips, moveLinks, newestTag, notesFromTag, picturesToMarkdown, placeClips, readmeOrder, titleFromHeading, unlinkDocs,
+} from './lib.mjs';
 
 test('the newest tag is by number, and other tags do not count', () => {
   assert.equal(newestTag(['v0.9.1', 'v0.11.0', 'v0.10.0', 'v1.0.0-rc.1', 'plugin-sdk-v0.6.0']), 'v0.11.0');
@@ -64,4 +66,45 @@ test('a page without a title takes its heading', () => {
   assert.equal(titleFromHeading('---\ntitle: "cli"\n---\n<!-- made -->\n\n# The `x` command\n\ntext', 'cli'), '---\ntitle: "The x command"\n---\n<!-- made -->\n\ntext');
   const good = '---\ntitle: "Settings"\n---\ntext\n# not a title\n';
   assert.equal(titleFromHeading(good, 'settings'), good);
+});
+
+test('a clip goes after the first block of its section, or after the text it names', () => {
+  const figure = (name) => clipFigure(`db/${name}`, 'Way');
+  const page = '---\ntitle: "T"\n---\nIntro\nof two lines.\n\n```sh\n## A\n```\n\n## A\n\nFirst.\n\nSecond.\n\n- **One** is\n  long.\n- **Two**\n\n## B\n';
+  const place = (clip) => placeClips(page, [{ clip: 'db/x', alt: 'Way', ...clip }]);
+  assert.match(place({}).page, new RegExp(`of two lines\\.\n\n${RegExp.escape(figure('x'))}\n\n\n\`\`\``));
+  assert.ok(place({ heading: 'A' }).page.includes(`First.\n\n${figure('x')}\n\n\nSecond.`));
+  assert.ok(place({ heading: 'A', after: 'Second' }).page.includes(`Second.\n\n${figure('x')}\n`));
+  assert.ok(place({ heading: 'A', after: '**One**' }).page.includes(`  long.\n\n  ${figure('x')}\n\n- **Two**`));
+  assert.ok(place({ heading: 'B' }).page.includes(`## B\n\n${figure('x')}`));
+  assert.deepEqual(place({ heading: 'A', after: '**One**' }).lost, []);
+});
+
+test('two clips after the same block keep their order', () => {
+  const { page } = placeClips('## A\n\ntext\n', [{ clip: 'db/x', alt: '', heading: 'A' }, { clip: 'db/y', alt: '', heading: 'A' }]);
+  assert.ok(page.indexOf('db/x') < page.indexOf('db/y'));
+});
+
+test('a clip takes the place of the picture of the same thing', () => {
+  // As the guide writes it, and as the page has it.
+  for (const file of ['images/settings', '../../../assets/docs/guide__images__settings']) {
+    const md = `Intro.\n\n![S](${file}-light.png) ![S](${file}-dark.png)\n\n## A\n`;
+    const { page, lost } = placeClips(md, [{ clip: 'ssh/x', alt: 'Way', instead: 'settings' }]);
+    assert.equal(page, `Intro.\n\n${clipFigure('ssh/x', 'Way')}\n\n## A\n`);
+    assert.deepEqual(lost, []);
+  }
+});
+
+test('a clip whose place is gone is told, and the page goes on without it', () => {
+  const gone = placeClips('## A\n\ntext\n', [{ clip: 'db/x', alt: '', heading: 'Z' }]);
+  assert.equal(gone.page, '## A\n\ntext\n');
+  assert.deepEqual(gone.lost, ['db/x: no heading "Z"']);
+  const moved = placeClips('## A\n\ntext\n', [{ clip: 'db/x', alt: '', heading: 'A', after: 'nothing' }]);
+  assert.ok(moved.page.includes('data-clip="db/x"'));
+  assert.equal(moved.lost.length, 1);
+});
+
+test('a page with clips loads their player', () => {
+  const page = loadClips('---\ntitle: "T"\n---\ntext\n');
+  assert.match(page, /^---\ntitle: "T"\nhead:\n[\s\S]*clips\.js[\s\S]*\n---\ntext\n$/);
 });

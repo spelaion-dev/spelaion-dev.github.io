@@ -1,0 +1,20 @@
+[
+  {"page": "guide/settings", "instead": "settings", "clip": "settings-open", "alt": "The Settings button is the last one of the activity bar, at the bottom left of the window. Settings opens with its categories in a list on the left, from Appearance to Updates."},
+  {"page": "guide/settings", "heading": "Appearance", "clip": "settings-appearance", "alt": "Settings, at the bottom of the activity bar, then Appearance: Language, Theme, Interface size, Side panel and the connection tree, one below the other."},
+  {"page": "guide/settings", "heading": "Terminal", "clip": "settings-terminal", "alt": "Settings, at the bottom of the activity bar, then Terminal: Color scheme is the first option, and the others are below it."},
+  {"page": "guide/settings", "heading": "Scrolling", "clip": "settings-scrolling", "alt": "Settings, at the bottom of the activity bar, then Scrolling: its only option is a list, When output arrives while you have scrolled up."},
+  {"page": "guide/settings", "heading": "Mouse", "clip": "settings-mouse", "alt": "Settings, at the bottom of the activity bar, then Mouse: Right button, Middle button and Copy what you select."},
+  {"page": "guide/settings", "heading": "Tabs and windows", "clip": "settings-tabs", "alt": "Settings, at the bottom of the activity bar, then Tabs and windows: Close a session’s pane when it ends cleanly is the first option, and the others are below it."},
+  {"page": "guide/settings", "heading": "Connections", "clip": "settings-connections", "alt": "Settings, at the bottom of the activity bar, then Connections: Move to another machine, with Export connections… and Import connections…, is the first option, and the others are below it."},
+  {"page": "guide/settings", "heading": "Files", "clip": "settings-files", "alt": "Settings, at the bottom of the activity bar, then Files: Editor is its only option."},
+  {"page": "guide/settings", "heading": "Tools", "clip": "settings-tools", "alt": "Settings, at the bottom of the activity bar, then Tools: Add a tool is under Your tools, and every tool there is, below."},
+  {"page": "guide/settings", "heading": "Snippets", "clip": "settings-snippets", "alt": "Settings, at the bottom of the activity bar, then Snippets: Add a snippet is to the right of the search box."},
+  {"page": "guide/settings", "heading": "Keys and agents", "clip": "settings-keys", "alt": "Settings, at the bottom of the activity bar, then Keys and agents: Lock keys is under Unlocked keys, the first option. Lock an unused key after and your keys are below."},
+  {"page": "guide/settings", "heading": "Variables and secrets", "clip": "settings-variables", "alt": "Settings, at the bottom of the activity bar, then Variables and secrets: your variables, and below them the named secrets."},
+  {"page": "guide/settings", "heading": "Known hosts", "clip": "settings-known-hosts", "alt": "Settings, at the bottom of the activity bar, then Known hosts: each key the app trusts is a row, with its server, its fingerprint and Remove…."},
+  {"page": "guide/settings", "heading": "Color schemes", "clip": "settings-color-schemes", "alt": "Settings, at the bottom of the activity bar, then Color schemes: Duplicate, to the right of the list of schemes, makes one of your own."},
+  {"page": "guide/settings", "heading": "Highlighting", "clip": "settings-highlighting", "alt": "Settings, at the bottom of the activity bar, then Highlighting: Add rule is over the list of words and patterns."},
+  {"page": "guide/settings", "heading": "Shortcuts", "clip": "settings-shortcuts", "alt": "Settings, at the bottom of the activity bar, then Shortcuts: each command is a row, with its keys and Change…."},
+  {"page": "guide/settings", "heading": "Updates", "clip": "settings-updates", "alt": "Settings, at the bottom of the activity bar, then Updates, the last category: Check now, and below it Look for updates when the app starts and Offer pre-releases."},
+  {"page": "guide/settings", "heading": "MCP agents", "clip": "settings-agents", "alt": "The MCP agents button is over Settings in the activity bar. Its page has three sections: Configuration, Activity and Security."}
+]

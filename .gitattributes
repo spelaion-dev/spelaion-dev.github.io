@@ -2,3 +2,4 @@ db/docs/** linguist-generated -text
 ssh/docs/** linguist-generated -text
 changelog/** linguist-generated
 demo/*.js linguist-generated -text
+clips/** linguist-generated -text

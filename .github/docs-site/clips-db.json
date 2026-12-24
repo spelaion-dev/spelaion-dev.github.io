@@ -1,0 +1,8 @@
+[
+  {"page": "guide/explorer", "heading": "Drop an object", "clip": "explorer-drop", "alt": "A table’s right-click menu in the explorer: Drop… is its last item."},
+  {"page": "guide/explorer", "heading": "Create a database or a schema", "after": "The dialog shows the statement", "clip": "explorer-new-schema", "alt": "The right-click menu of a PostgreSQL connection in the explorer: New schema… is below Configure filters…."},
+  {"page": "guide/explorer", "heading": "Recent connections", "clip": "explorer-recent", "alt": "Recent connections, the first folder of the explorer: each connection used, with its server and when."},
+  {"page": "guide/explorer", "heading": "Show only connected connections, or find a name", "after": "**The plug**", "clip": "explorer-plug", "alt": "The plug is one of the buttons over the explorer, to the left of the + button. Pressed, only the connected connections stay in the tree."},
+  {"page": "guide/explorer", "heading": "Show only connected connections, or find a name", "after": "**The magnifying glass**", "clip": "explorer-filter", "alt": "The quick filter, the box over the explorer: with “ord” typed, only the connections and objects with it in their name stay."},
+  {"page": "guide/explorer", "heading": "Sort the names", "clip": "explorer-sort", "alt": "Settings, at the bottom of the activity bar, then Explorer: under Order are Sort alphabetically, Ignore case and Folders first."}
+]

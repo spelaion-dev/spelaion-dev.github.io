@@ -119,3 +119,87 @@ export const escapeHtml = (s) =>
 /** "2026-12-23" -> "23 December 2026" */
 export const longDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/**
+ * A clip of the docs (.github/demo/clips.mjs): its still pictures, one per theme and for phones, and
+ * the button assets/clips.js plays it with. `alt` says the way to the option in words.
+ */
+export function clipFigure(clip, alt) {
+  const picture = (theme) => {
+    const file = `/clips/${clip}-${theme}`;
+    return `<picture class="clip-${theme}"><source media="(max-width: 36rem)" srcset="${file}-phone.webp" width="1080" height="900">`
+      + `<img src="${file}.webp" alt="${escapeHtml(alt)}" width="1440" height="882" loading="lazy" decoding="async"></picture>`;
+  };
+  return `<figure class="clip not-content" data-clip="${clip}" data-pagefind-ignore><div class="clip-view">${picture('dark')}${picture('light')}</div>`
+    + '<button type="button" class="clip-play">Play</button></figure>';
+}
+
+const isHeading = (line) => /^#{1,6} /.test(line);
+
+/** The lines that are not code: a `# comment` in a fence is no heading. */
+function outsideFences(lines) {
+  let fence = null;
+  return lines.map((line) => {
+    const mark = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (mark && !fence) fence = mark;
+    else if (mark && mark.startsWith(fence)) fence = null;
+    return !mark && !fence;
+  });
+}
+
+/**
+ * Puts a page's clips in their sections: `[{ clip, alt, heading?, after?, instead? }]`. `heading` is
+ * the section's title as its Markdown writes it; without it, what comes before the first one. The
+ * clip goes after the section's first block, or after the paragraph or list item that has the text
+ * `after`, or in place of the picture `instead` (its file without the theme). Whatever is not there
+ * any more is told in `lost`, and the page goes on without that clip.
+ */
+export function placeClips(page, clips) {
+  const [front] = /^---\n[\s\S]*?\n---\n/.exec(page) ?? [''];
+  const lines = page.slice(front.length).split('\n');
+  const lost = [];
+  // From the last one: two clips after the same block keep their order.
+  for (const { clip, alt, heading, after, instead } of [...clips].reverse()) {
+    const text = outsideFences(lines);
+    const title = (i) => text[i] && isHeading(lines[i]);
+    const from = heading ? lines.findIndex((l, i) => title(i) && l.replace(/^#+ /, '').trim() === heading) + 1 : 0;
+    if (heading && !from) {
+      lost.push(`${clip}: no heading "${heading}"`);
+      continue;
+    }
+    let to = lines.findIndex((l, i) => i >= from && title(i));
+    if (to < 0) to = lines.length;
+    const find = (test) => lines.findIndex((l, i) => i >= from && i < to && test(l));
+
+    // The copy of docs/guide/images/x-dark.png that the page shows is guide__images__x-dark.png.
+    const picture = instead ? find((l) => /^\s*!\[/.test(l) && ['/', '__'].some((before) => l.includes(`${before}${instead}-dark.`))) : -1;
+    if (picture >= 0) {
+      lines.splice(picture, 1, clipFigure(clip, alt));
+      continue;
+    }
+    if (instead) lost.push(`${clip}: no picture "${instead}", so it goes after the section's first paragraph`);
+    let at = after ? find((l) => l.includes(after)) : -1;
+    if (after && at < 0) lost.push(`${clip}: no text "${after}", so it goes after the section's first paragraph`);
+    const item = at >= 0 ? /^(\s*)([-*]|\d+\.) +/.exec(lines[at]) : null;
+    if (at < 0) at = find((l) => l.trim() !== '');
+    if (at < 0) at = from; // A section with no text of its own.
+    else {
+      const own = item ? new RegExp(`^\\s{0,${item[1].length}}([-*]|\\d+\\.) `) : /^$/;
+      do at++; while (at < to && lines[at].trim() !== '' && !own.test(lines[at]));
+    }
+    lines.splice(at, 0, '', ' '.repeat(item?.[0].length ?? 0) + clipFigure(clip, alt), '');
+  }
+  return { page: front + lines.join('\n'), lost: lost.reverse() };
+}
+
+/** The player and its styles, only in the pages that have clips. */
+export function loadClips(page) {
+  const head = [
+    'head:',
+    '  - tag: link',
+    '    attrs: { rel: stylesheet, href: /assets/clips.css }',
+    '  - tag: script',
+    `    attrs: { src: /assets/clips.js, defer: true, onerror: "document.documentElement.classList.add('no-clips')" }`,
+  ].join('\n');
+  return page.replace(/^(---\n[\s\S]*?\n)---\n/, (all, front) => `${front}${head}\n---\n`);
+}

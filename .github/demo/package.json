@@ -2,13 +2,15 @@
   "name": "spelaion-demo",
   "private": true,
   "type": "module",
-  "description": "Records the demo of the home page: see README.md",
+  "description": "Records the demo of the home page and the clips of the docs: see README.md",
   "scripts": {
     "servers": "node servers.mjs up",
     "stop": "node servers.mjs down",
     "db": "node db.mjs",
     "ssh": "node ssh.mjs",
-    "stills": "node stills.mjs"
+    "stills": "node stills.mjs",
+    "clips:db": "node clips-db.mjs",
+    "clips:ssh": "node clips-ssh.mjs"
   },
   "dependencies": {
     "@rrweb/record": "2.4.2",

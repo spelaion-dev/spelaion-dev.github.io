@@ -21,7 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  dropSection, escapeHtml, finishLinks, lead, linkForeignAdrs, longDate, moveLinks, newestTag, notesFromTag, picturesToMarkdown, readmeOrder, titleFromHeading, unlinkDocs,
+  dropSection, escapeHtml, finishLinks, lead, linkForeignAdrs, loadClips, longDate, moveLinks, newestTag, notesFromTag, picturesToMarkdown, placeClips, readmeOrder, titleFromHeading, unlinkDocs,
 } from './lib.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -137,6 +137,23 @@ for (const app of apps.filter((a) => !process.env.ONLY || a.id === process.env.O
   for (const file of markdown(path.join(content, 'reference'))) {
     fs.writeFileSync(file, titleFromHeading(fs.readFileSync(file, 'utf8'), path.basename(file, '.md')));
   }
+
+  // The clips that show where each option is. One whose place is gone is left out and told, so a
+  // renamed heading does not stop the site.
+  const clips = JSON.parse(fs.readFileSync(path.join(here, `clips-${app.id}.json`), 'utf8'));
+  const ready = clips.filter(({ clip }) => fs.existsSync(path.join(site, 'clips', app.id, `${clip}.json`)));
+  const lost = clips.filter((c) => !ready.includes(c)).map(({ clip }) => `${app.id}/${clip}: clips/${app.id}/${clip}.json is not there`);
+  for (const [name, here] of Map.groupBy(ready, (c) => c.page)) {
+    const file = path.join(content, `${name}.md`);
+    if (!fs.existsSync(file)) {
+      lost.push(...here.map(({ clip }) => `${app.id}/${clip}: no page ${name}`));
+      continue;
+    }
+    const placed = placeClips(fs.readFileSync(file, 'utf8'), here.map((c) => ({ ...c, clip: `${app.id}/${c.clip}` })));
+    fs.writeFileSync(file, loadClips(placed.page));
+    lost.push(...placed.lost);
+  }
+  for (const text of lost) console.warn(`${process.env.GITHUB_ACTIONS ? '::warning title=A clip lost its place::' : 'A clip lost its place: '}${text} (.github/docs-site/clips-${app.id}.json)`);
 
   for (const f of fs.readdirSync(path.join(content, 'releases')).filter((n) => /^v.*\.md$/.test(n))) {
     const tag = f.slice(0, -3);

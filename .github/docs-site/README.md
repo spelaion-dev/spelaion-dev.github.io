@@ -28,5 +28,26 @@ node --test .github/docs-site/lib.test.mjs
 `ONLY=db` or `ONLY=ssh` before the `build.mjs` line builds only that app's docs, to try a change
 sooner. Then run it without: only a whole build is one to commit.
 
+## The clips
+
+`clips-db.json` and `clips-ssh.json` say where each app's clips go, in the order of the guide. The
+guides themselves are not changed for them. Of each clip:
+
+- `page`: the page, as in `guide/explorer`.
+- `heading`: the title of its section, as the Markdown writes it. Without it, the clip goes before
+  the first one. It goes after the section's first paragraph, unless one of these is there:
+  - `after`: some text of the paragraph or the list item it goes after.
+  - `instead`: the picture it takes the place of, without its theme: `settings` is
+    `images/settings-dark.png` and `images/settings-light.png`.
+- `clip`: its name in `clips/<app>/`.
+- `alt`: the way to the option in words, for who does not see it. Say where it is, not what the
+  picture looks like.
+
+If a page, a heading or a recording is no longer there, the docs are published without that clip and
+the build says so, with a warning in the run of `Publish docs`. How to record one is in
+[`.github/demo/README.md`](../demo/README.md#the-clips-of-the-docs).
+
+## Links
+
 A link that leads nowhere fails the build, and the site stays as it was. The guides cite design
 records that are only on GitHub: they keep their name and lose the link, so readers stay here.
