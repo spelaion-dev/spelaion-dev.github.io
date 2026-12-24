@@ -27,6 +27,10 @@ SpelaionDB's configuration files.
   `data-release` line shows the version, and a `data-version` keeps the one in a sentence of
   `/ssh/` up to date. Without JavaScript they open the latest release's page.
   The patterns of each app's files are at the top of the script.
+- The `application/ld+json` block in the `<head>` of the home page, `/db/` and `/ssh/` describes
+  each to search engines with [schema.org](https://schema.org)'s terms: Spelaion, or the app.
+  Visitors do not see it. It holds only facts that are true of every release;
+  `assets/download.js` adds the version, so none is written there to go stale.
 - The site is dark, or light when the visitor picks it with the button of the header.
   `assets/theme.js`, loaded in each page's `<head>`, keeps the choice in `localStorage`
   (`spelaion-theme`), and the docs read and write the same one. The stylesheets' colors are
