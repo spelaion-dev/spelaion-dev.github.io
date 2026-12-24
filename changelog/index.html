@@ -50,6 +50,41 @@
     </div>
     <section class="entries" aria-label="Releases">
       <div class="wrap">
+        <article class="entry" id="db-0.24.0" data-app="db">
+          <div class="entry-when">
+            <img src="/logos/spelaiondb-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-24">24 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/db/docs/releases/v0.24.0/">SpelaionDB 0.24.0</a></h2>
+            <p>SpelaionDB 0.24.0 is about moving around the app:</p>
+<ul>
+<li><strong>The explorer</strong> lets you move connections and folders while you use them, and lists your recent
+connections.</li>
+<li><strong>The SQL editor</strong> has its own find and replace panel, goes to a line, lists errors and suggests
+each engine's functions.</li>
+<li><strong>The explorer, its menus and ER diagrams</strong> work from the keyboard.</li>
+<li><strong>Network profiles</strong> can run a program before they connect.</li>
+<li><strong>Google Cloud Spanner</strong> signs in with Google credentials.</li>
+<li><strong>Firestore</strong> documents can be written from the editor.</li>
+</ul>
+            <p class="entry-more"><a href="/db/docs/releases/v0.24.0/" aria-label="Release notes of SpelaionDB 0.24.0">Release notes</a></p>
+          </div>
+        </article>
+        <article class="entry" id="ssh-0.12.0" data-app="ssh">
+          <div class="entry-when">
+            <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
+            <time datetime="2026-12-24">24 December 2026</time>
+          </div>
+          <div class="entry-what">
+            <h2><a href="/ssh/docs/releases/v0.12.0/">SpelaionSSH 0.12.0</a></h2>
+            <p>A network profile that needs a program to run first, such as a VPN's, now loads: these profiles come with SpelaionDB 0.24. SpelaionSSH does not run that program yet, so a server that uses the profile does not connect, and the app says which program is missing instead of opening the route without it.</p>
+<p>A program that gives a password (op://, cmd:) is stopped after 30 seconds. A network profile whose kubernetes.resource is not svc/…, pod/… or deployment/…, and an environment type with a wrong masking pattern, no longer load, as in SpelaionDB. The folders you already trust stay trusted.</p>
+<p>A connection that arrives late to a remote forward you have closed is refused, also when the server never confirms that it closed it. A Podman container's shell has the right size when its pane is resized as it opens.</p>
+
+            <p class="entry-more"><a href="/ssh/docs/releases/v0.12.0/" aria-label="Release notes of SpelaionSSH 0.12.0">Release notes</a></p>
+          </div>
+        </article>
         <article class="entry" id="ssh-0.11.1" data-app="ssh">
           <div class="entry-when">
             <img src="/logos/spelaionssh-dark.svg" alt="" width="40" height="40">
