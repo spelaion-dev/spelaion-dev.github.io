@@ -5,6 +5,8 @@
 //   node .github/docs-site/build.mjs --db <spelaiondb clone> --ssh <spelaionssh clone> \
 //     --builder <spelaiondb-doc clone, after npm ci> [--check]
 //
+// With ONLY=db or ONLY=ssh it builds only that app's docs, to try things: the site is not complete.
+//
 // The Starlight site and the script that brings the content in are spelaion-dev/spelaiondb-doc's
 // (ADR-114 of spelaiondb). `overlay/` is copied over that clone to give it this site's look and
 // to let it build SpelaionSSH's docs too, so use a clone that is only for this.
@@ -154,21 +156,18 @@ for (const app of apps.filter((a) => !process.env.ONLY || a.id === process.env.O
 }
 
 if (process.env.ONLY) process.exit(0);
-// What's new: every release of both apps, newest first, in the look of the site's own pages.
+// What's new: every release of both apps, newest first, in the look of the home page.
 const byVersion = (a, b) => (newestTag([a.tag, b.tag]) === a.tag ? -1 : 1);
 entries.sort((a, b) => b.date.localeCompare(a.date) || a.app.id.localeCompare(b.app.id) || byVersion(a, b));
 const items = entries.map((e) => `        <article class="entry" id="${e.app.id}-${e.version}" data-app="${e.app.id}">
           <div class="entry-when">
-            <picture>
-              <source srcset="/logos/spelaion${e.app.id}-dark.svg" media="(prefers-color-scheme: dark)">
-              <img src="/logos/spelaion${e.app.id}-light.svg" alt="" width="40" height="40">
-            </picture>
+            <img src="/logos/spelaion${e.app.id}-dark.svg" alt="" width="40" height="40">
             <time datetime="${e.date}">${longDate(e.date)}</time>
           </div>
           <div class="entry-what">
             <h2><a href="${e.url}">${escapeHtml(`${e.app.name} ${e.version}`)}</a></h2>
             ${e.html}
-            <p class="entry-more"><a href="${e.url}">Release notes<span class="visually-hidden"> of ${escapeHtml(`${e.app.name} ${e.version}`)}</span></a></p>
+            <p class="entry-more"><a href="${e.url}" aria-label="Release notes of ${escapeHtml(`${e.app.name} ${e.version}`)}">Release notes</a></p>
           </div>
         </article>`).join('\n');
 fs.mkdirSync(path.join(site, 'changelog'), { recursive: true });

@@ -1,4 +1,5 @@
-/* spelaion.dev: the one stylesheet of every page.
+/* spelaion.dev: the stylesheet of /db/, /ssh/ and the 404 page. The home page and What's new have
+   their own, assets/home.css.
 
    The brand's colors (github.com/spelaion-dev/brand): ink, limestone and the amber of a caver's
    lamp. The look follows the apps' own UI guidelines: the system font, two weights (400 and
@@ -8,8 +9,8 @@
    Every page opens in the "cave": an ink band that stays dark in both themes, where the lamp's
    amber is brightest. Below it the page follows the visitor's theme. */
 
-/* Each color is light-dark(light, dark): the page follows the system's theme, or the one the
-   visitor picks in the header (assets/theme.js sets data-theme on <html>). */
+/* Each color is light-dark(light, dark). assets/theme.js sets data-theme on <html>: dark, or light
+   when the visitor picks it in the header. Without JavaScript the page follows the system. */
 :root {
   color-scheme: light dark;
 
@@ -70,7 +71,6 @@ p { margin: 0; text-wrap: pretty; }
 li { text-wrap: pretty; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
 [id] { scroll-margin-top: 1.5rem; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The first stop of the keyboard: hidden until it has the focus. */
 .skip-link { position: absolute; inset-inline-start: 1rem; top: -6rem; z-index: 2; padding: .6rem 1rem; border-radius: var(--radius); background: var(--cave-lamp); color: var(--on-lamp); font-weight: 600; text-decoration: none; }
@@ -86,42 +86,11 @@ li { text-wrap: pretty; }
 .site-nav a { padding: .5rem 0; color: var(--cave-muted); text-decoration: none; white-space: nowrap; }
 .site-nav a[aria-current="page"] { color: var(--cave-text); text-decoration: underline 2px var(--cave-lamp); text-underline-offset: .45em; }
 .header-end { display: flex; align-items: center; gap: 1.5rem; }
-/* Theme: System, Light or Dark. Hidden until assets/theme.js can make it work. */
-.theme-switch[hidden] { display: none; }
-.theme-switch { display: inline-flex; padding: 2px; border: 1px solid var(--cave-line); border-radius: 7px; } /* the button's 4px, plus padding and border */
-.theme-switch button { position: relative; display: grid; place-items: center; width: 1.85rem; height: 1.6rem; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--cave-muted); cursor: pointer; }
-.theme-switch button::after { content: ""; position: absolute; inset: -.55rem 0; } /* a taller target for a finger */
-.theme-switch button[aria-pressed="true"] { background: var(--cave-raised); color: var(--cave-lamp); }
-.theme-switch svg { width: .95rem; height: .95rem; }
-
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-top: 4.5rem; padding-bottom: 5.5rem; }
-.hero h1 { font-size: clamp(2.25rem, 5.6vw, 4.25rem); line-height: 1.03; letter-spacing: -.032em; }
-.hero .lead { margin-top: 1.5rem; max-width: 34rem; font-size: 1.2rem; line-height: 1.55; color: var(--cave-muted); }
-.hero .actions { margin-top: 2rem; }
-.hero .lead strong { color: var(--cave-text); font-weight: 600; }
-
-/* The route: this computer, through two hops, to a database and a server. The amber line is
-   the lamp's light finding its way in; it draws once, and not at all with reduced motion. */
-.route-deep { display: none; }
-.route { width: 100%; height: auto; overflow: visible; }
-.route text { font-family: var(--font-code); font-size: 16px; fill: var(--cave-muted); }
-.route .end-name { fill: var(--cave-text); }
-.route .end-app { font-family: var(--font-ui); font-size: 15px; }
-.route .base { fill: none; stroke: var(--cave-line); stroke-width: 2; }
-.route .lit { fill: none; stroke: var(--cave-lamp); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw .55s cubic-bezier(.4, 0, .2, 1) both; }
-.route .hop { fill: var(--cave); stroke: var(--cave-line); stroke-width: 2; }
-.route .hop-lit { fill: var(--cave-lamp); animation: light .25s ease-out both; }
-.route .home { fill: var(--cave-lamp); }
-.route .end { fill: var(--cave-raised); stroke: var(--cave-line); stroke-width: 1.5; }
-.route .end-lit { fill: none; stroke: var(--cave-lamp); stroke-width: 1.5; animation: light .3s ease-out both; }
-.route .s1 { animation-delay: .35s; }
-.route .n1 { animation-delay: .85s; }
-.route .s2 { animation-delay: .9s; }
-.route .n2 { animation-delay: 1.4s; }
-.route .s3 { animation-delay: 1.45s; }
-.route .n3 { animation-delay: 1.95s; }
-@keyframes draw { from { stroke-dashoffset: 1; } }
-@keyframes light { from { opacity: 0; } }
+/* Dark or light. Hidden until assets/theme.js can make it work. */
+.look { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin-inline-end: -.75rem; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--cave-muted); cursor: pointer; }
+.look svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.look[hidden], .look .sun, :root[data-theme="light"] .look .moon { display: none; }
+:root[data-theme="light"] .look .sun { display: block; }
 
 /* Buttons. */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
@@ -160,18 +129,6 @@ li { text-wrap: pretty; }
 .window { display: block; border-radius: var(--radius-lg); background: var(--surface); }
 .window img { width: 100%; border-radius: inherit; outline: 1px solid var(--image-edge); outline-offset: -1px; }
 .window picture { display: block; border-radius: inherit; }
-
-/* Home: one band per app. */
-.app { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3.5rem; align-items: center; }
-.app.flip { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.app.flip .app-text { order: 2; }
-.app-name { display: flex; align-items: center; gap: 1rem; }
-.app-name picture { flex: none; }
-.app-name img { width: 3.5rem; height: 3.5rem; flex: none; }
-.app-name h2 { font-size: clamp(1.75rem, 3.2vw, 2.3rem); letter-spacing: -.022em; line-height: 1.1; }
-.app-name .status { margin-top: .3rem; }
-.app-text > p:not(.release) { margin-top: 1.25rem; font-size: 1.12rem; color: var(--muted); }
-.app-text .actions { margin-top: 2rem; }
 
 /* A list of what something does: a name and a sentence, on hairlines rather than in boxes. */
 .points { list-style: none; margin: 1.75rem 0 0; padding: 0; }
@@ -228,22 +185,6 @@ li { text-wrap: pretty; }
 .sibling strong { display: block; font-size: 1.1rem; }
 .sibling span { color: var(--muted); }
 
-/* What's new: a release per row, its date and app beside what it brought. */
-.page-title { padding-top: 3rem; padding-bottom: 3.5rem; }
-.page-title h1 { font-size: clamp(2.1rem, 5.2vw, 3.5rem); line-height: 1.04; letter-spacing: -.03em; }
-.page-title .lead { margin-top: 1rem; font-size: 1.15rem; color: var(--cave-muted); }
-.entry { display: grid; grid-template-columns: 13rem minmax(0, 44rem); gap: 0 3rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
-.entry:first-child { padding-top: 0; border-top: 0; }
-.entry-when { display: flex; align-items: center; align-self: start; gap: .85rem; color: var(--muted); font-size: .95rem; }
-.entry-when img { width: 2.5rem; height: 2.5rem; }
-.entry-what h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
-.entry-what h2 a { text-decoration: none; }
-.entry-what p, .entry-what ul { margin: .85rem 0 0; color: var(--muted); }
-.entry-what ul { padding-inline-start: 1.2rem; }
-.entry-what li { padding: .15rem 0; }
-.entry-what strong { color: var(--text); font-weight: 600; }
-.entry-what .entry-more a { display: inline-block; padding: .25rem 0; color: var(--lamp-ink); font-weight: 600; }
-
 .site-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
@@ -259,29 +200,23 @@ li { text-wrap: pretty; }
 @media (hover: hover) {
   a:hover { text-decoration-color: var(--lamp-ink); }
   .cave a:hover { text-decoration-color: var(--cave-lamp); }
-  .site-nav a:hover, .theme-switch button:not([aria-pressed="true"]):hover { color: var(--cave-text); }
+  .site-nav a:hover, .look:hover { color: var(--cave-text); }
   .button:hover { background: var(--lamp-hover); border-color: var(--lamp-hover); }
   .cave .button:hover { background: var(--cave-lamp-hover); border-color: var(--cave-lamp-hover); }
   .button.quiet:hover { background: transparent; border-color: var(--text); }
   .cave .button.quiet:hover { background: transparent; border-color: var(--cave-text); }
   .platform ul a:hover { border-color: var(--text); }
   .sibling:hover { border-color: var(--line-strong); }
-  .entry-what h2 a:hover { text-decoration: underline 2px var(--lamp-ink); }
   .site-footer a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--lamp-ink); }
 }
 
 @media (max-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; padding-bottom: 3.5rem; }
-  .route { max-width: 34rem; }
-  .app, .app.flip { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-  .app.flip .app-text { order: 0; }
   .features, .engines, .install { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* An odd one out takes the whole last row, rather than leaving a hole beside it. */
   .features > :last-child:nth-child(odd), .engines > :last-child:nth-child(odd), .install > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .product-hero .mark { width: 6rem; height: 6rem; }
-  .entry { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 2rem 0; }
 }
 @media (max-width: 40rem) {
   body { font-size: 1rem; }
@@ -292,8 +227,6 @@ li { text-wrap: pretty; }
   /* Room for the menu and the theme switch: the mark alone says Spelaion, and keeps its name for screen readers. */
   .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .site-nav { gap: 1rem; }
-  .route-wide { display: none; }
-  .route-deep { display: block; max-width: 20rem; }
   .features { gap: 2.25rem; }
   .features, .engines, .install, .next { grid-template-columns: minmax(0, 1fr); }
   .product-hero .intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -306,5 +239,4 @@ li { text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .route .lit, .route .hop-lit, .route .end-lit { animation: none; }
 }

@@ -1,0 +1,179 @@
+/* spelaion.dev: the look of the home page and of What's new (/changelog/).
+
+   Spelaion's brand (github.com/spelaion-dev/brand): ink, limestone and the amber of a caver's
+   lamp, and the colors the apps give to code. The page is dark, unless the visitor picks light
+   (assets/theme.js sets data-theme on <html>); each color is light-dark(light, dark). */
+:root {
+  color-scheme: dark;
+  --bg: light-dark(#f5f4f0, #0b1222); --raised: light-dark(#fff, #111a2e); --line: light-dark(#dcd8cd, #253354);
+  --ink: light-dark(#17233f, #f1ece1); --muted: light-dark(#545c6e, #a9b0bf);
+  --lamp: light-dark(#f29d1d, #ffb938); --lamp-hover: light-dark(#ffb23e, #ffcb6b); --on-lamp: #17233f;
+  --focus: light-dark(#9a5a06, #ffb938);
+  /* Code: keywords, strings, literals, numbers, booleans and NULL. */
+  --kw: light-dark(#770088, #c792ea); --str: light-dark(#a11111, #e6a19b); --lit: light-dark(#116644, #83c995);
+  --num: light-dark(#1d4ed8, #8ab4ff); --bool: light-dark(#7c3aed, #c4b5fd); --null: light-dark(#92400e, #fbbf24);
+  --ui: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--ui); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+p { text-wrap: pretty; }
+h1 { font-size: clamp(36px, 4.9vw, 64px); line-height: 1.04; letter-spacing: -.028em; }
+h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -.018em; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { max-width: 1272px; margin: auto; padding-inline: max(16px, 3vw); }
+section { padding-block: clamp(56px, 7vw, 104px); }
+.skip { position: absolute; top: -80px; left: 16px; background: var(--lamp); color: var(--on-lamp); padding: 10px 16px; border-radius: 6px; z-index: 9; }
+.skip:focus { top: 12px; }
+.lead { color: var(--muted); max-width: 62ch; margin-top: 14px; }
+.ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Header and footer */
+header .wrap { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; margin-right: auto; }
+header nav { display: flex; gap: 26px; font-size: 15px; }
+header nav a { color: var(--muted); text-decoration: none; padding-block: 10px; }
+header nav a:hover { color: var(--ink); }
+.look { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; color: var(--muted); }
+.look:hover { color: var(--ink); }
+.look .sun, :root[data-theme="light"] .look .moon { display: none; }
+:root[data-theme="light"] .look .sun { display: block; }
+body > footer { padding-block: 36px; color: var(--muted); font-size: 15px; }
+body > footer .wrap, body > footer nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+body > footer p { margin-right: auto; max-width: 62ch; }
+
+.btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 15.5px; text-decoration: none; border: 1px solid var(--line); transition: background-color .15s, scale .15s ease-out; }
+.btn:hover { background: var(--raised); }
+.btn:active { scale: .96; }
+.btn.amber { background: var(--lamp); color: var(--on-lamp); border-color: transparent; }
+.btn.amber:hover { background: var(--lamp-hover); }
+
+/* First screen */
+.hero { padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 104px); }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; margin-bottom: clamp(28px, 3.4vw, 44px); }
+.pitch p { color: var(--muted); max-width: 52ch; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+/* The demo: which app, the window and its chapters */
+.bar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+.apps { display: flex; gap: 4px; margin-right: auto; }
+.apps button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 8px; border-radius: 8px; color: var(--muted); font-weight: 600; font-size: 15.5px; }
+.apps button:hover { color: var(--ink); }
+.apps [aria-selected="true"] { background: var(--raised); color: var(--ink); }
+#play { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; color: var(--muted); font-size: 15px; border-radius: 6px; }
+#play:hover { color: var(--ink); }
+#play .resume, #play.paused .pause { display: none; }
+#play.paused .resume { display: block; }
+.chaps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin-top: 18px; }
+.chaps button { text-align: start; padding: 14px 0 8px; position: relative; color: var(--muted); font-size: 15px; line-height: 1.45; display: flex; flex-direction: column; justify-content: flex-start; }
+.chaps button::before, .chaps i { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--line); }
+.chaps i { background: var(--c); transform-origin: 0 0; transform: scaleX(var(--p, 0)); }
+.chaps b { color: var(--ink); font-weight: 600; font-size: 16.5px; }
+.chaps button[aria-current="true"] b { color: var(--c); }
+.chaps button:hover span { color: var(--ink); }
+
+/* The app's window: a recording of the real app, played as elements over its first frame
+   (demo/). On a phone the view follows the action (--cx, --cy, --cw: the part shown). */
+.win { position: relative; aspect-ratio: 1240 / 760; border-radius: 10px; overflow: hidden; border: 1px solid light-dark(#c4c9d1, #33436a); background: light-dark(#f6f7f9, #17191d) center / cover; }
+.win[data-app="db"] { background-image: url(/demo/db-dark.webp); }
+.win[data-app="ssh"] { background-image: url(/demo/ssh-dark.webp); }
+:root[data-theme="light"] .win[data-app="db"] { background-image: url(/demo/db-light.webp); }
+:root[data-theme="light"] .win[data-app="ssh"] { background-image: url(/demo/ssh-light.webp); }
+.stage { position: absolute; left: 0; top: 0; width: 1240px; height: 760px; transform-origin: 0 0; transform: scale(calc(var(--ww, 1240) / 1240)); }
+.stage iframe { display: block; border: 0; }
+.stage, .stage iframe { pointer-events: none; -webkit-user-select: none; user-select: none; }
+.replayer-mouse { position: absolute; width: 20px; height: 20px; margin: -2px 0 0 -3px; transition: left .05s linear, top .05s linear; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2v14l4-3.6 2.4 5.4 2.6-1.1-2.4-5.3H15z' fill='%23fff' stroke='%23111' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.replayer-mouse-tail { display: none; }
+@media (max-width: 700px) {
+  .win { aspect-ratio: 500 / 640; background-size: auto 119%; background-position: 0 50%; }
+  .stage { transform: scale(calc(var(--ww, 358) / var(--cw, 500))) translate(calc(var(--cx, 340) * -1px), calc(var(--cy, 0) * -1px)); transition: transform .5s cubic-bezier(.3, 0, .1, 1); }
+  .stage.cut { transition: none; }
+}
+
+/* Engines. Each logo has its brand's color for either theme (--l, --d). */
+.kinds { margin-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--line); }
+.kind { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 32px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+.kind h3 { font-size: 19px; line-height: 1.35; color: var(--c); }
+.kind h3 small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 16px; font-size: 15px; line-height: 1.3; }
+.logos li { display: flex; align-items: center; gap: 11px; }
+.mk { fill: currentColor; color: light-dark(var(--l), var(--d)); flex: none; }
+.also { color: var(--muted); font-size: 15px; margin-top: 20px; }
+.names { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+
+/* The comparison, as a result of SpelaionDB */
+#compare { padding-top: 0; }
+.sheet { margin-top: clamp(28px, 3.4vw, 44px); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--raised); }
+.sheet pre { margin: 0; padding: 16px 20px; font: 15px/1.6 var(--mono); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.k { color: var(--kw); font-weight: 500; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 16px; }
+th, td { text-align: start; padding: 11px 20px; border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+tr > :last-child { border-inline-end: 0; }
+thead th { font-weight: 600; line-height: 1.3; }
+thead small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+col:first-child { width: 28%; }
+tbody th { font-weight: 400; color: var(--muted); }
+tbody tr:nth-child(even) { background: light-dark(#faf9f6, #0e1629); }
+td.b { color: var(--bool); font-family: var(--mono); }
+td.z { color: var(--null); font-family: var(--mono); }
+.sheet footer { padding: 10px 20px; color: var(--muted); font-size: 14px; }
+
+/* Documentation: the lamp, lit */
+.docs { background: light-dark(#f29d1d, #ffb938); color: #17233f; }
+.docs .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 36px 64px; }
+.docs p { max-width: 40ch; margin: 14px 0 24px; }
+.docs .btn { background: #17233f; color: #f1ece1; border-color: transparent; }
+.docs .btn:hover { background: #22325a; }
+.docs :focus-visible { outline-color: #17233f; }
+.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.toc h3 { font-size: 16.5px; padding-bottom: 8px; border-bottom: 1px solid rgb(23 35 63 / .35); margin-bottom: 6px; }
+.toc a { display: block; padding: 7px 0; text-decoration-color: transparent; font-size: 16px; line-height: 1.35; }
+.toc a:hover { text-decoration-color: currentColor; }
+
+/* What's new: a release per row, its date and app beside what it brought */
+.page-title { padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); }
+.entries { padding-top: 0; }
+.entry { display: grid; grid-template-columns: 190px minmax(0, 68ch); gap: 12px 32px; padding-block: 36px; border-top: 1px solid var(--line); }
+.entry-when { display: flex; align-items: center; align-self: start; gap: 11px; color: var(--muted); font-size: 15px; line-height: 1.3; }
+.entry h2 { font-size: 24px; line-height: 1.25; }
+.entry h2 a { text-decoration-color: transparent; }
+.entry h2 a:hover { text-decoration-color: currentColor; }
+.entry-what p, .entry-what ul { margin-top: 14px; color: var(--muted); }
+.entry-what ul { padding-inline-start: 20px; list-style: disc; }
+.entry-what li { padding-block: 3px; }
+.entry-what strong { color: var(--ink); font-weight: 600; }
+.entry-what .entry-more a { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .pitch, .docs .wrap, .kind, .entry { grid-template-columns: minmax(0, 1fr); }
+  .kind h3 small { display: inline; margin-left: 8px; }
+  .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chaps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+  header nav .far { display: none; }
+}
+@media (max-width: 600px) {
+  header nav { gap: 18px; }
+  header nav .mid { display: none; }
+  header .wrap { gap: 14px; }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .apps button { padding-right: 10px; }
+  .apps span span, #play span { display: none; }
+  table { font-size: 14px; }
+  th, td { padding: 9px 10px; }
+  col:first-child { width: 30%; }
+  .sheet pre { font-size: 13px; padding: 12px; white-space: pre-wrap; }
+  .sheet footer { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .stage { transition: none; }
+}

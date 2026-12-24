@@ -4,7 +4,7 @@
 # The apps are other repositories, so their releases cannot start this workflow by themselves: it
 # looks every day, and it can be run by hand (Actions > Publish docs > Run workflow). It builds
 # only when there is something new: a release, a change of spelaiondb-doc (the Starlight site it
-# uses) or one of .github/docs-site/.
+# uses) or one of .github/docs-site/. Run by hand with `force`, it builds anyway.
 #
 # npm packages run only in `build`, which can write nothing here; `publish` commits the pages
 # straight to main, which GitHub Pages publishes. It shares its concurrency group with the Sync
@@ -15,6 +15,11 @@ on:
   schedule:
     - cron: "17 7 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Build even if there is nothing new"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [spelaiondb-released, spelaionssh-released]
   push:
@@ -50,11 +55,13 @@ jobs:
       - run: node --test .github/docs-site/lib.test.mjs
       - name: Look for something new
         id: check
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           code=0
           node .github/docs-site/build.mjs --check --db "$RUNNER_TEMP/spelaiondb" --ssh "$RUNNER_TEMP/spelaionssh" --builder "$RUNNER_TEMP/builder" || code=$?
           case $code in
-            0) echo "changed=false" >> "$GITHUB_OUTPUT";;
+            0) echo "changed=${FORCE:-false}" >> "$GITHUB_OUTPUT";;
             10) echo "changed=true" >> "$GITHUB_OUTPUT";;
             *) exit "$code";;
           esac

@@ -7,10 +7,14 @@ newest release carries. Never edit those three folders: change the text in the a
 
 The generator is [`spelaiondb-doc`](https://github.com/spelaion-dev/spelaiondb-doc), SpelaionDB's
 Starlight site, at the addresses its ADR-115 chose. `overlay/` is copied over a clone of it: this
-site's header, colors and theme, and a configuration that builds either app. `changelog.html` is
-the frame of "What's new", with the site's header and footer: change them there too.
+site's header, colors and theme, and a configuration that builds either app. `index-db.mdx` and
+`index-ssh.mdx` are the front page of each app's docs: add a new page of the guide there too.
+`changelog.html` is the frame of "What's new", with the header and footer of the home page: change
+them there too.
 
-The workflow `Publish docs` runs it every day and commits what changed. On your computer:
+The workflow `Publish docs` runs it every day and commits what changed: a new release, a change of
+`spelaiondb-doc` or one of this folder. To build even without any, run it by hand (Actions >
+Publish docs > Run workflow) with `force`. On your computer:
 
 ```sh
 git clone https://github.com/spelaion-dev/spelaiondb /tmp/db
@@ -20,5 +24,8 @@ git clone https://github.com/spelaion-dev/spelaiondb-doc /tmp/builder
 node .github/docs-site/build.mjs --db /tmp/db --ssh /tmp/ssh --builder /tmp/builder
 node --test .github/docs-site/lib.test.mjs
 ```
+
+`ONLY=db` or `ONLY=ssh` before the `build.mjs` line builds only that app's docs, to try a change
+sooner. Then run it without: only a whole build is one to commit.
 
 A link that leads nowhere fails the build, and the site stays as it was.
