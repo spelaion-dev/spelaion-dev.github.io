@@ -1,34 +1,9 @@
 // Records SpelaionSSH: a connection through two hops, its files, one command in four servers, and
 // what an AI agent asks to run. `--dry` rehearses it with pictures.
-import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
 import { DRY, hand, recorder, sleep, take, until } from "./lib.mjs";
-import { exe, open } from "./open-ssh.mjs";
+import { agent, open } from "./open-ssh.mjs";
 
 const WEB = ["web-01", "web-02", "web-03", "web-04"];
-
-/** An AI agent, as its program starts one: `<app> mcp`, over standard input and output. */
-async function agent(env) {
-  const child = spawn(exe, ["mcp"], { env, stdio: ["pipe", "pipe", "inherit"], windowsHide: true });
-  const waiting = new Map();
-  createInterface({ input: child.stdout }).on("line", (line) => {
-    if (!line.trim()) return;
-    const { id, result, error } = JSON.parse(line);
-    waiting.get(id)?.(error ? Promise.reject(new Error(error.message)) : result);
-  });
-  let last = 0;
-  const send = (message) => child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`);
-  const ask = (method, params) => new Promise((done) => {
-    waiting.set(++last, done);
-    send({ id: last, method, params });
-  });
-  await ask("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "claude-code", version: "2.1" } });
-  send({ method: "notifications/initialized" });
-  return {
-    call: (name, args) => ask("tools/call", { name, arguments: args }),
-    close: () => { child.stdin.end(); child.kill(); },
-  };
-}
 
 await take("ssh", open, async ({ page, env }) => {
   const row = (name) => page.locator("[role=treeitem]", { hasText: new RegExp(`^${name}`) }).first();

@@ -12,7 +12,7 @@ or newer, Docker, Microsoft Edge and `ssh-keygen`. From this folder:
 
 ```sh
 npm ci
-node servers.mjs up       # a PostgreSQL with a shop's data and six SSH hosts, only for this
+node servers.mjs up       # a PostgreSQL with a shop's data and eight SSH hosts, only for this
 node db.mjs               # SpelaionDB, about 45 seconds: takes/db.json
 node ssh.mjs              # SpelaionSSH, the same: takes/ssh.json
 node pack.mjs db          # demo/db.js, what the page loads
@@ -51,7 +51,8 @@ one of where it stopped.
 recorded. `clean.mjs`, for the demo and the clips, puts the app's icons inside the recording, gives
 SpelaionSSH's terminal its light colors, and stops if something of your computer is left: your
 user's name, its own or a folder of yours. `open-db.mjs` and `open-ssh.mjs` open each app with the
-made-up data.
+made-up data. The SSH hosts have a `docker` and a `kubectl` that only answer with made-up containers
+and pods (`hosts/`), and SpelaionSSH is told not to look for those of your computer.
 
 The player, `demo/replay.js`, is `dist/replay.umd.min.cjs` of `@rrweb/replay` with its license on
 top. Keep it at the version of `@rrweb/record` in `package.json`.
@@ -66,7 +67,7 @@ With the servers up (`node servers.mjs up`), from this folder:
 
 ```sh
 node clips-db.mjs                    # all of SpelaionDB's, about a minute
-node clips-ssh.mjs                   # all of SpelaionSSH's, about 3 minutes
+node clips-ssh.mjs                   # all of SpelaionSSH's, about 20 minutes
 node clips-db.mjs explorer-plug      # only that one, or the ones you name
 node clips-db.mjs explorer-plug --dry      # its steps without recording: pictures in takes/
 node clips-db.mjs explorer-plug --stills   # only its still pictures, from the recording there is
@@ -95,12 +96,15 @@ new build for it: the pages load the clips by name.
      list are marked together.
    - `press`, `type`, `sleep` and `over`, for what happens after it, such as typing in a filter.
    - For a setting of SpelaionSSH, `setting(category, option)` is all of it.
+   - What a clip leaves open or on in SpelaionSSH, `ready` puts back before the next one.
 2. In [`../docs-site/clips-db.json` or `clips-ssh.json`](../docs-site/README.md#the-clips), say its
    page, its heading and the way to the option in words.
 3. Rehearse it with `--dry`, record it by its name, and look at its page on your computer: light and
    dark, wide and at 360 px.
 
-The names, connections and data in sight are those of `servers.mjs` and the two `open-*.mjs`.
+The names, connections and data in sight are those of `servers.mjs`, the two `open-*.mjs` and, for
+the clips of SpelaionSSH alone, `clips-ssh-data.mjs`: a key with a passphrase, a team's folder and
+what agents may do.
 Before you commit, look at each new still picture: `clean.mjs` finds your user and your folders, not
 everything a page of the app may read from your computer. SpelaionSSH's page of keys lists those of
 an SSH agent: its clip stops if there is one running.

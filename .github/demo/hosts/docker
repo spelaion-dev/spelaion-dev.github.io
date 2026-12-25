@@ -1,0 +1,20 @@
+#!/bin/sh
+# Stands in for Docker in the demo's servers: SpelaionSSH asks it for the containers, which are
+# made up. A program "in" one runs in the server itself.
+container() { printf '{"ID":"%s","Names":"%s","Image":"%s","State":"%s","Status":"%s","Labels":""}\n' "$@"; }
+case "$1" in
+  ps)
+    container 4f1c0a7be2d3 shop-web nginx:1.29 running "Up 3 days"
+    container 8d27b91fa604 shop-api shop/api:2026-12-21 running "Up 3 days"
+    container c05e6d13f7a8 shop-cache redis:8 running "Up 3 days"
+    container 71ab9ce402f5 shop-migrate shop/api:2026-12-21 exited "Exited (0) 3 days ago"
+    ;;
+  inspect) echo true ;;
+  exec)
+    shift
+    while case "$1" in -*) true ;; *) false ;; esac; do shift; done
+    shift
+    exec "$@"
+    ;;
+  logs) echo "10.0.4.17 - - GET /healthz 200"; exec sleep 86400 ;;
+esac
