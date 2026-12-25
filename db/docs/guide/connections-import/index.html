@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Importing from other clients | SpelaionDB docs</title><link rel="canonical" href="https://spelaion.dev/db/docs/guide/connections-import/"/><link rel="sitemap" href="/db/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/db/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Importing from other clients"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/db/docs/guide/connections-import/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionDB docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-db.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Importing from other clients | SpelaionDB docs</title><link rel="canonical" href="https://spelaion.dev/db/docs/guide/connections-import/"/><link rel="sitemap" href="/db/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="stylesheet" href="/assets/clips.css"/><script src="/assets/clips.js" defer onerror="document.documentElement.classList.add('no-clips')"></script><link rel="shortcut icon" href="/db/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Importing from other clients"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/db/docs/guide/connections-import/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionDB docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-db.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
   (() => {
     let theme;
     try { theme = localStorage.getItem('spelaion-theme'); } catch (_) {}
@@ -53,13 +53,21 @@ Workbench 8.0, pgAdmin and Beekeeper Studio.</p>
 the command palette. The window shows how many connections each client has on this computer.
 Pick one, or choose its folder or export file when SpelaionDB does not find it (HeidiSQL on
 Linux and macOS needs a settings file exported from HeidiSQL).</p>
+<figure class="clip not-content" data-clip="db/import-open" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/import-open-dark-phone.webp" width="1080" height="900"><img src="/clips/db/import-open-dark.webp" alt="The arrow beside the + button over the explorer: Import connections from another client…." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/import-open-light-phone.webp" width="1080" height="900"><img src="/clips/db/import-open-light.webp" alt="The arrow beside the + button over the explorer: Import connections from another client…." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>Then choose the connections to import:</p>
 <ul>
-<li><strong>Folder:</strong> where they go, and whether to keep the client’s folders inside it. A folder
-you already have is used under its own name; a new one is named in lower case, with <code dir="auto">-</code> for spaces.</li>
-<li><strong>Passwords:</strong> tick <strong>Store the passwords … saved in the system keychain</strong> to keep them;
-otherwise they are asked when connecting.</li>
-<li><strong>A name already taken:</strong> skip it, import it as a copy or replace the existing one.</li>
+<li>
+<p><strong>Folder:</strong> where they go, and whether to keep the client’s folders inside it. A folder
+you already have is used under its own name; a new one is named in lower case, with <code dir="auto">-</code> for spaces.</p>
+</li>
+<li>
+<p><strong>Passwords:</strong> tick <strong>Store the passwords … saved in the system keychain</strong> to keep them;
+otherwise they are asked when connecting.</p>
+</li>
+<li>
+<p><strong>A name already taken:</strong> skip it, import it as a copy or replace the existing one.</p>
+<figure class="clip not-content" data-clip="db/import-choose" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/import-choose-dark-phone.webp" width="1080" height="900"><img src="/clips/db/import-choose-dark.webp" alt="The import window, with a client chosen: Folder and Passwords are under the list of its connections." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/import-choose-light-phone.webp" width="1080" height="900"><img src="/clips/db/import-choose-light.webp" alt="The import window, with a client chosen: Folder and Passwords are under the list of its connections." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
+</li>
 </ul>
 <p>SSH tunnels and SOCKS proxies come along as network profiles, shared by the connections that use
 them. Settings SpelaionDB has no place for are listed as not imported.</p>

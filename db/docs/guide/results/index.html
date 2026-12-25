@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Working with results | SpelaionDB docs</title><link rel="canonical" href="https://spelaion.dev/db/docs/guide/results/"/><link rel="sitemap" href="/db/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/db/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Working with results"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/db/docs/guide/results/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionDB docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-db.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Working with results | SpelaionDB docs</title><link rel="canonical" href="https://spelaion.dev/db/docs/guide/results/"/><link rel="sitemap" href="/db/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="stylesheet" href="/assets/clips.css"/><script src="/assets/clips.js" defer onerror="document.documentElement.classList.add('no-clips')"></script><link rel="shortcut icon" href="/db/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Working with results"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/db/docs/guide/results/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionDB docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-db.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
   (() => {
     let theme;
     try { theme = localStorage.getItem('spelaion-theme'); } catch (_) {}
@@ -50,35 +50,58 @@
 <p>Select cells by clicking and dragging, with Shift and the arrow keys, by clicking row numbers
 (whole rows) or with Ctrl+A.</p>
 <ul>
-<li><strong>Ctrl+C</strong> copies the selection as tab-separated text, ready for a spreadsheet;
-<strong>Ctrl+Shift+C</strong> adds the column names.</li>
-<li>The right-click menu also copies as CSV, JSON, a single SQL <code dir="auto">INSERT</code>, a Markdown table or an SQL
-<code dir="auto">IN</code> list (<code dir="auto">(1, 2, 3)</code>).</li>
-<li>Up to 100,000 rows can be copied at once.</li>
+<li>
+<p><strong>Ctrl+C</strong> copies the selection as tab-separated text, ready for a spreadsheet;
+<strong>Ctrl+Shift+C</strong> adds the column names.</p>
+</li>
+<li>
+<p>The right-click menu also copies as CSV, JSON, a single SQL <code dir="auto">INSERT</code>, a Markdown table or an SQL
+<code dir="auto">IN</code> list (<code dir="auto">(1, 2, 3)</code>).</p>
+<figure class="clip not-content" data-clip="db/results-copy" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/results-copy-dark-phone.webp" width="1080" height="900"><img src="/clips/db/results-copy-dark.webp" alt="A cell’s right-click menu: Copy opens the list of formats." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/results-copy-light-phone.webp" width="1080" height="900"><img src="/clips/db/results-copy-light.webp" alt="A cell’s right-click menu: Copy opens the list of formats." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
+</li>
+<li>
+<p>Up to 100,000 rows can be copied at once.</p>
+</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="export">Export</h2><a class="sl-anchor-link" href="#export"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Export”</span></a></div>
 <p><strong>Export ▾</strong> writes the whole result to a CSV (which Excel opens with its accents), TSV, JSON,
 SQL <code dir="auto">INSERT</code> or Markdown file. It works with millions of rows, and a cancelled export leaves no
 half-written file. To run the same export again later, save it as a <a href="/db/docs/guide/tasks/">task</a>.</p>
+<figure class="clip not-content" data-clip="db/results-export" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/results-export-dark-phone.webp" width="1080" height="900"><img src="/clips/db/results-export-dark.webp" alt="Export… is over the rows, at the right." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/results-export-light-phone.webp" width="1080" height="900"><img src="/clips/db/results-export-light.webp" alt="Export… is over the rows, at the right." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <div class="sl-heading-wrapper level-h2"><h2 id="arrange-the-columns">Arrange the columns</h2><a class="sl-anchor-link" href="#arrange-the-columns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Arrange the columns”</span></a></div>
 <ul>
-<li>Drag the edge of a column header to resize it; double-click the edge to fit it to its values.</li>
-<li>A header’s right-click menu hides the column or freezes the first column; <strong>Columns…</strong> chooses
-which columns are shown.</li>
-<li><strong>Ctrl+Shift+J</strong> jumps to a column by name.</li>
+<li>
+<p>Drag the edge of a column header to resize it; double-click the edge to fit it to its values.</p>
+</li>
+<li>
+<p>A header’s right-click menu hides the column or freezes the first column; <strong>Columns…</strong> chooses
+which columns are shown.</p>
+<figure class="clip not-content" data-clip="db/results-columns" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/results-columns-dark-phone.webp" width="1080" height="900"><img src="/clips/db/results-columns-dark.webp" alt="A column header’s right-click menu: Hide, Columns… and Freeze first column." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/results-columns-light-phone.webp" width="1080" height="900"><img src="/clips/db/results-columns-light.webp" alt="A column header’s right-click menu: Hide, Columns… and Freeze first column." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
+</li>
+<li>
+<p><strong>Ctrl+Shift+J</strong> jumps to a column by name.</p>
+</li>
 </ul>
 <p>Running the query again or refreshing keeps the widths, hidden columns and frozen column; a
 result with other columns starts afresh.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="sort-and-filter">Sort and filter</h2><a class="sl-anchor-link" href="#sort-and-filter"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sort and filter”</span></a></div>
 <ul>
-<li><strong>Click a column header</strong> to sort the loaded rows ascending, then descending, then back to the
-server’s order. Numbers sort by value, dates by date, and NULLs go last.</li>
-<li><strong>Filter rows</strong>, above the grid, keeps the rows where some cell contains the text, ignoring
-case. The status line shows how many are left (“15 of 50,000 rows”); <strong>Esc</strong> clears it.</li>
-<li><strong>Filter</strong>, in a cell’s right-click menu, keeps the rows whose column is <code dir="auto">=</code>, <code dir="auto">&lt;&gt;</code>, <code dir="auto">&gt;</code> or <code dir="auto">&lt;</code>
+<li>
+<p><strong>Click a column header</strong> to sort the loaded rows ascending, then descending, then back to the
+server’s order. Numbers sort by value, dates by date, and NULLs go last.</p>
+</li>
+<li>
+<p><strong>Filter rows</strong>, above the grid, keeps the rows where some cell contains the text, ignoring
+case. The status line shows how many are left (“15 of 50,000 rows”); <strong>Esc</strong> clears it.</p>
+<figure class="clip not-content" data-clip="db/results-filter" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/results-filter-dark-phone.webp" width="1080" height="900"><img src="/clips/db/results-filter-dark.webp" alt="Filter rows, over the grid at the right: only the rows with the text you type stay." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/results-filter-light-phone.webp" width="1080" height="900"><img src="/clips/db/results-filter-light.webp" alt="Filter rows, over the grid at the right: only the rows with the text you type stay." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
+</li>
+<li>
+<p><strong>Filter</strong>, in a cell’s right-click menu, keeps the rows whose column is <code dir="auto">=</code>, <code dir="auto">&lt;&gt;</code>, <code dir="auto">&gt;</code> or <code dir="auto">&lt;</code>
 that cell’s value, is <code dir="auto">LIKE</code> it, or <code dir="auto">IS NULL</code>. <strong>Custom filter…</strong> picks any column, operator
 and value. Filters add up, show above the grid with a × each, and <strong>Reset filters</strong> removes
-them all.</li>
+them all.</p>
+<figure class="clip not-content" data-clip="db/results-filter-cell" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/results-filter-cell-dark-phone.webp" width="1080" height="900"><img src="/clips/db/results-filter-cell-dark.webp" alt="A cell’s right-click menu: Filter opens the conditions on its value, with Custom filter… at the end." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/results-filter-cell-light-phone.webp" width="1080" height="900"><img src="/clips/db/results-filter-cell-light.webp" alt="A cell’s right-click menu: Filter opens the conditions on its value, with Custom filter… at the end." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
+</li>
 </ul>
 <p>Sorting and filtering work on the rows already loaded, so they also work where a <code dir="auto">WHERE</code> cannot
 go, such as <code dir="auto">SHOW FULL PROCESSLIST</code>. Copies and exports follow the order and the filters.</p>
@@ -86,6 +109,7 @@ go, such as <code dir="auto">SHOW FULL PROCESSLIST</code>. Copies and exports fo
 <p><strong>Enter</strong>, a double-click or the panel button at the right edge of the grid opens the side panel
 on the active cell. <strong>Esc</strong> or the same button closes it; the arrow keys keep moving through
 cells while it is open. Its tabs:</p>
+<figure class="clip not-content" data-clip="db/results-panel" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/db/results-panel-dark-phone.webp" width="1080" height="900"><img src="/clips/db/results-panel-dark.webp" alt="The panel button, at the right edge of the grid, opens the side panel on the active cell." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/db/results-panel-light-phone.webp" width="1080" height="900"><img src="/clips/db/results-panel-light.webp" alt="The panel button, at the right edge of the grid, opens the side panel on the active cell." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <table>
 <thead>
 <tr>
