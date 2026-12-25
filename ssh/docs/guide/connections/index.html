@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Connections | SpelaionSSH docs</title><link rel="canonical" href="https://spelaion.dev/ssh/docs/guide/connections/"/><link rel="sitemap" href="/ssh/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/ssh/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Connections"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/ssh/docs/guide/connections/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionSSH docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-ssh.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Connections | SpelaionSSH docs</title><link rel="canonical" href="https://spelaion.dev/ssh/docs/guide/connections/"/><link rel="sitemap" href="/ssh/docs/sitemap-index.xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="stylesheet" href="/assets/clips.css"/><script src="/assets/clips.js" defer onerror="document.documentElement.classList.add('no-clips')"></script><link rel="shortcut icon" href="/ssh/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Connections"/><meta property="og:type" content="article"/><meta property="og:url" content="https://spelaion.dev/ssh/docs/guide/connections/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="SpelaionSSH docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://spelaion.dev/og-ssh.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><script>
   (() => {
     let theme;
     try { theme = localStorage.getItem('spelaion-theme'); } catch (_) {}
@@ -52,7 +52,7 @@ Podman), <strong>Kubernetes</strong> (only where it has <code dir="auto">kubectl
 of its own in place of the side panel and the sessions, <a href="/ssh/docs/guide/agents/">Agents</a>) and <strong>Settings</strong>.
 Pressing the active view’s button again hides the side panel; <strong>Ctrl+B</strong> does the same outside a
 terminal. The side panel can sit on the right (<strong>Settings → Appearance → Side panel</strong>).</p>
-<p><img alt="The main window, with the connection tree and a session" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-main-window-light.CpNif-r__1Ca9Xc.webp"> <img alt="The main window, with the connection tree and a session" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-main-window-dark.D3ZSFL5a_2fInCB.webp"></p>
+<figure class="clip not-content" data-clip="ssh/connections-activity-bar" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-activity-bar-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-activity-bar-dark.webp" alt="The activity bar is on the left edge of the window. From the top: Connections, Transfers, Forwards, This machine’s containers and Kubernetes; at the bottom, MCP agents and Settings." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-activity-bar-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-activity-bar-light.webp" alt="The activity bar is on the left edge of the window. From the top: Connections, Transfers, Forwards, This machine’s containers and Kubernetes; at the bottom, MCP agents and Settings." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-tree">The tree</h2><a class="sl-anchor-link" href="#the-tree"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The tree”</span></a></div>
 <p><strong>Connections</strong> lists your servers as a tree of folders: your personal ones first, then each
 open team folder as a group of its own (<a href="/ssh/docs/guide/teams/">Teams</a>). A server shows its environment type
@@ -62,42 +62,57 @@ icon’s name say <strong>Connected</strong> or <strong>Not connected</strong>. 
 the open sessions. A server whose file does not load stays in the tree, marked <strong>Does not
 load</strong>, with the reason.</p>
 <ul>
-<li><strong>Open a server</strong> with Enter or a double click. It opens in a new tab (<a href="/ssh/docs/guide/workspace/">Terminal and
-workspace</a>); a server set to open in a tool opens there instead (<a href="/ssh/docs/guide/tools/">Tools</a>).</li>
-<li><strong>A server’s menu</strong> (right click, the menu key, Shift+F10, or its row’s “…”): <strong>Open</strong>, each
+<li>
+<p><strong>Open a server</strong> with Enter or a double click. It opens in a new tab (<a href="/ssh/docs/guide/workspace/">Terminal and
+workspace</a>); a server set to open in a tool opens there instead (<a href="/ssh/docs/guide/tools/">Tools</a>).</p>
+</li>
+<li>
+<p><strong>A server’s menu</strong> (right click, the menu key, Shift+F10, or its row’s “…”): <strong>Open</strong>, each
 <strong>Open in …</strong> of its tools (<a href="/ssh/docs/guide/tools/">Tools</a>), <strong>Open files</strong> (<a href="/ssh/docs/guide/files/">Files</a>), <strong>Start
 forwards</strong> (<a href="/ssh/docs/guide/forwards/">Port forwards</a>), <strong>Pin</strong> or <strong>Unpin</strong>
 (<a href="#pinned-and-recent-servers">below</a>), <strong>Show CPU, memory and disk</strong> (<a href="/ssh/docs/guide/workspace/#a-servers-cpu-memory-and-disk">Terminal and
 workspace</a>), <strong>Edit…</strong>, <strong>Duplicate</strong>, <strong>Move to…</strong>
 and <strong>Delete…</strong>. A team folder’s server that may not be changed from here (not trusted,
 read-only, out of reach) offers only what opens or pins it or shows its figures, and <strong>View…</strong>
-in a read-only folder.</li>
-<li><strong>Moving</strong>: <strong>Move to…</strong> picks a folder, your personal folder’s or a team folder’s you trust
+in a read-only folder.</p>
+<figure class="clip not-content" data-clip="ssh/connections-menu" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-menu-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-menu-dark.webp" alt="A right click on a server of the tree opens its menu: Open, Open files, Start forwards, Pin, Show CPU, memory and disk, Edit…, Duplicate, Move to… and Delete…." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-menu-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-menu-light.webp" alt="A right click on a server of the tree opens its menu: Open, Open files, Start forwards, Pin, Show CPU, memory and disk, Edit…, Duplicate, Move to… and Delete…." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
+</li>
+<li>
+<p><strong>Moving</strong>: <strong>Move to…</strong> picks a folder, your personal folder’s or a team folder’s you trust
 and may save in; the server’s file moves there and takes that folder’s defaults. A personal
 server can also be dragged onto a personal folder, or onto the tree’s empty space for the top.
 What named it by its place follows it, by the rules of <a href="#what-follows-a-server-that-moves">a folder that
-moves</a>.</li>
-<li><strong>Deleting</strong> asks first: the server is removed and its file deleted, with its saved password and
+moves</a>.</p>
+</li>
+<li>
+<p><strong>Deleting</strong> asks first: the server is removed and its file deleted, with its saved password and
 what agents could do on it. It cannot be undone. It is refused, naming them, while a cluster is
-reached through the server.</li>
-<li><strong>Choosing several servers</strong>: Ctrl+click (⌘+click on macOS) adds a server to the ones chosen,
+reached through the server.</p>
+</li>
+<li>
+<p><strong>Choosing several servers</strong>: Ctrl+click (⌘+click on macOS) adds a server to the ones chosen,
 with the one selected before, or takes it away; Shift+click chooses every server from the last
 one clicked to this one. The menu of any of them <a href="#opening-several-servers-at-once">opens them all at
 once</a>. A plain click chooses one again. Enter, dragging and a
-server’s other actions still act on the row in focus.</li>
-<li><strong>A folder’s menu</strong> (the same ways) expands or collapses it, <a href="#opening-several-servers-at-once">opens its servers at
+server’s other actions still act on the row in focus.</p>
+</li>
+<li>
+<p><strong>A folder’s menu</strong> (the same ways) expands or collapses it, <a href="#opening-several-servers-at-once">opens its servers at
 once</a>, puts the ones already open in an input group (<strong>Put its
 open sessions in an input group</strong>, see <a href="/ssh/docs/guide/workspace/#typing-in-several-sessions-at-once">Terminal and
 workspace</a>), runs a command on them (<strong>Run a
 command on its servers…</strong>, see <a href="/ssh/docs/guide/workspace/#running-a-command-on-several-servers">Terminal and
 workspace</a>), shows or hides their CPU, memory
 and disk, and holds <strong>New folder…</strong>, <strong>Edit defaults…</strong>, <strong>Rename…</strong>, <strong>Duplicate</strong>, <strong>Move
-to…</strong> and <strong>Delete…</strong>: see <a href="#managing-folders">Managing folders</a>.</li>
-<li><strong>Keys</strong>, with the tree focused: ↑ ↓ Home End select; → opens a folder, then goes into it;
+to…</strong> and <strong>Delete…</strong>: see <a href="#managing-folders">Managing folders</a>.</p>
+</li>
+<li>
+<p><strong>Keys</strong>, with the tree focused: ↑ ↓ Home End select; → opens a folder, then goes into it;
 ← closes it, or goes to the folder above; Enter opens; F2 edits a server and renames a
 folder; Delete deletes either, after its confirmation; the menu key or Shift+F10 opens the row’s menu; Escape cancels a drag.
 Shift+↑ ↓ (Home End) choose every server from the anchor to the row; Ctrl+↑ ↓ (⌘ on macOS)
-move without changing what is chosen, and Ctrl+Space adds or takes away the server in focus.</li>
+move without changing what is chosen, and Ctrl+Space adds or takes away the server in focus.</p>
+</li>
 </ul>
 <p>With <strong>Settings → Appearance → The connection tree follows the active tab</strong> on, the server of
 the session in front is selected in the tree and scrolled into view.</p>
@@ -107,11 +122,13 @@ authentication</a>), <strong>Open team folder…</strong> (<a href="/ssh/docs/gu
 connection</strong>, holds <strong>Import from OpenSSH…</strong>, <strong>Import from PuTTY…</strong>, <strong>Import from WinSSHTerm…</strong>,
 <strong>New folder…</strong>, <strong>New cluster…</strong> (<a href="/ssh/docs/guide/containers/#cluster-entries">Containers</a>) and <strong>Quick
 connect</strong>.</p>
+<figure class="clip not-content" data-clip="ssh/connections-new" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-new-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-new-dark.webp" alt="The arrow beside the New connection… button, at the top of the side panel, opens a menu: Import from OpenSSH…, Import from PuTTY…, Import from WinSSHTerm…, New folder…, New cluster… and Quick connect." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-new-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-new-light.webp" alt="The arrow beside the New connection… button, at the top of the side panel, opens a menu: Import from OpenSSH…, Import from PuTTY…, Import from WinSSHTerm…, New folder…, New cluster… and Quick connect." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <div class="sl-heading-wrapper level-h2"><h2 id="finding-a-server">Finding a server</h2><a class="sl-anchor-link" href="#finding-a-server"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Finding a server”</span></a></div>
 <p>Type in <strong>Filter the connections</strong> (<strong>Ctrl+Shift+E</strong> puts the focus there from anywhere, a
 terminal included). Each word must match; a plain word is looked for in the
 name, host, folder, tags and description, and a word with a field’s name before a colon looks
 in that field alone:</p>
+<figure class="clip not-content" data-clip="ssh/connections-filter" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-filter-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-filter-dark.webp" alt="Filter the connections is the field over the tree. With env:prod typed in it, the tree shows only the two production servers." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-filter-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-filter-light.webp" alt="Filter the connections is the field over the tree. With env:prod typed in it, the tree shows only the two production servers." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <table>
 <thead>
 <tr>
@@ -152,6 +169,7 @@ the servers shown</strong>, opens every match at once.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="opening-several-servers-at-once">Opening several servers at once</h2><a class="sl-anchor-link" href="#opening-several-servers-at-once"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Opening several servers at once”</span></a></div>
 <p>A folder’s menu (with the folders inside it), the menu of the servers chosen, and <strong>Open the
 servers shown</strong> beside the filter each have three ways to open all of theirs:</p>
+<figure class="clip not-content" data-clip="ssh/connections-open-all" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-open-all-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-open-all-dark.webp" alt="A right click on a folder of the tree opens its menu: Open all as tabs, Open all as a grid and Open all as a grid, typing into all are near the top." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-open-all-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-open-all-light.webp" alt="A right click on a folder of the tree opens its menu: Open all as tabs, Open all as a grid and Open all as a grid, typing into all are near the top." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <ul>
 <li><strong>Open all as tabs</strong>, a tab for each;</li>
 <li><strong>Open all as a grid</strong>, a pane for each in one tab;</li>
@@ -177,11 +195,13 @@ complete rules.</p>
 <p><strong>Edit defaults…</strong>, in a folder’s menu, opens them in the server editor’s own fields, without
 those only a server has (its name, host and certificate). <strong>Save defaults</strong> writes the
 folder’s <code dir="auto">_folder.toml</code> and keeps whatever else it says.</p>
+<figure class="clip not-content" data-clip="ssh/connections-defaults" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-defaults-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-defaults-dark.webp" alt="A right click on a folder of the tree opens its menu, where Edit defaults… is below New folder…." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-defaults-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-defaults-light.webp" alt="A right click on a folder of the tree opens its menu, where Edit defaults… is below New folder…." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>The server editor says, for each value the server does not set itself, which file it comes
 from (<strong>From …</strong>). A tab where the server sets nothing of its own says <strong>Inherited or default
 values</strong> at its top.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="managing-folders">Managing folders</h3><a class="sl-anchor-link" href="#managing-folders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Managing folders”</span></a></div>
 <p>A folder is a directory under <code dir="auto">servers/</code>, with an optional <code dir="auto">_folder.toml</code>. From the tree:</p>
+<figure class="clip not-content" data-clip="ssh/connections-folders" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-folders-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-folders-dark.webp" alt="A right click on a folder of the tree opens its menu. New folder…, Edit defaults…, Rename…, Duplicate, Move to… and Delete… are its last options." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-folders-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-folders-light.webp" alt="A right click on a folder of the tree opens its menu. New folder…, Edit defaults…, Rename…, Duplicate, Move to… and Delete… are its last options." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <ul>
 <li><strong>New folder…</strong> makes one: in <strong>New connection…</strong>’s arrow, at the top of your personal
 connections; in a folder’s menu, inside it; in a team folder’s menu, at its top.</li>
@@ -222,7 +242,7 @@ fields in has no tab: a Telnet server has no <strong>Authentication</strong>, <s
 a local shell has only <strong>General</strong>, <strong>Terminal</strong> and <strong>Tools</strong>. The editor keeps its size
 whatever the tab; a long tab scrolls. When <strong>Add connection</strong> or <strong>Save connection</strong> finds a
 field to change, the editor shows that field’s tab and puts the cursor in it.</p>
-<p><img alt="The server editor" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-editor-light.ByV1Ec9__2s3SP0.webp"> <img alt="The server editor" loading="lazy" decoding="async" width="1280" height="800" src="/ssh/docs/_astro/guide__images__connections-editor-dark.CpX4Ak_z_1Ibaas.webp"></p>
+<figure class="clip not-content" data-clip="ssh/connections-editor" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-editor-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-editor-dark.webp" alt="New connection…, at the top of the side panel, opens the editor. Its sections are tabs under its title: General, Authentication, Route, Terminal, Session, Files, Forwards and Tools." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-editor-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-editor-light.webp" alt="New connection…, at the top of the side panel, opens the editor. Its sections are tabs under its title: General, Authentication, Route, Terminal, Session, Files, Forwards and Tools." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <ul>
 <li><strong>General:</strong> <strong>Save in</strong> (for a new server: <strong>Personal</strong>, or a team folder you trust and may
 save in), <strong>Name</strong> (empty, the host is used), <strong>Description</strong>, <strong>Tags</strong> (separated by commas),
@@ -263,6 +283,7 @@ file, keeping its comments and whatever else it says; a change is a small diff.<
 start, one per line, each followed by Enter: opening the server, or <strong>Reconnect</strong>. They wait until
 the shell has shown its prompt. Nothing else sends them: not a tab that moves to another window, nor
 one restored that you have not connected.</p>
+<figure class="clip not-content" data-clip="ssh/connections-login-commands" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-login-commands-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-login-commands-dark.webp" alt="Edit… in a server’s menu in the tree, then the Session tab: Login commands is the third field, below Command and Start directory." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-login-commands-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-login-commands-light.webp" alt="Edit… in a server’s menu in the tree, then the Session tab: Login commands is the third field, below Command and Start directory." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>A folder can give them to every server below it; a server that lists its own does not send the
 folder’s. They are written in the server’s file, so never put a password in one. <code dir="auto">$$</code> writes a <code dir="auto">$</code>
 before a <code dir="auto">{</code>: a shell’s <code dir="auto">${PATH}</code> is written <code dir="auto">$${PATH}</code>, while its <code dir="auto">$HOME</code> is written as it is.</p>
@@ -291,6 +312,7 @@ defines does not open, and the tree says which name is unknown.</p>
 under <strong>Pinned and recent servers</strong>; they hide while the filter has words. <strong>Pin</strong> and <strong>Unpin</strong>,
 in a server’s menu, keep one there. Enter or a double click opens one, and its menu is the
 server’s own. A team folder’s server with changes to review shows the review first.</p>
+<figure class="clip not-content" data-clip="ssh/connections-pin" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-pin-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-pin-dark.webp" alt="A right click on a server of the tree, then Pin: the server appears under Pinned, at the top of the side panel." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-pin-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-pin-light.webp" alt="A right click on a server of the tree, then Pin: the server appears under Pinned, at the top of the side panel." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>The same servers come first in the palette before anything is typed, and in the <strong>Servers</strong>
 menu at the left of the window’s title bar, which also has the whole tree. <strong>Servers menu</strong>, in
 the palette, opens it from the keyboard.</p>
@@ -301,6 +323,7 @@ of the side panel that opens a session without saving anything: type <code dir="
 away; it also goes once its session opens. For an SSH
 target, <strong>Legacy algorithms, for this session only</strong> turns them on for that one session; it
 goes back off once the session opens (<a href="/ssh/docs/guide/routes/#legacy-algorithms">Routes and authentication</a>).</p>
+<figure class="clip not-content" data-clip="ssh/connections-quick" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-quick-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-quick-dark.webp" alt="The arrow beside New connection…, then Quick connect, its last option: a field at the top of the side panel takes an address such as deploy@web-01." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-quick-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-quick-light.webp" alt="The arrow beside New connection…, then Quick connect, its last option: a field at the top of the side panel takes an address such as deploy@web-01." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>The session’s tab says that it is a quick connection and is not saved, with <strong>Save
 connection…</strong>, which opens the editor filled with what was typed.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="windows-servers">Windows servers</h2><a class="sl-anchor-link" href="#windows-servers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Windows servers”</span></a></div>
@@ -314,6 +337,7 @@ field is left empty. <strong>Read</strong> shows the servers and network profile
 everything <strong>Not imported</strong>, line by line. Nothing is written until <strong>Import N servers</strong>: the
 servers go to your personal folder’s <code dir="auto">servers/openssh/</code>, and each <code dir="auto">ProxyJump</code> becomes a network
 profile in <code dir="auto">tunnels/openssh/</code>. A file already there is kept, never replaced.</p>
+<figure class="clip not-content" data-clip="ssh/connections-import-openssh" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-import-openssh-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-import-openssh-dark.webp" alt="The arrow beside New connection…, then Import from OpenSSH…: a dialog with the file to read, ~/.ssh/config when it is empty, and Read to its right." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-import-openssh-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-import-openssh-light.webp" alt="The arrow beside New connection…, then Import from OpenSSH…: a dialog with the file to read, ~/.ssh/config when it is empty, and Read to its right." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>A host reached through a <code dir="auto">ProxyCommand</code> is not imported: an imported file never chooses a
 program to run. No password is imported. With no <code dir="auto">User</code>, a server logs in as <code dir="auto">${user.name}</code>,
 asked once. The command line does the same: <code dir="auto">spelaionssh import openssh [--write] [&lt;config&gt;]</code>.
@@ -325,6 +349,7 @@ registry, which the app does not read: open the registry editor, select
 <code dir="auto">.reg</code> file. On Linux and macOS, an empty field reads <code dir="auto">~/.putty/sessions</code>. <strong>Import from
 WinSSHTerm…</strong> reads WinSSHTerm’s <code dir="auto">connections.xml</code>, the one in <code dir="auto">Documents\WinSSHTerm\config</code>
 when the field is left empty, with its folders.</p>
+<figure class="clip not-content" data-clip="ssh/connections-import-others" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-import-others-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-import-others-dark.webp" alt="The arrow beside New connection… opens a menu: Import from PuTTY… and Import from WinSSHTerm… are its second and third options." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/connections-import-others-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/connections-import-others-light.webp" alt="The arrow beside New connection… opens a menu: Import from PuTTY… and Import from WinSSHTerm… are its second and third options." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <p>As with OpenSSH, <strong>Read</strong> shows what it found and a report of everything <strong>Not imported</strong>, and
 nothing is written until <strong>Import N servers</strong>: into <code dir="auto">servers/putty/</code> or <code dir="auto">servers/winsshterm/</code>, and
 each proxy or jump server becomes a network profile. A PuTTY session that jumps through another
@@ -338,6 +363,7 @@ same: <code dir="auto">spelaionssh import putty|winsshterm [--write] [&lt;file&g
 <p><strong>Settings → Connections → Move to another machine</strong> carries your personal servers, their
 folder files, the network profiles they name and their passwords to another computer, in one
 file encrypted with a passphrase of at least 12 characters.</p>
+<figure class="clip not-content" data-clip="ssh/settings-connections" data-pagefind-ignore><div class="clip-view"><picture class="clip-dark"><source media="(max-width: 36rem)" srcset="/clips/ssh/settings-connections-dark-phone.webp" width="1080" height="900"><img src="/clips/ssh/settings-connections-dark.webp" alt="Settings, at the bottom of the activity bar, then Connections: Move to another machine, with Export connections… and Import connections…, is the first option, and the others are below it." width="1440" height="882" loading="lazy" decoding="async"></picture><picture class="clip-light"><source media="(max-width: 36rem)" srcset="/clips/ssh/settings-connections-light-phone.webp" width="1080" height="900"><img src="/clips/ssh/settings-connections-light.webp" alt="Settings, at the bottom of the activity bar, then Connections: Move to another machine, with Export connections… and Import connections…, is the first option, and the others are below it." width="1440" height="882" loading="lazy" decoding="async"></picture></div><button type="button" class="clip-play">Play</button></figure>
 <ul>
 <li><strong>Export connections…</strong> asks where to write the file (such as <code dir="auto">D:\connections.spelaion-ssh</code>)
 and the passphrase twice. The passphrase is never kept: without it the file cannot be read.
