@@ -35,7 +35,8 @@
     const [events, shared] = await Promise.all([json(`/clips/${name}.json`), json(`/clips/${name.split("/")[0]}/shared.json`), engine()]);
     const fill = (value) => {
       if (typeof value === "string") {
-        if (!value.startsWith("shared:")) return value;
+        // A folder called "shared" is a text of the app, not a code.
+        if (!/^shared:[0-9a-f]{12}$/.test(value)) return value;
         if (!(value in shared)) throw new Error(`${name} needs ${value}`);
         return shared[value];
       }

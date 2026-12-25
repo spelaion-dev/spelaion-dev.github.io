@@ -1,0 +1,35 @@
+#!/bin/sh
+# Stands in for kubectl in the demo's servers: SpelaionSSH asks it for the clusters, the
+# namespaces and the pods, which are made up.
+item() { [ "$first" ] || printf ,; first=; cat; }
+list() { printf '{"items":['; first=1; "$1"; printf ']}\n'; }
+namespace() {
+  item <<JSON
+{"metadata":{"name":"$1"},"status":{"phase":"Active"}}
+JSON
+}
+# A deployment's pod: its hash, its own end, its phase and its containers as name=image.
+pod() {
+  name=$1 hash=$2 end=$3 phase=$4; shift 4
+  containers= statuses=
+  for c; do
+    containers="$containers${containers:+,}{\"name\":\"${c%%=*}\",\"image\":\"${c#*=}\"}"
+    statuses="$statuses${statuses:+,}{\"name\":\"${c%%=*}\",\"ready\":true,\"restartCount\":0,\"state\":{\"running\":{}}}"
+  done
+  item <<JSON
+{"metadata":{"name":"$name-$hash-$end","labels":{"pod-template-hash":"$hash"},"ownerReferences":[{"kind":"ReplicaSet","name":"$name-$hash","controller":true}]},"spec":{"containers":[$containers]},"status":{"phase":"$phase","containerStatuses":[$statuses]}}
+JSON
+}
+namespaces() { namespace default; namespace monitoring; namespace shop; }
+pods() {
+  pod shop-api 6c9f7d58b4 2xkqp Running api=shop/api:2026-12-21 proxy=envoyproxy/envoy:v1.36
+  pod shop-api 6c9f7d58b4 h8vzn Running api=shop/api:2026-12-21 proxy=envoyproxy/envoy:v1.36
+  pod shop-web 7d5b9c6f48 qwm4t Running web=nginx:1.29
+}
+none() { :; }
+case "$1 $2" in
+  "config get-contexts") printf 'shop-staging\nshop-test\n' ;;
+  "get namespaces") list namespaces ;;
+  "get pods") list pods ;;
+  *) list none ;;
+esac

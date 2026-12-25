@@ -5,6 +5,7 @@ RUN apk add --no-cache openssh bash nginx coreutils procps sudo iproute2-tc \
  && echo 'deploy ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/deploy
 COPY --from=keys id_demo.pub /home/deploy/.ssh/authorized_keys
 COPY --from=keys hostkey /etc/ssh/ssh_host_ed25519_key
+COPY --chmod=755 docker kubectl /usr/bin/
 COPY setup.sh /setup.sh
 RUN sh /setup.sh
 # DELAY makes the host answer later, as a far one does.
