@@ -171,10 +171,14 @@ export function placeClips(page, clips) {
     if (to < 0) to = lines.length;
     const find = (test) => lines.findIndex((l, i) => i >= from && i < to && test(l));
 
-    // The copy of docs/guide/images/x-dark.png that the page shows is guide__images__x-dark.png.
-    const picture = instead ? find((l) => /^\s*!\[/.test(l) && ['/', '__'].some((before) => l.includes(`${before}${instead}-dark.`))) : -1;
+    // The copy of docs/guide/images/x-dark.png that the page shows is guide__images__x-dark.png. Its
+    // two themes may be on a line each.
+    const shows = (l) => /^\s*!\[/.test(l) && ['/', '__'].some((before) => ['dark', 'light'].some((theme) => l.includes(`${before}${instead}-${theme}.`)));
+    const picture = instead ? find(shows) : -1;
     if (picture >= 0) {
-      lines.splice(picture, 1, clipFigure(clip, alt));
+      let end = picture + 1;
+      while (end < to && shows(lines[end])) end++;
+      lines.splice(picture, end - picture, clipFigure(clip, alt));
       continue;
     }
     if (instead) lost.push(`${clip}: no picture "${instead}", so it goes after the section's first paragraph`);

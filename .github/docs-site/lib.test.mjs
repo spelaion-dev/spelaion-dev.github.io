@@ -88,10 +88,12 @@ test('two clips after the same block keep their order', () => {
 test('a clip takes the place of the picture of the same thing', () => {
   // As the guide writes it, and as the page has it.
   for (const file of ['images/settings', '../../../assets/docs/guide__images__settings']) {
-    const md = `Intro.\n\n![S](${file}-light.png) ![S](${file}-dark.png)\n\n## A\n`;
-    const { page, lost } = placeClips(md, [{ clip: 'ssh/x', alt: 'Way', instead: 'settings' }]);
-    assert.equal(page, `Intro.\n\n${clipFigure('ssh/x', 'Way')}\n\n## A\n`);
-    assert.deepEqual(lost, []);
+    for (const between of [' ', '\n']) {
+      const md = `Intro.\n\n![S](${file}-light.png)${between}![S](${file}-dark.png)\n\n## A\n`;
+      const { page, lost } = placeClips(md, [{ clip: 'ssh/x', alt: 'Way', instead: 'settings' }]);
+      assert.equal(page, `Intro.\n\n${clipFigure('ssh/x', 'Way')}\n\n## A\n`);
+      assert.deepEqual(lost, []);
+    }
   }
 });
 

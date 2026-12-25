@@ -13,9 +13,9 @@ const site = join(here, "../..");
 
 /**
  * Records an app's clips, or only those named in the command. Each one starts from the window just
- * loaded and `ready`, does its `before` without recording and then its `act`. One that fails keeps
- * its published version, and all of them are named at the end. With --stills it only takes the still
- * pictures again, of the recordings there are.
+ * loaded and `ready` (which gets the clip), does its `before` without recording and then its `act`.
+ * One that fails keeps its published version, and all of them are named at the end. With --stills it
+ * only takes the still pictures again, of the recordings there are.
  */
 export async function clips(app, { open, ready, list }) {
   const asked = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
@@ -31,7 +31,7 @@ export async function clips(app, { open, ready, list }) {
       try {
         if (used) await page.reload();
         used = true;
-        await ready(page);
+        await ready(page, list[name]);
         await record(page, `${app}-${name}`, list[name]);
         if (!DRY) pack(app, name);
         done.push(name);

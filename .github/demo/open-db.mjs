@@ -3,14 +3,16 @@ import { cpSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { here, program, sleep, start, temporary } from "./lib.mjs";
 
-export async function open() {
+/** `more` gets the run's folder before the app starts, to add to it, and gives its own variables. */
+export async function open(more = () => ({})) {
   const { dir, remove } = temporary();
   const personal = join(dir, "personal");
   mkdirSync(personal);
   // The folder is opened from a copy, as the app may write in it.
   cpSync(join(here, "shop"), join(dir, "shop"), { recursive: true });
   const exe = program("SPELAIONDB_APP", "SpelaionDB/spelaion-desktop.exe");
-  const app = await start(exe, [join(dir, "shop")], { personal, state: dir, env: { KUBECONFIG: join(dir, "none") } }).catch(async (error) => { await remove(); throw error; });
+  const env = { KUBECONFIG: join(dir, "none"), ...more(dir) };
+  const app = await start(exe, [join(dir, "shop")], { personal, state: dir, env }).catch(async (error) => { await remove(); throw error; });
   return { ...app, close: async () => { await app.close(); await remove(); } };
 }
 

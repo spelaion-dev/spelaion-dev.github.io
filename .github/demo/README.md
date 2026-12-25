@@ -65,7 +65,7 @@ not to be used: it ends with the option marked, or with what it did in the tree.
 With the servers up (`node servers.mjs up`), from this folder:
 
 ```sh
-node clips-db.mjs                    # all of SpelaionDB's, about a minute
+node clips-db.mjs                    # all of SpelaionDB's, about 20 minutes
 node clips-ssh.mjs                   # all of SpelaionSSH's, about 3 minutes
 node clips-db.mjs explorer-plug      # only that one, or the ones you name
 node clips-db.mjs explorer-plug --dry      # its steps without recording: pictures in takes/
@@ -94,13 +94,22 @@ new build for it: the pages load the clips by name.
      the mark goes around the text of a line and not to the end of its box. Several options in a
      list are marked together.
    - `press`, `type`, `sleep` and `over`, for what happens after it, such as typing in a filter.
-   - For a setting of SpelaionSSH, `setting(category, option)` is all of it.
+   - For a setting of SpelaionSSH, `setting(category, option)` is all of it. SpelaionDB has also
+     `typeOf` for a connection type, `form` and `profile` for the forms of a connection and of a
+     network profile, and `menu` for the menu of a row of the explorer.
+   - In SpelaionDB's, `files` are files the clip needs in the run's folder, by their path there: a
+     connection of the person's own (`personal/`) or a change in the repository (`shop/`). `null`
+     takes one away. Before the next clip, all is as it was. What a clip leaves on in the app itself
+     (a filter, a setting) is for `ready` to put back.
 2. In [`../docs-site/clips-db.json` or `clips-ssh.json`](../docs-site/README.md#the-clips), say its
    page, its heading and the way to the option in words.
 3. Rehearse it with `--dry`, record it by its name, and look at its page on your computer: light and
    dark, wide and at 360 px.
 
-The names, connections and data in sight are those of `servers.mjs` and the two `open-*.mjs`.
+The names, connections and data in sight are those of `servers.mjs` and the two `open-*.mjs`, and for
+SpelaionDB's also those of `more-db.mjs`: another client's connections to import, a key with a
+passphrase, other programs' sessions for the monitor, and an AI agent. The agent is the `spelaiondb`
+command that comes with the app; `SPELAIONDB_CLI` names another one.
 Before you commit, look at each new still picture: `clean.mjs` finds your user and your folders, not
 everything a page of the app may read from your computer. SpelaionSSH's page of keys lists those of
 an SSH agent: its clip stops if there is one running.
