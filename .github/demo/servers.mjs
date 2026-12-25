@@ -32,7 +32,7 @@ async function up() {
   const host = (name, ...args) => run(name, "--hostname", name, ...args, NAME);
   host("bastion", "--publish", "127.0.0.1:25222:22", "--cap-add", "NET_ADMIN", "--env", "DELAY=60ms");
   host("jump-eu", "--cap-add", "NET_ADMIN", "--env", "DELAY=60ms");
-  for (const n of [1, 2, 3, 4]) host(`web-0${n}`);
+  for (const name of ["web-01", "web-02", "web-03", "web-04", "db-replica", "build"]) host(name);
   // One server is a release behind, which is what the demo finds out, and one runs nginx.
   docker("exec", `${NAME}-web-03`, "ln", "-sfn", "releases/2026-12-18", "/srv/shop/current");
   docker("exec", `${NAME}-web-01`, "nginx");

@@ -4,10 +4,11 @@ import { hostname, userInfo } from "node:os";
 
 /**
  * The run's own folder and the app's program, wherever they are on this computer: both in C:\work.
- * Some come with their \ doubled. clips.mjs also runs it inside the app's page.
+ * Some come with their \ doubled, or as in an address. clips.mjs also runs it inside the app's page.
  */
 export const shorten = (text) => text
   .replace(/(?:\\+\?\\+)?[A-Z]:[\\/]+[^"'<>|:*?\n]*?spelaion-demo-\w+[\\/]+(\w+)/gi, "C:\\work\\$1")
+  .replace(/[A-Z]%3A%5C[^"'<>\s]*?spelaion-demo-\w+/gi, "C%3A%5Cwork")
   .replace(/[A-Z]:[\\/]+Users[\\/]+[^\\/]+[\\/]+AppData[\\/]+Local[\\/]+(Spelaion(?:DB|SSH))/gi, "C:\\work\\$1");
 
 // The terminal writes its colors into the page instead of taking them from the theme: here each
