@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDB GUI client that reads the shell’s calls | SpelaionDB</title>
+  <meta name="description" content="A free, open-source MongoDB client: write db.orders.find({…}) as in the shell, see one row per document, and connect to your server through SSH tunnels.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17233f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://spelaion.dev/db/mongodb/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spelaion">
+  <meta property="og:title" content="MongoDB GUI client that reads the shell’s calls">
+  <meta property="og:description" content="A free, open-source MongoDB client: write db.orders.find({…}) as in the shell, see one row per document, and connect to your server through SSH tunnels.">
+  <meta property="og:image" content="https://spelaion.dev/og-db.png">
+  <meta property="og:image:alt" content="The SpelaionDB logo and name: an open-source database client with SSH tunnels and an MCP server for AI agents">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://spelaion.dev/db/mongodb/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header cave">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/logos/spelaion-dark.svg" alt="" width="32" height="32">
+        <span class="brand-name">Spelaion</span>
+      </a>
+      <div class="header-end">
+        <nav class="site-nav" aria-label="Main">
+          <a href="/db/"><span class="prefix">Spelaion</span>DB</a>
+          <a href="/ssh/"><span class="prefix">Spelaion</span>SSH</a>
+          <a class="wide" href="/changelog/">What’s new</a>
+          <a class="wide" href="https://github.com/spelaion-dev/spelaiondb">GitHub</a>
+        </nav>
+        <button class="look" type="button" aria-label="Switch between dark and light" hidden>
+          <svg class="ic moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="ic sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" data-engine="mongodb">
+    <div class="cave">
+      <section class="wrap product-hero">
+        <div class="intro">
+          <div>
+            <span class="status">Preview</span>
+            <h1>A MongoDB client for the calls you already write.</h1>
+            <p class="lead">
+              SpelaionDB is a free, open-source desktop client for MongoDB. Write <code>db.orders.find({…})</code> as in its shell and read the documents as rows, on a server of yours, behind a bastion or at an Atlas address.
+            </p>
+            <div class="actions">
+              <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                <span data-label>Download SpelaionDB</span>
+              </a>
+              <a class="button quiet" href="#connect">How to connect</a>
+            </div>
+            <p class="release" data-release="db" data-all="/db/#install"><a href="/db/#install">Every download</a></p>
+          </div>
+          <img class="mark" src="/logos/spelaiondb-dark.svg" alt="The SpelaionDB logo: a database whose top disc is a σ lit by a caver's lamp" width="144" height="144">
+        </div>
+      </section>
+
+      <figure class="shot">
+        <div class="wrap">
+          <div class="window">
+            <picture>
+              <source srcset="/clips/db/engines-atlas-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="/clips/db/engines-atlas-light.webp" width="1440" height="882" alt="The form of a new MongoDB connection in SpelaionDB, with its tabs for SSL, SSH and Kubernetes and the Host field marked">
+            </picture>
+          </div>
+          <figcaption>A new MongoDB connection. The address of an Atlas cluster goes in Host too.</figcaption>
+        </div>
+      </figure>
+    </div>
+
+    <section class="section" id="calls" aria-labelledby="calls-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="calls-title">The shell’s calls, read and not run</h2>
+          <ul class="points">
+            <li><strong>Find, aggregate, insert, update, delete</strong>And <code>countDocuments</code>, <code>distinct</code>, <code>createIndex</code> and the rest of the everyday ones, with <code>sort</code>, <code>limit</code>, <code>skip</code> and <code>hint</code> after a <code>find</code>.</li>
+            <li><strong>Your types, kept</strong><code>ObjectId</code>, <code>ISODate</code>, <code>NumberLong</code>, <code>Decimal128</code>, <code>UUID</code> and regular expressions are written as you know them.</li>
+            <li><strong>For everything else, the command</strong><code>db.runCommand({…})</code> sends any command the server has.</li>
+          </ul>
+        </div>
+        <div>
+          <pre class="terminal" role="group" aria-label="Queries in the editor">db.orders
+  .find({ status: "open", total: { $gt: 100 } })
+  .sort({ created: -1 })
+  .limit(50)
+
+db.orders.aggregate([
+  { $group: { _id: "$country", orders: { $sum: 1 } } }
+])
+
+db.orders.updateOne(
+  { _id: ObjectId("6571f0c2a4b1d2e3f4a5b6c7") },
+  { $set: { status: "sent" } }
+)</pre>
+          <p class="after">A call it does not know is refused with the place where it stopped reading, and is never sent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="documents" aria-labelledby="documents-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="documents-title">Documents, in a grid</h2>
+          <p>Collections are in the explorer, under their database. A double click opens the first 200 documents of one.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M3 14.8h18"/><path d="M9.5 9.5V20"/></svg>
+            <h3>One row per document</h3>
+            <p><code>_id</code> first, then its fields as columns. What does not fit in a column goes whole to a last one, so no field is lost.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M12 12h9"/></svg>
+            <h3>The nested part, readable</h3>
+            <p>Open the side panel on a cell to see an object or an array with its line breaks, and copy it or save it to a file.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>
+            <h3>An empty filter asks</h3>
+            <p><code>deleteMany({})</code>, <code>updateMany({}, …)</code> and <code>drop()</code> ask before they run, also when they are written as a <code>runCommand</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="support-title">What works on MongoDB</h2>
+          <p class="after">What SpelaionDB does on this engine in its latest release. How it is reached, its language, agents and plans come from <a href="/db/docs/reference/engines/">supported engines</a>, the list the app itself writes.</p>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>Reached by</strong><data data-fact="Reached by" value="network">Network</data>, on port <data data-fact="Port" value="27017">27017</data>. Tested with MongoDB 8.0 and FerretDB 2.</li>
+            <li><strong>Language</strong><data data-fact="Language" value="Not SQL">Its own, not SQL</data>: the calls of MongoDB’s shell.</li>
+            <li><strong>Read-only connections and AI agents</strong><data data-fact="Read-only and agents" value="no">No</data>. An agent cannot use a MongoDB connection.</li>
+            <li><strong>Writes by AI agents</strong><data data-fact="Agent writes" value="no">No</data>.</li>
+            <li><strong>Query plans in the plan view</strong><data data-fact="Agent plans" value="no">No</data>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="connect" aria-labelledby="connect-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="connect-title">Your server or Atlas</h2>
+          <ul class="points">
+            <li><strong>A server of yours</strong>Press +, pick MongoDB and type the host, the user and the password. Leave the user empty if it has no login.</li>
+            <li><strong>An Atlas address</strong>Write it in Host, starting with <code>mongodb+srv://</code>, with the user and the password in their own fields. TLS is always on, and the certificate is checked.</li>
+            <li><strong>Behind a bastion</strong>In the SSH tab, choose the tunnel. It works for an Atlas address too, and the certificate is still checked against the server’s own name.</li>
+          </ul>
+        </div>
+        <div>
+          <pre class="terminal" role="group" aria-label="A MongoDB connection as a file"><span class="dim"># .spelaion/connections/catalog.toml</span>
+schema_version = 1
+name = "Catalog"
+engine = "mongodb"
+host = "mongodb+srv://shop.example.mongodb.net"
+database = "catalog"
+user = "reader"
+tunnel = "bastion"
+password = { secret = "keychain" }</pre>
+          <p class="after">Details of these addresses are in <a href="/db/docs/guide/connections-document-stores/">the guide</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="not-yet" aria-labelledby="not-yet-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="not-yet-title">Not there yet</h2>
+          <p>Better to know before you download it.</p>
+        </div>
+        <ul class="next">
+          <li>A real Atlas cluster has not been tested yet, only a copy of how it answers. If yours fails, <a href="https://github.com/spelaion-dev/spelaiondb/issues">tell us</a>.</li>
+          <li>JavaScript: no variables, loops or functions in the editor.</li>
+          <li data-no="Read-only and agents|Agent writes|Agent plans">Read-only connections, AI agents and plans in the plan view.</li>
+          <li>Changing a document in the grid. Write an <code>updateOne</code>.</li>
+          <li>Following a replica set: it connects to the one member you name, or to one of those Atlas lists.</li>
+          <li>Logging in with a certificate, Kerberos, LDAP or AWS IAM. It uses a user and a password.</li>
+          <li>Atlas addresses through Kubernetes.</li>
+          <li>Bringing your MongoDB connections from another client.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="download-title">Download</h2>
+          <p>For Windows, macOS and Linux. MongoDB support comes in the installer.</p>
+        </div>
+        <div class="actions">
+          <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-label>Download SpelaionDB</span>
+          </a>
+          <a class="button quiet" href="/db/#install">Every download</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="The rest of SpelaionDB">
+      <div class="wrap">
+        <a class="sibling" href="/db/">
+          <picture>
+            <source srcset="/logos/spelaiondb-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="/logos/spelaiondb-light.svg" alt="" width="56" height="56" loading="lazy">
+          </picture>
+          <div>
+            <strong>SpelaionDB</strong>
+            <span>MongoDB and more than 50 other engines, in one window.</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Spelaion, from σπήλαιον, Greek for “cave”. Free and open source under the Apache License 2.0. Not affiliated with the makers of the databases it connects to: their names belong to their owners.</span>
+      <nav aria-label="Footer">
+        <a href="/db/">SpelaionDB</a>
+        <a href="/ssh/">SpelaionSSH</a>
+        <a href="/db/docs/">Documentation</a>
+        <a href="/changelog/">What’s new</a>
+        <a href="https://github.com/spelaion-dev">GitHub</a>
+        <a href="https://ko-fi.com/spelaion">Support the project</a>
+        <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/download.js" defer></script>
+</body>
+</html>

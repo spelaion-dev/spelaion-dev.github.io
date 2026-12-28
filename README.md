@@ -3,13 +3,14 @@
 The website of [Spelaion](https://spelaion.dev): a home page where its two apps play, a page for
 each one, [SpelaionDB](https://github.com/spelaion-dev/spelaiondb) at `/db/` and
 [SpelaionSSH](https://github.com/spelaion-dev/spelaionssh) at `/ssh/`, with download links for its
-latest release, their documentation at `/db/docs/` and `/ssh/docs/`, and the JSON schemas of
-SpelaionDB's configuration files.
+latest release, a page for some of the engines SpelaionDB opens (`/db/clickhouse/`…), their
+documentation at `/db/docs/` and `/ssh/docs/`, and the JSON schemas of SpelaionDB's configuration
+files.
 
 - Plain HTML and CSS, with no build step except for the docs (below), served by GitHub Pages at
   `spelaion.dev` (`CNAME`). To see it on your computer: `python3 -m http.server` in this folder.
-- The home page and What's new (`/changelog/`) use `assets/home.css`; `/db/`, `/ssh/` and the 404
-  page, `assets/site.css`. The look follows the apps' own UI guidelines (`docs/ui-guidelines.md`
+- The home page and What's new (`/changelog/`) use `assets/home.css`; `/db/`, its engine pages,
+  `/ssh/` and the 404 page, `assets/site.css`. The look follows the apps' own UI guidelines (`docs/ui-guidelines.md`
   in each app's repository): the system font, two weights, small corners, neutral surfaces and
   the lamp's amber as the one accent, with the colors the apps give to code.
 - All the content of the home page is in `index.html`, so it is there without JavaScript too. The
@@ -52,9 +53,30 @@ SpelaionDB's configuration files.
   (`.github/workflows/docs.yml`), every day when there is something new; run it by hand from the
   Actions tab to publish at once. They are never edited here: see
   [`.github/docs-site/README.md`](.github/docs-site/README.md).
+- `/db/clickhouse/`, `/db/oracle/`, `/db/duckdb/`, `/db/redis/`, `/db/mongodb/` and `/db/trino/`
+  are for people who search for a client for that database: see "Engine pages" below.
 - `robots.txt` lets every crawler in and points to `sitemap.xml`, which lists the pages, and to
   the docs' own sitemaps, which are generated. Update a page's `<lastmod>` when it changes, and
   add a `<url>` for any new page.
+
+## Engine pages
+
+Each one is written by hand in `db/<id>/index.html`, where `<id>` is the engine's in SpelaionDB's
+[engine reference](https://spelaion.dev/db/docs/reference/engines/). It is about looking for a
+client: what the app does on that engine, a picture, how to connect, what is not there yet and the
+download. How to do each thing stays in the docs, which the page links to, so the two do not
+answer the same search.
+
+- A page says something of its own: if only the name would change, it is not worth having.
+- What comes from the reference is marked in the page, and
+  `python3 .github/scripts/check_engine_pages.py` fails when they differ, when a page is missing
+  from `sitemap.xml` or from the list of engines of `/db/`, or when a file it shows does not
+  exist. Its first lines say how to mark a page. Run it after a release of SpelaionDB, and with
+  `--reference <spelaiondb>/docs/reference/engines.md` before one. Its tests:
+  `python3 -m unittest discover .github/scripts`.
+- The pictures are of the app on that engine, never on another one: `screenshot.webp`, beside the
+  page. MongoDB's is a still of the docs' clips. Trino has none yet.
+- Name the engines, without their logos, and compare the app with no other client.
 
 ## Brand
 
