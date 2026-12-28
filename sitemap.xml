@@ -6,7 +6,31 @@
   </url>
   <url>
     <loc>https://spelaion.dev/db/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spelaion.dev/db/clickhouse/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spelaion.dev/db/oracle/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spelaion.dev/db/duckdb/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spelaion.dev/db/redis/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spelaion.dev/db/mongodb/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spelaion.dev/db/trino/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://spelaion.dev/ssh/</loc>

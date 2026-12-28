@@ -143,6 +143,8 @@ li { text-wrap: pretty; }
 
 /* Product pages. */
 .product-hero { padding-top: 3.5rem; padding-bottom: 0; }
+/* An engine page with no picture under it. */
+.product-hero:last-child { padding-bottom: 4rem; }
 .product-hero .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: end; }
 .product-hero .mark { width: 9rem; height: 9rem; }
 .product-hero h1 { margin-top: 1.25rem; font-size: clamp(2.1rem, 5.2vw, 3.9rem); line-height: 1.04; letter-spacing: -.03em; max-width: 46rem; }

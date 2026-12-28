@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickHouse GUI client for Windows, macOS and Linux | SpelaionDB</title>
+  <meta name="description" content="A free, open-source ClickHouse client: query plans with their indexes, imports that land whole or not at all, reads the server keeps read-only, and SSH tunnels.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17233f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://spelaion.dev/db/clickhouse/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spelaion">
+  <meta property="og:title" content="ClickHouse GUI client for Windows, macOS and Linux">
+  <meta property="og:description" content="A free, open-source ClickHouse client: query plans with their indexes, imports that land whole or not at all, reads the server keeps read-only, and SSH tunnels.">
+  <meta property="og:image" content="https://spelaion.dev/og-db.png">
+  <meta property="og:image:alt" content="The SpelaionDB logo and name: an open-source database client with SSH tunnels and an MCP server for AI agents">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://spelaion.dev/db/clickhouse/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header cave">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/logos/spelaion-dark.svg" alt="" width="32" height="32">
+        <span class="brand-name">Spelaion</span>
+      </a>
+      <div class="header-end">
+        <nav class="site-nav" aria-label="Main">
+          <a href="/db/"><span class="prefix">Spelaion</span>DB</a>
+          <a href="/ssh/"><span class="prefix">Spelaion</span>SSH</a>
+          <a class="wide" href="/changelog/">What’s new</a>
+          <a class="wide" href="https://github.com/spelaion-dev/spelaiondb">GitHub</a>
+        </nav>
+        <button class="look" type="button" aria-label="Switch between dark and light" hidden>
+          <svg class="ic moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="ic sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" data-engine="clickhouse">
+    <div class="cave">
+      <section class="wrap product-hero">
+        <div class="intro">
+          <div>
+            <span class="status">Preview</span>
+            <h1>A ClickHouse client that knows there is no undo.</h1>
+            <p class="lead">
+              SpelaionDB is a free, open-source desktop app for ClickHouse: browse its databases, run SQL, read query plans and load files, through your bastions if the server is behind them.
+            </p>
+            <div class="actions">
+              <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                <span data-label>Download SpelaionDB</span>
+              </a>
+              <a class="button quiet" href="#connect">How to connect</a>
+            </div>
+            <p class="release" data-release="db" data-all="/db/#install"><a href="/db/#install">Every download</a></p>
+          </div>
+          <img class="mark" src="/logos/spelaiondb-dark.svg" alt="The SpelaionDB logo: a database whose top disc is a σ lit by a caver's lamp" width="144" height="144">
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="clickhouse" aria-labelledby="clickhouse-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="clickhouse-title">Made for how ClickHouse works</h2>
+          <p>It has no transaction to roll back, and one <code>ALTER</code> can drop or rewrite months of data. The app counts on that.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M3 14.8h18"/><path d="M9.5 9.5V20"/></svg>
+            <h3>Imports that land whole</h3>
+            <p>A CSV, TSV, JSON or Excel file loads into a table apart, put in place in one step at the end. If it fails or you cancel, nothing has changed.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4"/><path d="M6 16v-4h12v4"/></svg>
+            <h3>Plans with their indexes</h3>
+            <p>See the steps of a query as a tree or a graph, and how many parts and granules each index left out of the read.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>
+            <h3>An ALTER can ask first</h3>
+            <p>Dropping or replacing a partition, a new TTL, or a mutation that matches every row asks before it runs, as a <code>DROP TABLE</code> does.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agents" aria-labelledby="agents-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="agents-title">Let an agent read, and only read</h2>
+          <ul class="points">
+            <li><strong>The server keeps it read-only</strong>What an agent runs goes in a session with ClickHouse’s own <code>readonly</code> setting, so a write is refused by the server too.</li>
+            <li><strong>No way out through a function</strong>Table functions that read files, URLs, buckets or other servers are refused, and so is any function that is not on the list.</li>
+            <li><strong>Every call recorded</strong>What the agent asked, run or refused, is kept on your computer.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="window">
+            <img src="/db/clickhouse/screenshot.webp" width="758" height="475" alt="The options of a new ClickHouse connection in SpelaionDB: “Expose to AI agents” is ticked and “Agents can” says “Only read”, because writes from agents are not available for this engine yet" loading="lazy">
+          </div>
+          <p class="after">The options of a ClickHouse connection. How to set up your agent is in <a href="/db/docs/guide/mcp/">the guide</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="support-title">What works on ClickHouse</h2>
+          <p class="after">What SpelaionDB does on this engine in its latest release. How it is reached, its language, agents and plans come from <a href="/db/docs/reference/engines/">supported engines</a>, the list the app itself writes.</p>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>Reached by</strong><data data-fact="Reached by" value="network">Network</data>: ClickHouse’s HTTP interface, on port <data data-fact="Port" value="8123">8123</data> or the one your server uses for HTTPS.</li>
+            <li><strong>Language</strong><data data-fact="Language" value="Own dialect">SQL, in its own dialect</data>, heredocs and <code>#</code> comments included. The editor suggests ClickHouse’s functions with their exact case.</li>
+            <li><strong>Read-only connections and AI agents</strong><data data-fact="Read-only and agents" value="yes">Yes</data>.</li>
+            <li><strong>Writes by AI agents</strong><data data-fact="Agent writes" value="no">No</data>. You can write; they cannot.</li>
+            <li><strong>Query plans</strong><data data-fact="Agent plans" value="yes">Yes</data>, for you and for agents. Estimated ones: the query does not run.</li>
+            <li><strong>Search in the data</strong>Yes, across the tables you choose.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="connect" aria-labelledby="connect-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="connect-title">Connect, bastions included</h2>
+          <ul class="points">
+            <li><strong>Add it</strong>Press +, pick ClickHouse and type the host, the user and the password. Without a user it logs in as <code>default</code>.</li>
+            <li><strong>Say how to reach it</strong>In the SSH tab, choose a tunnel through one bastion or several, a SOCKS or HTTP proxy, or AWS SSM. A server in Kubernetes has its own tab.</li>
+            <li><strong>Test it</strong>“Test connection” goes step by step, says which one failed and writes nothing.</li>
+          </ul>
+        </div>
+        <div>
+          <pre class="terminal" role="group" aria-label="A ClickHouse connection as a file"><span class="dim"># .spelaion/connections/warehouse.toml</span>
+schema_version = 1
+name = "Warehouse"
+engine = "clickhouse"
+host = "clickhouse.internal"
+port = 8123
+user = "analyst"
+database = "events"
+tunnel = "bastion"
+read_only = true
+password = { secret = "keychain" }</pre>
+          <p class="after">That is the whole connection: a file your team shares through git, with no password in it. <a href="/db/docs/guide/connections-tunnels/">Tunnels</a> are files too.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="not-yet" aria-labelledby="not-yet-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="not-yet-title">Not there yet</h2>
+          <p>Better to know before you download it.</p>
+        </div>
+        <ul class="next">
+          <li data-no="Agent writes">Writes by AI agents.</li>
+          <li>Editing rows in the grid: ClickHouse has no transaction to apply the changes in.</li>
+          <li>Adding a file’s rows to a table that already exists. Import it as a new table, then run your own <code>INSERT … SELECT</code>.</li>
+          <li>Importing into a database that is not <code>Atomic</code>.</li>
+          <li>Plans measured while the query runs, with times.</li>
+          <li>Logging in with a client certificate, and the native protocol of port 9000.</li>
+          <li>Bringing your ClickHouse connections from another client.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="download-title">Download</h2>
+          <p>For Windows, macOS and Linux. ClickHouse support comes in the installer.</p>
+        </div>
+        <div class="actions">
+          <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-label>Download SpelaionDB</span>
+          </a>
+          <a class="button quiet" href="/db/#install">Every download</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="The rest of SpelaionDB">
+      <div class="wrap">
+        <a class="sibling" href="/db/">
+          <picture>
+            <source srcset="/logos/spelaiondb-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="/logos/spelaiondb-light.svg" alt="" width="56" height="56" loading="lazy">
+          </picture>
+          <div>
+            <strong>SpelaionDB</strong>
+            <span>ClickHouse and more than 50 other engines, in one window.</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Spelaion, from σπήλαιον, Greek for “cave”. Free and open source under the Apache License 2.0. Not affiliated with the makers of the databases it connects to: their names belong to their owners.</span>
+      <nav aria-label="Footer">
+        <a href="/db/">SpelaionDB</a>
+        <a href="/ssh/">SpelaionSSH</a>
+        <a href="/db/docs/">Documentation</a>
+        <a href="/changelog/">What’s new</a>
+        <a href="https://github.com/spelaion-dev">GitHub</a>
+        <a href="https://ko-fi.com/spelaion">Support the project</a>
+        <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/download.js" defer></script>
+</body>
+</html>

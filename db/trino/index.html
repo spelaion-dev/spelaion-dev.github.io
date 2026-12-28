@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trino client for Windows, macOS and Linux | SpelaionDB</title>
+  <meta name="description" content="A free, open-source desktop client for Trino and Presto: every catalog in one tree, SQL across them, and SSH tunnels or Kubernetes to reach them.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17233f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://spelaion.dev/db/trino/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spelaion">
+  <meta property="og:title" content="Trino client for Windows, macOS and Linux">
+  <meta property="og:description" content="A free, open-source desktop client for Trino and Presto: every catalog in one tree, SQL across them, and SSH tunnels or Kubernetes to reach them.">
+  <meta property="og:image" content="https://spelaion.dev/og-db.png">
+  <meta property="og:image:alt" content="The SpelaionDB logo and name: an open-source database client with SSH tunnels and an MCP server for AI agents">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://spelaion.dev/db/trino/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header cave">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/logos/spelaion-dark.svg" alt="" width="32" height="32">
+        <span class="brand-name">Spelaion</span>
+      </a>
+      <div class="header-end">
+        <nav class="site-nav" aria-label="Main">
+          <a href="/db/"><span class="prefix">Spelaion</span>DB</a>
+          <a href="/ssh/"><span class="prefix">Spelaion</span>SSH</a>
+          <a class="wide" href="/changelog/">What’s new</a>
+          <a class="wide" href="https://github.com/spelaion-dev/spelaiondb">GitHub</a>
+        </nav>
+        <button class="look" type="button" aria-label="Switch between dark and light" hidden>
+          <svg class="ic moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="ic sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" data-engine="trino" data-also="presto">
+    <div class="cave">
+      <section class="wrap product-hero">
+        <div class="intro">
+          <div>
+            <span class="status">Preview</span>
+            <h1>A desktop client for every catalog behind Trino.</h1>
+            <p class="lead">
+              SpelaionDB is a free, open-source app that shows Trino’s catalogs, schemas and tables in one tree and runs your SQL across them, also when the coordinator is inside a cluster or behind a bastion. Presto works the same way.
+            </p>
+            <div class="actions">
+              <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                <span data-label>Download SpelaionDB</span>
+              </a>
+              <a class="button quiet" href="#connect">How to connect</a>
+            </div>
+            <p class="release" data-release="db" data-all="/db/#install"><a href="/db/#install">Every download</a></p>
+          </div>
+          <img class="mark" src="/logos/spelaiondb-dark.svg" alt="The SpelaionDB logo: a database whose top disc is a σ lit by a caver's lamp" width="144" height="144">
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="catalogs" aria-labelledby="catalogs-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="catalogs-title">One tree, many databases</h2>
+          <ul class="points">
+            <li><strong>Catalogs, schemas, tables</strong>The explorer has Trino’s three levels. Open a table to page through its rows, or read its definition.</li>
+            <li><strong>A session that lasts</strong><code>USE</code> and <code>SET SESSION</code> hold for the next statements of the tab, as they do in Trino’s own command line.</li>
+            <li><strong>Cancel means cancel</strong>Stopping a query tells the coordinator to stop it, so it does not go on using the cluster.</li>
+          </ul>
+        </div>
+        <div>
+          <pre class="terminal" role="group" aria-label="A query across two catalogs"><span class="dim">-- Orders in PostgreSQL, visits in the data lake</span>
+select o.country, count(*) as visits
+from postgresql.public.orders as o
+join hive.web.visits as v on v.order_id = o.id
+where v.day >= date '2026-12-01'
+group by o.country
+order by visits desc;</pre>
+          <p class="after">The editor suggests Trino’s functions as you type, and the results sort, filter and export like any other.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="read-only" aria-labelledby="read-only-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="read-only-title">Read-only behind every catalog</h2>
+          <p>A catalog can be a production database with another name. Agents, and exports, only read.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Trino itself refuses</h3>
+            <p>What an agent runs goes in a read-only transaction, which Trino enforces whatever the catalog is, and which is always rolled back.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4-6 3-11 6.8"/></svg>
+            <h3>No side door</h3>
+            <p><code>query</code> and <code>raw_query</code>, the functions that hand text to the database behind a catalog, are refused there.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>
+            <h3>And for your own mistakes</h3>
+            <p>A read-only connection stops a write before it is sent. On the others, a <code>DROP</code> or a <code>DELETE</code> without <code>WHERE</code> asks first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="support-title">What works on Trino</h2>
+          <p class="after">What SpelaionDB does on this engine in its latest release. How it is reached, its language, agents and plans come from <a href="/db/docs/reference/engines/">supported engines</a>, the list the app itself writes.</p>
+        </div>
+        <div>
+          <ul class="points">
+            <li><strong>Reached by</strong><data data-fact="Reached by" value="network">Network</data>, on port <data data-fact="Port" value="8080">8080</data> or the one your coordinator uses for HTTPS.</li>
+            <li><strong>Language</strong><data data-fact="Language" value="Own dialect">SQL, in its own dialect</data>, the same for Trino and Presto.</li>
+            <li><strong>Read-only connections and AI agents</strong><data data-fact="Read-only and agents" value="yes">Yes</data>.</li>
+            <li><strong>Writes by AI agents</strong><data data-fact="Agent writes" value="no">No</data>. What you can write depends on each catalog.</li>
+            <li><strong>Query plans for AI agents</strong><data data-fact="Agent plans" value="no">No</data>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="connect" aria-labelledby="connect-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="title" id="connect-title">Reach the coordinator</h2>
+          <ul class="points">
+            <li><strong>Say who you are</strong>Press +, pick Trino and type the host and a user name. A password is sent only over TLS, as Trino asks.</li>
+            <li><strong>Start where you work</strong>In Database, write a catalog, or a catalog and a schema: <code>hive.web</code>. Empty, you start with all of them.</li>
+            <li><strong>In a cluster</strong>In the Kubernetes tab, pick the context, the namespace and the service: the app runs <code>kubectl port-forward</code> with your own sign-in. For a bastion, use the SSH tab.</li>
+          </ul>
+        </div>
+        <div>
+          <pre class="terminal" role="group" aria-label="A Trino connection through Kubernetes as a file"><span class="dim"># .spelaion/connections/lake.toml</span>
+schema_version = 1
+name = "Lake"
+engine = "trino"
+port = 8080
+database = "hive.web"  <span class="dim"># a catalog, or catalog.schema</span>
+user = "ana"
+
+[kubernetes]
+context = "data-prod"
+namespace = "trino"
+resource = "svc/trino"</pre>
+          <p class="after">The form fills it in from what <code>kubectl</code> lists. Every way in is in <a href="/db/docs/guide/connections-tunnels/">SSH tunnels, proxies, Kubernetes and AWS SSM</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="not-yet" aria-labelledby="not-yet-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="not-yet-title">Not there yet</h2>
+          <p>What you cannot do with Trino today.</p>
+        </div>
+        <ul class="next">
+          <li>Logging in with OAuth 2.0, JWT, Kerberos or a certificate. It uses a user and, over TLS, a password.</li>
+          <li data-no="Agent plans">Plans in the plan view and for AI agents. <code>EXPLAIN</code> works, and answers as text.</li>
+          <li data-no="Agent writes">Writes by AI agents.</li>
+          <li>Editing rows in the grid and importing files.</li>
+          <li>Searching the data of many tables at once.</li>
+          <li>Commit and Rollback buttons: whether a write can be undone depends on the catalog.</li>
+          <li>Bringing your Trino connections from another client.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="download-title">Download</h2>
+          <p>For Windows, macOS and Linux. Trino and Presto support comes in the installer.</p>
+        </div>
+        <div class="actions">
+          <a class="button" data-download="db" href="https://github.com/spelaion-dev/spelaiondb/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-label>Download SpelaionDB</span>
+          </a>
+          <a class="button quiet" href="/db/#install">Every download</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="The rest of SpelaionDB">
+      <div class="wrap">
+        <a class="sibling" href="/db/">
+          <picture>
+            <source srcset="/logos/spelaiondb-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="/logos/spelaiondb-light.svg" alt="" width="56" height="56" loading="lazy">
+          </picture>
+          <div>
+            <strong>SpelaionDB</strong>
+            <span>Trino and more than 50 other engines, in one window.</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Spelaion, from σπήλαιον, Greek for “cave”. Free and open source under the Apache License 2.0. Not affiliated with the makers of the databases it connects to: their names belong to their owners.</span>
+      <nav aria-label="Footer">
+        <a href="/db/">SpelaionDB</a>
+        <a href="/ssh/">SpelaionSSH</a>
+        <a href="/db/docs/">Documentation</a>
+        <a href="/changelog/">What’s new</a>
+        <a href="https://github.com/spelaion-dev">GitHub</a>
+        <a href="https://ko-fi.com/spelaion">Support the project</a>
+        <a href="mailto:contact@spelaion.dev">contact@spelaion.dev</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/download.js" defer></script>
+</body>
+</html>
