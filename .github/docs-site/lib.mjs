@@ -113,6 +113,9 @@ export function readmeOrder(readme) {
   return [...new Set([...readme.matchAll(/^\| \[[^\]]+\]\(([a-z-]+)\.md\)/gm)].map((m) => m[1]))];
 }
 
+/** An app's front page, with its links under `base`: they are written for the released docs. */
+export const indexAt = (page, id, base) => page.replaceAll(`](/${id}/docs/`, `](${base}/`);
+
 export const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

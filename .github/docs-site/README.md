@@ -1,7 +1,8 @@
 # The docs and "What's new"
 
 `build.mjs` writes `db/docs/`, `ssh/docs/` and `changelog/` from the Markdown that each app's
-newest release carries. Never edit those three folders: change the text in the app's repository
+newest release carries, and `db/docs/next/` from SpelaionDB's `dev` branch: what its next release
+will say, with a note on every page and out of search engines. Never edit those three folders: change the text in the app's repository
 (`docs/guide/`, `docs/reference/`, `docs/releases/`; for SpelaionSSH, `docs/guide/`,
 `docs/configuration.md`, `docs/team-repository.md` and the message of each release's tag).
 
@@ -13,7 +14,8 @@ site's header, colors and theme, and a configuration that builds either app. `in
 them there too.
 
 The workflow `Publish docs` runs it every day and commits what changed: a new release, a change of
-`spelaiondb-doc` or one of this folder. To build even without any, run it by hand (Actions >
+SpelaionDB's docs in `dev`, of `spelaiondb-doc` or of this folder. If `dev` does not build, the site
+keeps the unreleased docs it has and the run says so, with a warning. To build even without any, run it by hand (Actions >
 Publish docs > Run workflow) with `force`. On your computer:
 
 ```sh
@@ -25,8 +27,8 @@ node .github/docs-site/build.mjs --db /tmp/db --ssh /tmp/ssh --builder /tmp/buil
 node --test .github/docs-site/lib.test.mjs
 ```
 
-`ONLY=db` or `ONLY=ssh` before the `build.mjs` line builds only that app's docs, to try a change
-sooner. Then run it without: only a whole build is one to commit.
+`ONLY=db`, `ONLY=next` or `ONLY=ssh` before the `build.mjs` line builds only those docs, to try a
+change sooner. Then run it without: only a whole build is one to commit.
 
 ## The clips
 

@@ -10,6 +10,9 @@ import { codeThemes } from './code-themes.mjs';
 const app = process.env.DOCS_APP;
 const name = { db: 'SpelaionDB', ssh: 'SpelaionSSH' }[app];
 if (!name) throw new Error('DOCS_APP must be db or ssh');
+// The docs of `dev` are at /db/docs/next. Banner says so on every page.
+const base = process.env.DOCS_BASE || `/${app}/docs`;
+const unreleased = base.endsWith('/next');
 const pages = readdirSync('src/content/docs/guide').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
 
 // SpelaionDB's groups are in spelaiondb-doc. SpelaionSSH's guide is one short list, in its
@@ -36,13 +39,14 @@ const meta = (property, content) => ({ tag: 'meta', attrs: { property, content }
 
 export default defineConfig({
   site: 'https://spelaion.dev',
-  base: `/${app}/docs`,
+  base,
   trailingSlash: 'always',
   integrations: [
     starlight({
       title: `${name} docs`,
       customCss: ['./src/styles/pictures.css', './src/styles/spelaion.css'],
       components: {
+        Banner: './src/components/Banner.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         SocialIcons: './src/components/SiteLinks.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
@@ -59,6 +63,8 @@ export default defineConfig({
         meta('og:image', `https://spelaion.dev/og-${app}.png`),
         meta('og:image:width', '1200'),
         meta('og:image:height', '630'),
+        // Search engines send people to the released docs, not to both.
+        ...(unreleased ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }] : []),
       ],
       plugins: [starlightLinksValidator()],
       sidebar: [
