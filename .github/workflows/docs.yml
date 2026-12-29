@@ -1,10 +1,11 @@
 # Builds the documentation of both apps and the "What's new" page from the Markdown of their
-# newest releases (.github/docs-site/build.mjs): `db/docs/`, `ssh/docs/` and `changelog/`.
+# newest releases (.github/docs-site/build.mjs): `db/docs/`, `ssh/docs/` and `changelog/`. Also
+# SpelaionDB's unreleased docs, from its `dev` branch: `db/docs/next/`.
 #
 # The apps are other repositories, so their releases cannot start this workflow by themselves: it
 # looks every day, and it can be run by hand (Actions > Publish docs > Run workflow). It builds
-# only when there is something new: a release, a change of spelaiondb-doc (the Starlight site it
-# uses) or one of .github/docs-site/. Run by hand with `force`, it builds anyway.
+# only when there is something new: a release, a change of the docs in `dev`, of spelaiondb-doc (the
+# Starlight site it uses) or of .github/docs-site/. Run by hand with `force`, it builds anyway.
 #
 # npm packages run only in `build`, which can write nothing here; `publish` commits the pages
 # straight to main, which GitHub Pages publishes. It shares its concurrency group with the Sync
@@ -111,5 +112,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish the docs of SpelaionDB $db and SpelaionSSH $ssh" \
-            -m "Built by the Publish docs workflow from the apps' releases."
+            -m "Built by the Publish docs workflow from the apps' releases and SpelaionDB's dev."
           git push origin HEAD:main

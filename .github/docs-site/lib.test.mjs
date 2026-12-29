@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  clipFigure, dropSection, finishLinks, lead, linkForeignAdrs, loadClips, moveLinks, newestTag, notesFromTag, picturesToMarkdown, placeClips, readmeOrder, titleFromHeading, unlinkDocs,
+  clipFigure, dropSection, finishLinks, indexAt, lead, linkForeignAdrs, loadClips, moveLinks, newestTag, notesFromTag, picturesToMarkdown, placeClips, readmeOrder, titleFromHeading, unlinkDocs,
 } from './lib.mjs';
 
 test('the newest tag is by number, and other tags do not count', () => {
   assert.equal(newestTag(['v0.9.1', 'v0.11.0', 'v0.10.0', 'v1.0.0-rc.1', 'plugin-sdk-v0.6.0']), 'v0.11.0');
   assert.equal(newestTag(['latest']), null);
+});
+
+test('the front page of the unreleased docs links to its own pages', () => {
+  const page = '- [A](/db/docs/guide/a/)\n- [B](/ssh/docs/)';
+  assert.equal(indexAt(page, 'db', '/db/docs/next'), '- [A](/db/docs/next/guide/a/)\n- [B](/ssh/docs/)');
+  assert.equal(indexAt(page, 'db', '/db/docs'), page);
 });
 
 test('a <picture> becomes an image per theme', () => {
